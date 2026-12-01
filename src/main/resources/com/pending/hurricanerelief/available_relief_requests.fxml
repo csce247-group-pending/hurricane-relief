@@ -47,7 +47,7 @@
                      <children>
                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                            <children>
-                              <ImageView fitHeight="22.0" fitWidth="22.0" preserveRatio="true"><image><Image url="@images/User.png" /></image></ImageView>
+                              <ImageView fitHeight="22.0" fitWidth="22.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView>
                               <Label text="Maria Lopez" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
                               <Region HBox.hgrow="ALWAYS" />
                               <Label text="ETA: 15 minutes" textFill="#0b2d5b"><font><Font name="System Bold" size="12.0" /></font></Label>
@@ -68,10 +68,10 @@
       <HBox prefHeight="80.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Home.png" /></image></ImageView><Label text="Home" textFill="#0b2d5b" /></children></VBox></graphic>
+               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/home.png" /></image></ImageView><Label text="Home" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox></graphic>
+               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
                <graphic>
@@ -86,7 +86,7 @@
                </graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/User.png" /></image></ImageView><Label text="Account" textFill="#0b2d5b" /></children></VBox></graphic>
+               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView><Label text="Account" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
          </children>
       </HBox>

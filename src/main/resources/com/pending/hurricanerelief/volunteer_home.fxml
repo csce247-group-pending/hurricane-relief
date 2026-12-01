@@ -81,7 +81,7 @@
                                  <children>
                                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
-                                          <Image url="@images/Location.png" />
+                                          <Image url="@images/location.png" />
                                        </image>
                                     </ImageView>
                                     <Label text="308 Negra Arroyo Lane, Charleston, SC 29401" wrapText="true" />
@@ -125,7 +125,7 @@
                   <VBox alignment="CENTER">
                      <children>
                         <StackPane styleClass="nav-icon-active">
-                           <children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Home.png" /></image></ImageView></children>
+                           <children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/home.png" /></image></ImageView></children>
                         </StackPane>
                         <Label text="Home" textFill="#0b2d5b" />
                      </children>
@@ -133,13 +133,13 @@
                </graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox></graphic>
+               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
                <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Requests%20heart.png" /></image></ImageView><Label text="Requests" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/User.png" /></image></ImageView><Label text="Account" textFill="#0b2d5b" /></children></VBox></graphic>
+               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView><Label text="Account" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
          </children>
       </HBox>

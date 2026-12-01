@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class LoginController implements Initializable {
+public class LoginController extends ApplicationController implements Initializable {
     @FXML
     private Button btn_create_account;
 
@@ -26,21 +26,20 @@ public class LoginController implements Initializable {
     @FXML
     private PasswordField password_field;
 
-    private Application application;
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        application = Application.getInstance();
+        btn_sign_in.setOnAction(this::login);
+        btn_create_account.setOnAction(event -> App.setRoot("create_account"));
     }
 
     @FXML
-    void login(ActionEvent event) throws IOException {
+    void login(ActionEvent event) {
         String email = email_field.getText();
         String password = password_field.getText();
         email = "averagejoe@gmail.com";
         password = "password1";
         String loginResult = application.attemptLogin(email, password);
         System.out.println(loginResult);
-        App.setRoot("home");
+        if (loginResult != null) App.setRoot("home");
     }
 }

@@ -60,7 +60,7 @@
                      <children>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@images/Mail.png" />
+                              <Image url="@images/mail.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -84,7 +84,7 @@
                      <children>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@images/Lock.png" />
+                              <Image url="@images/lock.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -112,7 +112,7 @@
                   <Separator minWidth="10.0" HBox.hgrow="ALWAYS" />
                </children>
             </HBox>
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="1000.0" styleClass="btn-secondary" text="Create New Account" />
+            <Button fx:id="btn_create_account" mnemonicParsing="false" prefHeight="48.0" prefWidth="1000.0" styleClass="btn-secondary" text="Create New Account" />
          </children>
       </VBox>
       <ImageView fitHeight="60.0" fitWidth="380.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">

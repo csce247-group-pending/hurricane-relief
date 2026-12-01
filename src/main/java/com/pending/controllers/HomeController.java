@@ -7,6 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -20,7 +21,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-public class HomeController implements Initializable {
+public class HomeController extends NavController {
 
     @FXML
     private Button btn_details;
@@ -34,39 +35,6 @@ public class HomeController implements Initializable {
     @FXML
     private VBox vbox_requests;
 
-    @FXML
-    private Button nav_account;
-
-    @FXML
-    private Button nav_home;
-
-    @FXML
-    private Button nav_requests;
-
-    @FXML
-    private Button nav_shelters;
-
-    @FXML
-    void account(ActionEvent event) {
-        System.out.println("account");
-    }
-
-    @FXML
-    void home(ActionEvent event) {
-        System.out.println("home");
-    }
-
-    @FXML
-    void requests(ActionEvent event) {
-        System.out.println("requests");
-    }
-
-    @FXML
-    void shelters(ActionEvent event) {
-        System.out.println("shelters");
-    }
-
-
     private Application application;
 
     private ArrayList<VBox> getReliefRequestCards() {
@@ -74,6 +42,10 @@ public class HomeController implements Initializable {
         ArrayList<VBox> output = new ArrayList<>();
         for (ReliefRequest reliefRequest: reliefRequests) {
             VBox body = new VBox();
+            body.getStyleClass().add("request-card");
+//            body.setPadding(new Insets(15));
+//            body.setSpacing(12);
+            body.setFillWidth(true);
             HBox header = new HBox();
             header.getChildren().addAll(
                     new Label("Description"),
@@ -85,13 +57,11 @@ public class HomeController implements Initializable {
             data.add(new Label("Assigned to:"), 0, 0);
             String assignedTo = reliefRequest.getAssignedTo() == null? "Nobody" : reliefRequest.getAssignedTo().getFullName();
             data.add(new Label(assignedTo), 1, 0);
-            Button details = new Button("Details");
-            details.setOnAction(new EventHandler<ActionEvent>() {
-                @Override
-                public void handle(ActionEvent event) {
-                    System.out.println(reliefRequest.toStringDetailed());
-                }
-            });
+            Button details = new Button("View Details");
+            details.setPrefHeight(45);
+            details.setMaxWidth(Integer.MAX_VALUE);
+            details.getStyleClass().add("btn-view-details");
+            details.setOnAction(event -> System.out.println(reliefRequest.toStringDetailed()));
             body.getChildren().addAll(header, description, data, details);
             output.add(body);
         }

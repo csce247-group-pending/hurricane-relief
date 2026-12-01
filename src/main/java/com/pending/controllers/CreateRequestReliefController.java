@@ -8,7 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
 
-public class CreateRequestReliefController {
+public class CreateRequestReliefController extends NavController {
 
     @FXML
     private RadioButton btn_pref_call;

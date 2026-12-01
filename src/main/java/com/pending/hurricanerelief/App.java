@@ -22,10 +22,10 @@ private static Scene scene;
      * @throws IOException if the FXML layout file cannot be loaded
      */
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) {
 
         // fix height to 800, fix width to 380 - JoshW's BandAid Solution
-        scene = new Scene(loadFXML("completed_requests"), 380, 800);
+        scene = new Scene(loadFXML("login"), 380, 800);
 
         stage.setTitle("Hello!");
         stage.setScene(scene);
@@ -33,12 +33,17 @@ private static Scene scene;
         stage.show();
     }
 
-    public static void setRoot(String fxml) throws IOException {
+    public static void setRoot(String fxml) {
         scene.setRoot(loadFXML(fxml));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
+    private static Parent loadFXML(String fxml) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+            return fxmlLoader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }

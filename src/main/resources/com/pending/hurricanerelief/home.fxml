@@ -30,7 +30,7 @@
                            <children>
                               <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@images/Home.png" />
+                                    <Image url="@images/home.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -46,7 +46,7 @@
                      <children>
                         <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@images/Location.png" />
+                              <Image url="@images/location.png" />
                            </image>
                         </ImageView>
                         <Label text="Shelters" textFill="#0b2d5b" />
@@ -60,7 +60,7 @@
                      <children>
                         <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@images/Requests%20heart.png" />
+                              <Image url="@images/requests_heart.png" />
                            </image>
                         </ImageView>
                         <Label text="Requests" textFill="#0b2d5b" />
@@ -74,7 +74,7 @@
                      <children>
                         <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@images/User.png" />
+                              <Image url="@images/user.png" />
                            </image>
                         </ImageView>
                         <Label text="Account" textFill="#0b2d5b" />
@@ -165,7 +165,7 @@
                            <graphic>
                               <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" styleClass="btn-action">
                                  <image>
-                                    <Image url="@images/Location.png" />
+                                    <Image url="@images/location.png" />
                                  </image>
                               </ImageView>
                            </graphic>
@@ -177,7 +177,7 @@
                            <graphic>
                               <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@images/Requests heart.png" />
+                                    <Image url="@images/requests_heart.png" />
                                  </image>
                               </ImageView>
                            </graphic>
