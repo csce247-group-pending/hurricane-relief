@@ -21,7 +21,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.CreateRequestReliefController">
    <children>
       <AnchorPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -33,7 +33,7 @@
             </Label>
          </children>
       </AnchorPane>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vvalue="0.94" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vvalue="1.0" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
          <content>
             <VBox spacing="15.0" styleClass="main-content">
                <padding><Insets bottom="25.0" left="20.0" right="20.0" top="20.0" /></padding>
@@ -42,14 +42,14 @@
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Description" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <TextArea prefHeight="80.0" promptText="Enter description" styleClass="input-container" wrapText="true" />
+                        <TextArea fx:id="field_description" prefHeight="80.0" promptText="Enter description" styleClass="input-container" wrapText="true" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Needs" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <GridPane hgap="10.0" vgap="8.0">
+                        <GridPane fx:id="checkbox_water" hgap="10.0" vgap="8.0">
                            <columnConstraints>
                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="140.0" />
                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="140.0" />
@@ -61,14 +61,14 @@
                               <RowConstraints vgrow="SOMETIMES" />
                            </rowConstraints>
                            <children>
-                              <CheckBox text="Food" />
-                              <CheckBox text="Pet Shelter" GridPane.columnIndex="1" />
+                              <CheckBox fx:id="checkbox_food" text="Food" />
+                              <CheckBox fx:id="checkbox_pet" text="Pet Shelter" GridPane.columnIndex="1" />
                               <CheckBox text="Water" GridPane.rowIndex="1" />
-                              <CheckBox text="Evacuation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <CheckBox text="Medical care" GridPane.rowIndex="2" />
-                              <CheckBox text="Transportation" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <CheckBox text="Shelter" GridPane.rowIndex="3" />
-                              <CheckBox text="Other" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <CheckBox fx:id="checkbox_evacuation" text="Evacuation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <CheckBox fx:id="checkbox_medical" text="Medical care" GridPane.rowIndex="2" />
+                              <CheckBox fx:id="checkbox_transportation" text="Transportation" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <CheckBox fx:id="checkbox_shelter" text="Shelter" GridPane.rowIndex="3" />
+                              <CheckBox fx:id="checkbox_other" text="Other" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                            </children>
                         </GridPane>
                      </children>
@@ -84,18 +84,18 @@
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Contact" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <TextField promptText="Email" styleClass="input-container" />
-                        <TextField promptText="Phone" styleClass="input-container" />
+                        <TextField fx:id="field_email" promptText="Email" styleClass="input-container" />
+                        <TextField fx:id="field_phone" promptText="Phone" styleClass="input-container" />
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" textFill="#0b2d5b" />
-                              <RadioButton mnemonicParsing="false" text="Email">
+                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup" />
                                  </toggleGroup>
                               </RadioButton>
-                              <RadioButton mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup" />
-                              <RadioButton mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="btn_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="btn_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup" />
                            </children>
                         </HBox>
                      </children>

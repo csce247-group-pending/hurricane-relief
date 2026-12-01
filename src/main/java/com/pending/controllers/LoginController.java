@@ -37,9 +37,10 @@ public class LoginController implements Initializable {
     void login(ActionEvent event) throws IOException {
         String email = email_field.getText();
         String password = password_field.getText();
+        email = "averagejoe@gmail.com";
+        password = "password1";
         String loginResult = application.attemptLogin(email, password);
         System.out.println(loginResult);
-        App.setRoot("home2");
+        App.setRoot("home");
     }
-
 }

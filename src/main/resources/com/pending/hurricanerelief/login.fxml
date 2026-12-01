@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.LoginController">
    <children>
       <ImageView fitHeight="360.0" fitWidth="380.0" layoutX="83.0" layoutY="28.0" pickOnBounds="true" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <image>
@@ -68,7 +68,7 @@
                         <Insets left="8.0" right="8.0" />
                      </padding>
                   </StackPane>
-                  <TextField promptText="Email" styleClass="input-field" HBox.hgrow="ALWAYS">
+                  <TextField fx:id="email_field" promptText="Email" styleClass="input-field" HBox.hgrow="ALWAYS">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -92,14 +92,14 @@
                         <Insets left="8.0" right="8.0" />
                      </padding>
                   </StackPane>
-                  <PasswordField promptText="Password" styleClass="input-field" HBox.hgrow="ALWAYS">
+                  <PasswordField fx:id="password_field" promptText="Password" styleClass="input-field" HBox.hgrow="ALWAYS">
                      <font>
                         <Font size="18.0" />
                      </font>
                   </PasswordField>
                </children>
             </HBox>
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="1000.0" styleClass="btn-primary" text="Log In">
+            <Button fx:id="btn_sign_in" mnemonicParsing="false" onAction="#login" prefHeight="48.0" prefWidth="1000.0" styleClass="btn-primary" text="Log In">
                <font>
                   <Font size="18.0" />
                </font>

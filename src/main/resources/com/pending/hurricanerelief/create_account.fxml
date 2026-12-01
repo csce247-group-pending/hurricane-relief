@@ -13,9 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.CreateAccountController">
    <children>
-      <AnchorPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <AnchorPane layoutY="-114.0" minHeight="75.0" prefHeight="80.0" prefWidth="380.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <Button layoutX="10.0" layoutY="20.0" mnemonicParsing="false" styleClass="btn-borderless" text="&lt;" textFill="WHITE">
                <font><Font name="System Bold" size="22.0" /></font>
@@ -25,19 +25,25 @@
             </Label>
          </children>
       </AnchorPane>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="879.0" prefWidth="380.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
          <content>
-            <VBox spacing="16.0" styleClass="main-content">
+            <VBox prefHeight="826.0" prefWidth="364.0" spacing="16.0" styleClass="main-content">
                <padding><Insets bottom="30.0" left="20.0" right="20.0" top="20.0" /></padding>
                <children>
                   <VBox spacing="8.0" styleClass="request-card">
-                     <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
                      <children>
-                        <Label text="Name" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Name" textFill="#0b2d5b">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
                         <HBox spacing="10.0">
                            <children>
-                              <TextField promptText="First Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField promptText="Last Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="field_first_name" promptText="First Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="field_last_name" promptText="Last Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
                      </children>
@@ -46,22 +52,22 @@
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Contact" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <TextField promptText="Email" styleClass="input-container" />
-                        <TextField promptText="Phone" styleClass="input-container" />
+                        <TextField fx:id="field_email" promptText="Email" styleClass="input-container" />
+                        <TextField fx:id="field_phone" promptText="Phone" styleClass="input-container" />
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" textFill="#0b2d5b" />
-                              <RadioButton mnemonicParsing="false" text="Email">
+                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup" />
                                  </toggleGroup>
                               </RadioButton>
-                              <RadioButton mnemonicParsing="false" text="Call">
+                              <RadioButton fx:id="btn_pref_call" mnemonicParsing="false" text="Call">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup" />
                                  </toggleGroup>
                               </RadioButton>
-                              <RadioButton mnemonicParsing="false" text="Text">
+                              <RadioButton fx:id="btn_pref_text" mnemonicParsing="false" text="Text">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup" />
                                  </toggleGroup>
@@ -74,33 +80,39 @@
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Password" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <PasswordField promptText="Password" styleClass="input-container" />
-                        <PasswordField promptText="Confirm password" styleClass="input-container" />
+                        <PasswordField fx:id="field_password" promptText="Password" styleClass="input-container" />
+                        <PasswordField fx:id="field_confirm_password" promptText="Confirm password" styleClass="input-container" />
                      </children>
                   </VBox>
                   <VBox spacing="10.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Location" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <TextField promptText="Street" styleClass="input-container" />
+                        <TextField fx:id="field_street" promptText="Street" styleClass="input-container" />
                         <HBox spacing="8.0">
                            <children>
-                              <TextField promptText="City" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField prefWidth="60.0" promptText="State" styleClass="input-container" />
-                              <TextField prefWidth="85.0" promptText="Zip code" styleClass="input-container" />
+                              <TextField fx:id="field_city" promptText="City" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="field_state" prefWidth="60.0" promptText="State" styleClass="input-container" />
+                              <TextField fx:id="field_zipcode" prefWidth="85.0" promptText="Zip code" styleClass="input-container" />
                            </children>
                         </HBox>
                      </children>
                   </VBox>
                   <VBox spacing="10.0" styleClass="request-card">
-                     <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
                      <children>
-                        <Label text="Date of birth" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Date of birth" textFill="#0b2d5b">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
                         <HBox spacing="10.0">
                            <children>
-                              <TextField promptText="MM" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField promptText="DD" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField promptText="YYYY" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="field_mm" promptText="MM" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="field_dd" promptText="DD" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="field_yyyy" promptText="YYYY" styleClass="input-container" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
                      </children>
@@ -109,22 +121,22 @@
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <Label text="Emergency Contact" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <TextField promptText="Email" styleClass="input-container" />
-                        <TextField promptText="Phone" styleClass="input-container" />
+                        <TextField fx:id="field_emergency_email" promptText="Email" styleClass="input-container" />
+                        <TextField fx:id="field_emergency_phone" promptText="Phone" styleClass="input-container" />
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" textFill="#0b2d5b" />
-                              <RadioButton mnemonicParsing="false" text="Email">
+                              <RadioButton fx:id="field_emergency_pref_email" mnemonicParsing="false" text="Email">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup1" />
                                  </toggleGroup>
                               </RadioButton>
-                              <RadioButton mnemonicParsing="false" text="Call">
+                              <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup1" />
                                  </toggleGroup>
                               </RadioButton>
-                              <RadioButton mnemonicParsing="false" text="Text">
+                              <RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup1" />
                                  </toggleGroup>
@@ -133,7 +145,7 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="48.0" styleClass="btn-primary" text="Create Account" />
+                  <Button fx:id="btn_create_account" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#createAccount" prefHeight="48.0" styleClass="btn-primary" text="Create Account" />
                </children>
             </VBox>
          </content>

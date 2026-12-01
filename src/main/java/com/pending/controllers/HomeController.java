@@ -32,7 +32,40 @@ public class HomeController implements Initializable {
     private ImageView btn_shelter;
 
     @FXML
-    private HBox vbox_requests;
+    private VBox vbox_requests;
+
+    @FXML
+    private Button nav_account;
+
+    @FXML
+    private Button nav_home;
+
+    @FXML
+    private Button nav_requests;
+
+    @FXML
+    private Button nav_shelters;
+
+    @FXML
+    void account(ActionEvent event) {
+        System.out.println("account");
+    }
+
+    @FXML
+    void home(ActionEvent event) {
+        System.out.println("home");
+    }
+
+    @FXML
+    void requests(ActionEvent event) {
+        System.out.println("requests");
+    }
+
+    @FXML
+    void shelters(ActionEvent event) {
+        System.out.println("shelters");
+    }
+
 
     private Application application;
 
