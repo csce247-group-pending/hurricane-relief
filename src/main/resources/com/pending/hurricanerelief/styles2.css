@@ -31,10 +31,13 @@
 }
 
 .action-card {
-    -fx-background-color: #0B2D5B;
     -fx-background-radius: 20;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);
+    -fx-background-color: #0b2d5b;
     -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-cursor: hand;
 }
 
 .request-card {
@@ -67,6 +70,9 @@
     -fx-text-fill: #0B2D5B;
     -fx-font-weight: normal;
     -fx-font-size: 13px;
+    -fx-alignment: center-right;
+    -fx-text-alignment: right;
+    -fx-max-width: infinity;
 }
 
 .request-card-status {
@@ -120,6 +126,7 @@
     -fx-font-size: 18px;
     -fx-background-radius: 12px;
     -fx-cursor: hand;
+    /* -fx-max-width: 380px; */
 }
 
 .btn-secondary {
