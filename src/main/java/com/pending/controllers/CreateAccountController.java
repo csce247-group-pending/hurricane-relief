@@ -9,6 +9,7 @@
 
 package com.pending.controllers;
 
+import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -150,7 +151,7 @@ public class CreateAccountController implements Initializable {
             return;
         }
 
-        Application.getInstance().requestCreateAccount(
+        if (Application.getInstance().requestCreateAccount(
                 firstName,
                 lastName,
                 String.format("%s-%s-%s", year, month, day),
@@ -162,7 +163,9 @@ public class CreateAccountController implements Initializable {
                 emergencyEmail,
                 emergencyPhone,
                 emergencyContactPreference
-        );
+        ) && application.attemptLogin(email, password) != null) {
+            App.setRoot("home");
+        }
     }
 
     @Override
