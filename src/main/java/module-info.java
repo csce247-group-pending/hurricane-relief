@@ -8,7 +8,7 @@ module com.pending.hurricanerelief {
     requires java.net.http;
     requires com.fasterxml.jackson.databind;
     // requires jdk.jsobject;
-    // requires javafx.web;
+    requires javafx.web;
     requires json.simple;
     requires jdk.jshell;
     requires java.desktop;
@@ -31,6 +31,7 @@ module com.pending.hurricanerelief {
 
     exports com.pending.model.data.serializables.behaviors;
     opens com.pending.model.data.serializables.behaviors to javafx.fxml, org.junit.platform.commons;
+
     exports com.pending.controllers;
     opens com.pending.controllers to javafx.fxml, org.junit.platform.commons;
 }

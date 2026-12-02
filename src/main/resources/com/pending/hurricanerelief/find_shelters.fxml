@@ -79,7 +79,7 @@
                </graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Requests%20heart.png" /></image></ImageView><Label text="Requests" textFill="#0b2d5b" /></children></VBox></graphic>
+               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/requests_heart.png" /></image></ImageView><Label text="Requests" textFill="#0b2d5b" /></children></VBox></graphic>
             </BottomNavigationButton>
             <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
                <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView><Label text="Account" textFill="#0b2d5b" /></children></VBox></graphic>
