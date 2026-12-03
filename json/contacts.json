@@ -400,5 +400,29 @@
         "phone": "8039999998",
         "id": "03d6943a-0a3d-4424-9809-7ef407ea7177",
         "email": ""
+    },
+    {
+        "contact_preference": "EMAIL",
+        "phone": "8039999999",
+        "id": "b8e5bd8b-5753-49c3-8756-9acc5710827b",
+        "email": "user1@gmail.com"
+    },
+    {
+        "contact_preference": "CALL",
+        "phone": "8039999998",
+        "id": "a5d32ff0-8ea4-48f2-b08c-b73122e8686f",
+        "email": "emergency0@gmail.com"
+    },
+    {
+        "contact_preference": "EMAIL",
+        "phone": "8039999999",
+        "id": "db7516b0-82ec-4509-8d32-e248a38e2907",
+        "email": "user2@gmail.com"
+    },
+    {
+        "contact_preference": "CALL",
+        "phone": "8039999998",
+        "id": "a7362c61-ba85-4082-b096-acd8617affce",
+        "email": "emergency0@gmail.com"
     }
 ]

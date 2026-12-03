@@ -29,8 +29,6 @@ import java.util.HashMap;
 import java.util.ResourceBundle;
 
 public class CreateAccountController extends ApplicationController implements Initializable {
-    private Application application;
-
     @FXML
     private Button btn_create_account;
 

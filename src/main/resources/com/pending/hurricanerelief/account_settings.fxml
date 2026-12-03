@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.AccountSettingsController">
    <children>
       <AnchorPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -155,17 +155,17 @@
          <children>
             <Button prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/home.png" /></image></ImageView><Label text="Home" textFill="#0b2d5b" /></children></VBox>
+                  <VBox alignment="CENTER"><children><ImageView fx:id="nav_home" fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/home.png" /></image></ImageView><Label text="Home" textFill="#0b2d5b" /></children></VBox>
                </graphic>
             </Button>
             <Button prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox>
+                  <VBox alignment="CENTER"><children><ImageView fx:id="nav_shelters" fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox>
                </graphic>
             </Button>
             <Button prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Requests%20heart.png" /></image></ImageView><Label text="Requests" textFill="#0b2d5b" /></children></VBox>
+                  <VBox alignment="CENTER"><children><ImageView fx:id="nav_requests" fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/requests_heart.png" /></image></ImageView><Label text="Requests" textFill="#0b2d5b" /></children></VBox>
                </graphic>
             </Button>
             <Button prefWidth="100.0" styleClass="nav-btn">
@@ -173,7 +173,7 @@
                   <VBox alignment="CENTER">
                      <children>
                         <StackPane styleClass="nav-icon-active">
-                           <children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView></children>
+                           <children><ImageView fx:id="nav_account" fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView></children>
                         </StackPane>
                         <Label text="Account" textFill="#0b2d5b" />
                      </children>

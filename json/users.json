@@ -84,5 +84,39 @@
             
         ],
         "emergency_contact": "03d6943a-0a3d-4424-9809-7ef407ea7177"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "password1",
+        "date_of_birth": "1999-01-01",
+        "last_name": "Doe",
+        "location": "9240dc98-5d76-403d-9b99-23214b2dce0e",
+        "user_contact": "b8e5bd8b-5753-49c3-8756-9acc5710827b",
+        "id": "0bcbddff-8c50-49e2-beff-9fd0c14c66d4",
+        "type": "HUMAN",
+        "first_name": "Bob",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "a5d32ff0-8ea4-48f2-b08c-b73122e8686f"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "password1",
+        "date_of_birth": "1999-01-01",
+        "last_name": "Doe",
+        "location": "45112ff8-6c49-4f72-94e5-0417ae1a5bf4",
+        "user_contact": "db7516b0-82ec-4509-8d32-e248a38e2907",
+        "id": "c61af19b-7000-473a-97ad-ab11c50401e2",
+        "type": "HUMAN",
+        "first_name": "Bob",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "a7362c61-ba85-4082-b096-acd8617affce"
     }
 ]

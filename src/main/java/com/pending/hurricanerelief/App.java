@@ -46,4 +46,8 @@ private static Scene scene;
             return null;
         }
     }
+
+    public static Scene getScene() {
+        return scene;
+    }
 }
