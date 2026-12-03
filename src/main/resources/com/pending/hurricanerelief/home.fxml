@@ -15,7 +15,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.HomeController">
    <children>
@@ -132,7 +131,7 @@
                         <Insets top="-50.0" />
                      </VBox.margin>
                      <children>
-                        <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="110.0" prefWidth="165.0" styleClass="action-card" text="Create Relief Request" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_new_request" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#newRequest" prefHeight="110.0" prefWidth="165.0" styleClass="action-card" text="Create Relief Request" HBox.hgrow="ALWAYS">
                            <graphic>
                               <ImageView fitHeight="70.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                                  <image>

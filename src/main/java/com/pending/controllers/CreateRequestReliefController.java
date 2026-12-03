@@ -57,5 +57,4 @@ public class CreateRequestReliefController extends NavController {
 
     @FXML
     private ToggleGroup preferenceGroup;
-
 }

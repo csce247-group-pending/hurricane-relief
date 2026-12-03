@@ -42,6 +42,7 @@ public abstract class NavController extends ApplicationController implements Ini
     @FXML
     void shelters(ActionEvent event) {
         System.out.println("shelters");
+        App.setRoot("find_shelters");
     }
 
     @Override
