@@ -1,7 +1,10 @@
 package com.pending.controllers;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
+
 import com.pending.location.*;
+import com.pending.model.Application;
 import com.pending.model.data.serializables.Location;
 
 import javafx.animation.PauseTransition;
@@ -17,14 +20,15 @@ public class MapController {
     private WebView webView;
     private MapLocation[] locationsToShow;
     private ArrayList<Coordinates> routePointsToShow;
+    private Application application;
 
     @FXML
     private void initialize() {
+        application = Application.getInstance();
         webView.getEngine().getLoadWorker().stateProperty().addListener(
                 (observable, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {
-                        PauseTransition pause =
-                                new PauseTransition(Duration.millis(250));
+                        PauseTransition pause = new PauseTransition(Duration.millis(250));
 
                         pause.setOnFinished(event -> {
                             showLocationsOnMap();
@@ -33,27 +37,27 @@ public class MapController {
 
                         pause.play();
                     }
-                }
-        );
+                });
     }
 
     /**
      * Shows a single address on the map
+     * 
      * @param address The address to show
      */
     public void showAddressOnMap(Location address) {
-        showAddressesOnMap(new Location[]{address});
+        showAddressesOnMap(new Location[] { address });
     }
 
     /**
      * Shows an array of addresses on points on a map
+     * 
      * @param addresses The array of addresses to show
      */
     public void showAddressesOnMap(Location[] addresses) {
         if (addresses == null || addresses.length == 0) {
             throw new IllegalArgumentException(
-                    "You must provide at least one address."
-            );
+                    "You must provide at least one address.");
         }
 
         Task<MapLocation[]> task = new Task<>() {
@@ -67,8 +71,7 @@ public class MapController {
 
                     locations[i] = new MapLocation(
                             addresses[i],
-                            coordinates
-                    );
+                            coordinates);
                 }
 
                 return locations;
@@ -97,14 +100,105 @@ public class MapController {
         webView.getEngine().load(mapPage);
     }
 
+    /**
+     * Shows an array of shelters on points on a map
+     */
+    public void showSheltersOnMap() {
+        ArrayList<Location> addresses = application.getShelterLocations();
+
+        if (addresses == null || addresses.size() == 0) {
+            throw new IllegalArgumentException(
+                    "You must provide at least one address.");
+        }
+
+        Task<MapLocation[]> task = new Task<>() {
+            @Override
+            protected MapLocation[] call() throws Exception {
+                MapLocation[] locations = new MapLocation[addresses.size()];
+
+                for (int i = 0; i < addresses.size(); i++) {
+                    Coordinates coordinates = MapTools.getInstance()
+                            .getCoordinates(addresses.get(i));
+
+                    locations[i] = new MapLocation(
+                            addresses.get(i),
+                            coordinates);
+                }
+
+                return locations;
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            locationsToShow = task.getValue();
+            loadMapPage();
+        });
+
+        task.setOnFailed(event -> {
+            task.getException().printStackTrace();
+        });
+
+        Thread backgroundThread = new Thread(task);
+        backgroundThread.setDaemon(true);
+        backgroundThread.start();
+    }
+
+    /**
+     * Shows an array of shelters on points on a map
+     */
+    public void showSheltersOnMapWithCurrLocatoin() {
+        ArrayList<Location> addresses = application.getShelterLocations();
+        Location userAddress = application.getUserLocation();
+
+        if (addresses == null || addresses.size() == 0) {
+            throw new IllegalArgumentException(
+                    "You must provide at least one address.");
+        }
+
+        if (userAddress == null) {
+            showSheltersOnMap();
+            return;
+        }
+
+        Task<MapLocation[]> task = new Task<>() {
+            @Override
+            protected MapLocation[] call() throws Exception {
+                MapLocation[] locations = new MapLocation[addresses.size()];
+
+                for (int i = 0; i < addresses.size(); i++) {
+                    Coordinates coordinates = MapTools.getInstance()
+                            .getCoordinates(addresses.get(i));
+
+                    locations[i] = new MapLocation(
+                            addresses.get(i),
+                            coordinates);
+                }
+
+                return locations;
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            locationsToShow = task.getValue();
+            loadMapPage();
+        });
+
+        task.setOnFailed(event -> {
+            task.getException().printStackTrace();
+        });
+
+        Thread backgroundThread = new Thread(task);
+        backgroundThread.setDaemon(true);
+        backgroundThread.start();
+    }
+
     private void showLocationsOnMap() {
         if (locationsToShow == null) {
             return;
         }
 
         StringBuilder javascript = new StringBuilder(
-                "window.showLocations(["
-        );
+                "window.showLocations([");
 
         for (int i = 0; i < locationsToShow.length; i++) {
             MapLocation location = locationsToShow[i];
@@ -141,8 +235,9 @@ public class MapController {
 
     /**
      * Shows a route line on map from one address to another
+     * 
      * @param startingAddress The address the route starts from
-     * @param endingAddress The address the route ends on
+     * @param endingAddress   The address the route ends on
      */
     public void showRouteOnMap(Location startingAddress, Location endingAddress) {
         Task<DrivingRoute> task = new Task<>() {
@@ -156,7 +251,7 @@ public class MapController {
         task.setOnSucceeded(event -> {
             DrivingRoute route = task.getValue();
 
-            locationsToShow = new MapLocation[]{
+            locationsToShow = new MapLocation[] {
                     route.getStartingLocation(),
                     route.getEndingLocation()
             };
@@ -181,8 +276,7 @@ public class MapController {
         }
 
         StringBuilder javascript = new StringBuilder(
-                "window.showRoute(["
-        );
+                "window.showRoute([");
 
         for (int i = 0; i < routePointsToShow.size(); i++) {
             Coordinates point = routePointsToShow.get(i);
@@ -202,4 +296,5 @@ public class MapController {
 
         webView.getEngine().executeScript(javascript.toString());
     }
+
 }

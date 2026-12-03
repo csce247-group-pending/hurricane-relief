@@ -29,12 +29,6 @@ public class MapApp extends Application {
         Location[] addresses = {
                 new Location(
                         "SC",
-                        "Charleston",
-                        "1 Vendue Range",
-                        "29401"),
-
-                new Location(
-                        "SC",
                         "North Charleston",
                         "2950 Carner Avenue",
                         "29405"),
@@ -52,7 +46,7 @@ public class MapApp extends Application {
                         "29418")
         };
 
-        Scene scene = new Scene(root, 900, 650);
+        Scene scene = new Scene(root, 380, 800);
 
         stage.setScene(scene);
         stage.show();
@@ -60,7 +54,9 @@ public class MapApp extends Application {
         // controller.showAddressOnMap(userAddress);
         // controller.showAddressesOnMap(addresses);
 
-        controller.showRouteOnMap(userAddress, addresses[1]);
+        // controller.showRouteOnMap(userAddress, addresses[1]);
+
+        controller.showSheltersOnMap();
     }
 
     public static void main(String[] args) {
