@@ -23,7 +23,6 @@ private static Scene scene;
      */
     @Override
     public void start(Stage stage) {
-
         // fix height to 800, fix width to 380 - JoshW's BandAid Solution
         scene = new Scene(loadFXML("login"), 380, 800);
 
@@ -39,6 +38,7 @@ private static Scene scene;
 
     private static Parent loadFXML(String fxml) {
         try {
+            System.out.println("Path check: " + App.class.getResource(fxml + ".fxml"));
             FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
             return fxmlLoader.load();
         } catch (IOException e) {
