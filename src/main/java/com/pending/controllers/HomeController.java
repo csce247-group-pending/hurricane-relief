@@ -36,6 +36,9 @@ public class HomeController extends NavController {
     @FXML
     private VBox vbox_requests;
 
+    @FXML
+    private Button btn_new_request;
+
     private Application application;
 
     private ArrayList<VBox> getReliefRequestCards() {
@@ -98,5 +101,10 @@ public class HomeController extends NavController {
     public void initialize(URL location, ResourceBundle resources) {
         application = Application.getInstance();
         vbox_requests.getChildren().addAll(getReliefRequestCards());
+    }
+
+    @FXML
+    public void newRequest() {
+        App.setRoot("create_request_relief");
     }
 }

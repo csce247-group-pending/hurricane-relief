@@ -11,6 +11,8 @@ package com.pending.controllers;
 
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
+import com.pending.model.data.serializables.Contact;
+import com.pending.model.enums.ContactPreference;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -22,9 +24,11 @@ import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.ResourceBundle;
 
-public class CreateAccountController implements Initializable {
+public class CreateAccountController extends ApplicationController implements Initializable {
     private Application application;
 
     @FXML
@@ -99,6 +103,13 @@ public class CreateAccountController implements Initializable {
     @FXML
     private ToggleGroup preferenceGroup1;
 
+    private final HashMap<RadioButton, ContactPreference> radioButtonToEnum;
+
+    public CreateAccountController() {
+        super();
+        radioButtonToEnum = new HashMap<>();
+    }
+
     @FXML
     void createAccount(ActionEvent event) {
         /**
@@ -147,6 +158,9 @@ public class CreateAccountController implements Initializable {
          * END AI-GENERATED CODE
          */
 
+        System.out.println(contactPreference);
+        System.out.println(emergencyContactPreference);
+
         if (!password.equals(confirmPassword)) {
             return;
         }
@@ -154,15 +168,15 @@ public class CreateAccountController implements Initializable {
         if (Application.getInstance().requestCreateAccount(
                 firstName,
                 lastName,
-                String.format("%s-%s-%s", year, month, day),
+                LocalDate.of(Integer.parseInt(year), Integer.parseInt(month), Integer.parseInt(day)).toString(),
                 password,
                 String.format("%s, %s, %s, %s", street, city, state, zipcode),
                 email,
                 phone,
-                contactPreference,
+                radioButtonToEnum.get(selectedPref).name(),
                 emergencyEmail,
                 emergencyPhone,
-                emergencyContactPreference
+                radioButtonToEnum.get(selectedEmergencyPref).name()
         ) && application.attemptLogin(email, password) != null) {
             App.setRoot("home");
         }
@@ -170,6 +184,29 @@ public class CreateAccountController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        application = Application.getInstance();
+        field_first_name.setText("Bob");
+        field_last_name.setText("Doe");
+        field_street.setText("99 Street Rd");
+        field_city.setText("Columbia");
+        field_state.setText("SC");
+        field_zipcode.setText("29201");
+        field_email.setText("user0@gmail.com");
+        field_password.setText("password1");
+        field_confirm_password.setText("password1");
+        field_phone.setText("8039999999");
+        field_emergency_phone.setText("8039999998");
+        field_mm.setText("1");
+        field_dd.setText("1");
+        field_yyyy.setText("1999");
+        btn_pref_email.setSelected(true);
+        field_emergency_pref_call.setSelected(true);
+        field_emergency_email.setText("emergency0@gmail.com");
+
+        radioButtonToEnum.put(btn_pref_call, ContactPreference.CALL);
+        radioButtonToEnum.put(btn_pref_email, ContactPreference.EMAIL);
+        radioButtonToEnum.put(btn_pref_text, ContactPreference.TEXT);
+        radioButtonToEnum.put(field_emergency_pref_call, ContactPreference.CALL);
+        radioButtonToEnum.put(field_emergency_pref_email, ContactPreference.EMAIL);
+        radioButtonToEnum.put(field_emergency_pref_text, ContactPreference.TEXT);
     }
 }

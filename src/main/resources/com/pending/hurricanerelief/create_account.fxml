@@ -57,21 +57,12 @@
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" textFill="#0b2d5b" />
-                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="btn_pref_call" mnemonicParsing="false" text="Call">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="btn_pref_text" mnemonicParsing="false" text="Text">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
+                              <fx:define>
+                                 <ToggleGroup fx:id="preferenceGroup" />
+                              </fx:define>
+                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="btn_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="btn_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup" />
                            </children>
                         </HBox>
                      </children>
@@ -126,21 +117,12 @@
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" textFill="#0b2d5b" />
-                              <RadioButton fx:id="field_emergency_pref_email" mnemonicParsing="false" text="Email">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup>
-                              </RadioButton>
+                              <fx:define>
+                                 <ToggleGroup fx:id="preferenceGroup1" />
+                              </fx:define>
+                              <RadioButton fx:id="field_emergency_pref_email" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup1" />
+                              <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup1" />
+                              <RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup1" />
                            </children>
                         </HBox>
                      </children>

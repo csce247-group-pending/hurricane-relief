@@ -36,8 +36,8 @@ public class LoginController extends ApplicationController implements Initializa
     void login(ActionEvent event) {
         String email = email_field.getText();
         String password = password_field.getText();
-        email = "averagejoe@gmail.com";
-        password = "password1";
+//        email = "averagejoe@gmail.com";
+//        password = "password1";
         String loginResult = application.attemptLogin(email, password);
         System.out.println(loginResult);
         if (loginResult != null) App.setRoot("home");
