@@ -99,73 +99,93 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox spacing="10.0" styleClass="request-card">
-                     <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                  <VBox fx:id="vbox_members" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Add Member" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
-                        <HBox spacing="10.0">
+                        <VBox prefWidth="323.0" spacing="10.0" styleClass="request-card">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
                            <children>
-                              <TextField promptText="First Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField promptText="Last Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                              <Label text="Member 1" textFill="#0b2d5b">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <TextField promptText="First Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                                    <TextField promptText="Last Name" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                                 </children>
+                              </HBox>
+                              <Label text="Needs" textFill="#0b2d5b">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <GridPane hgap="10.0" vgap="6.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" prefWidth="140.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" prefWidth="140.0" />
+                                 </columnConstraints>
+                                 <children>
+                                    <CheckBox text="Food" />
+                                    <CheckBox text="Pet Shelter" GridPane.columnIndex="1" />
+                                    <CheckBox text="Water" GridPane.rowIndex="1" />
+                                    <CheckBox text="Evacuation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <CheckBox text="Medical care" GridPane.rowIndex="2" />
+                                    <CheckBox text="Transportation" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <CheckBox text="Shelter" GridPane.rowIndex="3" />
+                                    <CheckBox text="Other" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                 </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
+                              </GridPane>
+                              <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                 <children>
+                                    <Label text="Type:" textFill="#0b2d5b" />
+                                    <RadioButton selected="true" text="Human">
+                                       <toggleGroup>
+                                          <ToggleGroup fx:id="memberTypeGroup" />
+                                       </toggleGroup>
+                                    </RadioButton>
+                                    <RadioButton text="Pet" toggleGroup="$memberTypeGroup" />
+                                 </children>
+                              </HBox>
+                              <Label text="Date of birth" textFill="#0b2d5b">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <TextField promptText="MM" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                                    <TextField promptText="DD" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                                    <TextField promptText="YYYY" styleClass="input-container" HBox.hgrow="ALWAYS" />
+                                 </children>
+                              </HBox>
                            </children>
-                        </HBox>
-                        <Label text="Needs" textFill="#0b2d5b"><font><Font name="System Bold" size="13.0" /></font></Label>
-                        <GridPane hgap="10.0" vgap="6.0">
-                           <columnConstraints>
-                              <ColumnConstraints hgrow="SOMETIMES" prefWidth="140.0" />
-                              <ColumnConstraints hgrow="SOMETIMES" prefWidth="140.0" />
-                           </columnConstraints>
-                           <children>
-                              <CheckBox text="Food" />
-                              <CheckBox text="Pet Shelter" GridPane.columnIndex="1" />
-                              <CheckBox text="Water" GridPane.rowIndex="1" />
-                              <CheckBox text="Evacuation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <CheckBox text="Medical care" GridPane.rowIndex="2" />
-                              <CheckBox text="Transportation" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <CheckBox text="Shelter" GridPane.rowIndex="3" />
-                              <CheckBox text="Other" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                           </children>
-                           <rowConstraints>
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                           </rowConstraints>
-                        </GridPane>
-                        <HBox alignment="CENTER_LEFT" spacing="15.0">
-                           <children>
-                              <Label text="Type:" textFill="#0b2d5b" />
-                              <RadioButton selected="true" text="Human">
-                                 <toggleGroup><ToggleGroup fx:id="memberTypeGroup" /></toggleGroup>
-                              </RadioButton>
-                              <RadioButton text="Pet" toggleGroup="$memberTypeGroup" />
-                           </children>
-                        </HBox>
-                        <Label text="Date of birth" textFill="#0b2d5b"><font><Font name="System Bold" size="13.0" /></font></Label>
-                        <HBox spacing="10.0">
-                           <children>
-                              <TextField promptText="MM" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField promptText="DD" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                              <TextField promptText="YYYY" styleClass="input-container" HBox.hgrow="ALWAYS" />
-                           </children>
-                        </HBox>
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-secondary" text="Add Another Member +" />
+                        </VBox>
                      </children>
                   </VBox>
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="48.0" styleClass="btn-primary" text="Submit Request" />
+                  <Button fx:id="btn_add_member" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#addMember" prefHeight="40.0" styleClass="btn-secondary" text="Add Another Member +" />
+                  <Button fx:id="btn_submit" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#submit" prefHeight="48.0" styleClass="btn-primary" text="Submit Request" />
                </children>
             </VBox>
          </content>
       </ScrollPane>
       <HBox prefHeight="80.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <Button prefWidth="100.0" styleClass="nav-btn" fx:id="nav_home">
+            <Button fx:id="nav_home" prefWidth="100.0" styleClass="nav-btn">
                <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/home.png" /></image></ImageView><Label text="Home" textFill="#0b2d5b" /></children></VBox></graphic>
             </Button>
-            <Button prefWidth="100.0" styleClass="nav-btn" fx:id="nav_shelters">
+            <Button fx:id="nav_shelters" prefWidth="100.0" styleClass="nav-btn">
                <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox></graphic>
             </Button>
-            <Button prefWidth="100.0" styleClass="nav-btn" fx:id="nav_requests">
+            <Button fx:id="nav_requests" prefWidth="100.0" styleClass="nav-btn">
                <graphic>
                   <VBox alignment="CENTER">
                      <children>
@@ -177,7 +197,7 @@
                   </VBox>
                </graphic>
             </Button>
-            <Button prefWidth="100.0" styleClass="nav-btn" fx:id="nav_account">
+            <Button fx:id="nav_account" prefWidth="100.0" styleClass="nav-btn">
                <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView><Label text="Account" textFill="#0b2d5b" /></children></VBox></graphic>
             </Button>
          </children>

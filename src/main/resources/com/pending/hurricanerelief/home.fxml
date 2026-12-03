@@ -7,11 +7,8 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -164,61 +161,6 @@
                               <Button mnemonicParsing="false" styleClass="btn-borderless" text="Past Requests &gt;" />
                            </children>
                         </HBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" styleClass="request-card">
-                           <padding>
-                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                           </padding>
-                           <children>
-                              <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label styleClass="request-card-h1" text="Description" textFill="#0b2d5b">
-                                       <font>
-                                          <Font name="System Bold" size="16.0" />
-                                       </font>
-                                    </Label>
-                                    <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
-                                    <Label alignment="CENTER_RIGHT" contentDisplay="RIGHT" styleClass="request-card-status" text="Assigned" textFill="#2e7d32" />
-                                 </children>
-                              </HBox>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="request-card-body" text="Me and my family need evacuation." wrapText="true" />
-                              <GridPane maxWidth="1.7976931348623157E308">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
-                                </rowConstraints>
-                                 <children>
-                                    <Label styleClass="request-card-key" text="Assigned To:" textFill="#0b2d5b" />
-                                    <Label styleClass="request-card-key" text="ETA:" textFill="#0b2d5b" GridPane.rowIndex="1">
-                                       <GridPane.margin>
-                                          <Insets top="10.0" />
-                                       </GridPane.margin>
-                                    </Label>
-                                    <Label alignment="CENTER_RIGHT" contentDisplay="RIGHT" styleClass="request-card-value" text="Lucy Lifesaver" textFill="#0b2d5b" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="ALWAYS">
-                                       <font>
-                                          <Font name="System Bold" size="13.0" />
-                                       </font>
-                                    </Label>
-                                    <Label styleClass="request-card-value" text="10 minutes" textFill="#0b2d5b" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1">
-                                       <font>
-                                          <Font name="System Bold" size="13.0" />
-                                       </font>
-                                       <GridPane.margin>
-                                          <Insets top="10.0" />
-                                       </GridPane.margin>
-                                    </Label>
-                                 </children>
-                              </GridPane>
-                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="45.0" styleClass="btn-primary" text="View Details" textFill="WHITE">
-                                 <font>
-                                    <Font name="System Bold" size="16.0" />
-                                 </font>
-                              </Button>
-                           </children>
-                        </VBox>
                      </children>
                   </VBox>
                </children>

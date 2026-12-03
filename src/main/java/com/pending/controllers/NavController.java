@@ -4,7 +4,11 @@ import com.pending.hurricanerelief.App;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -25,6 +29,7 @@ public abstract class NavController extends ApplicationController implements Ini
     @FXML
     void account(ActionEvent event) {
         System.out.println("account");
+        App.setRoot("account_settings");
     }
 
     @FXML
@@ -47,6 +52,24 @@ public abstract class NavController extends ApplicationController implements Ini
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+//        Parent root = App.getScene().getRoot();
+//        HBox nav = new HBox();
+//
+//        nav_home = new Button();
+//        nav_shelters = new Button();
+//        nav_requests = new Button();
+//        nav_account = new Button();
+//        nav.getChildren().addAll(
+//                nav_home,
+//                nav_shelters,
+//                nav_requests,
+//                nav_account
+//        );
+//
+//        for (Node navButton: nav.getChildren()) {
+//            //((Parent)navButton).getChildren().addAll();
+//        }
+
         nav_account.setOnAction(this::account);
         nav_home.setOnAction(this::home);
         nav_requests.setOnAction(this::requests);

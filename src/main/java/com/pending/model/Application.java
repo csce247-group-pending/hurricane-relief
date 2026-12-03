@@ -180,6 +180,10 @@ public class Application {
                 + currentUser.getLastName();
     }
 
+    public User getCurrentUser() {
+        return currentUser;
+    }
+
     /**
      * Creates a relief request for the current user.
      *
@@ -450,7 +454,7 @@ public class Application {
             return database.getSortedReliefRequests(volunteer.getSorter());
         }
 
-        return database.getRequests();
+        return currentUser.getUserReliefRequests();
     }
 
     /**

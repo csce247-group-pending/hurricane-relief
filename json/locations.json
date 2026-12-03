@@ -173,5 +173,19 @@
         "street": "99 Street Rd",
         "id": "abb6d577-83e8-4ba2-8841-2491e0203e9d",
         "state": "SC"
+    },
+    {
+        "zip": "29201",
+        "city": "Columbia",
+        "street": "99 Street Rd",
+        "id": "9240dc98-5d76-403d-9b99-23214b2dce0e",
+        "state": "SC"
+    },
+    {
+        "zip": "29201",
+        "city": "Columbia",
+        "street": "99 Street Rd",
+        "id": "45112ff8-6c49-4f72-94e5-0417ae1a5bf4",
+        "state": "SC"
     }
 ]
