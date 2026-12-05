@@ -25,27 +25,25 @@
             fx:controller="com.pending.controllers.AccountSettingsController">
 
    <children>
-      <AnchorPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar"
-                  AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-                  AnchorPane.topAnchor="0.0">
+      <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Button layoutX="10.0" layoutY="20.0" mnemonicParsing="false"
-                    styleClass="btn-borderless" text="&lt;" textFill="WHITE">
-               <font>
-                  <Font name="System Bold" size="22.0" />
-               </font>
-            </Button>
-
-            <Label alignment="CENTER" layoutY="24.0"
-                   maxWidth="1.7976931348623157E308"
-                   text="Account Settings" textFill="WHITE"
-                   AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
-               <font>
-                  <Font name="System Bold" size="22.0" />
-               </font>
+            <Label alignment="CENTER" text="Account Settings" textFill="WHITE">
+               <font><Font name="System Bold" size="22.0" /></font>
             </Label>
+            <Button mnemonicParsing="false" styleClass="btn-borderless" StackPane.alignment="CENTER_LEFT">
+               <StackPane.margin>
+                  <Insets left="15.0" />
+               </StackPane.margin>
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/Back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
-      </AnchorPane>
+      </StackPane>
 
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
                   AnchorPane.bottomAnchor="80.0"

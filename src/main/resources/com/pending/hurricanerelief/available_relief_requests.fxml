@@ -15,16 +15,25 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.AvailableReliefRequestsController">
    <children>
-      <AnchorPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Button layoutX="10.0" layoutY="20.0" mnemonicParsing="false" styleClass="btn-borderless" text="&lt;" textFill="WHITE">
+            <Label alignment="CENTER" text="Available Relief Requests" textFill="WHITE">
                <font><Font name="System Bold" size="22.0" /></font>
-            </Button>
-            <Label fx:id="label_header" alignment="CENTER" layoutY="24.0" maxWidth="1.7976931348623157E308" text="Available Relief Requests" textFill="WHITE" AnchorPane.leftAnchor="45.0" AnchorPane.rightAnchor="45.0">
-               <font><Font name="System Bold" size="20.0" /></font>
             </Label>
+            <Button mnemonicParsing="false" styleClass="btn-borderless" StackPane.alignment="CENTER_LEFT">
+               <StackPane.margin>
+                  <Insets left="15.0" />
+               </StackPane.margin>
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/Back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
-      </AnchorPane>
+      </StackPane>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
          <content>
             <VBox fx:id="vbox_requests" spacing="15.0" styleClass="main-content">

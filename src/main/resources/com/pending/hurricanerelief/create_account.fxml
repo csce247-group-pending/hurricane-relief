@@ -8,25 +8,37 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.CreateAccountController">
    <children>
-      <AnchorPane layoutY="-114.0" minHeight="75.0" prefHeight="80.0" prefWidth="380.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Button layoutX="10.0" layoutY="20.0" mnemonicParsing="false" styleClass="btn-borderless" text="&lt;" textFill="WHITE">
-               <font><Font name="System Bold" size="22.0" /></font>
-            </Button>
-            <Label alignment="CENTER" layoutY="24.0" maxWidth="1.7976931348623157E308" text="Create New Account" textFill="WHITE" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
+            <Label alignment="CENTER" text="Create New Account" textFill="WHITE">
                <font><Font name="System Bold" size="22.0" /></font>
             </Label>
+            <Button mnemonicParsing="false" styleClass="btn-borderless" StackPane.alignment="CENTER_LEFT">
+               <StackPane.margin>
+                  <Insets left="15.0" />
+               </StackPane.margin>
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/Back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
-      </AnchorPane>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="879.0" prefWidth="380.0" vvalue="1.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
+      </StackPane>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="879.0" prefWidth="380.0" vvalue="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
          <content>
             <VBox prefHeight="826.0" prefWidth="364.0" spacing="16.0" styleClass="main-content">
                <padding><Insets bottom="30.0" left="20.0" right="20.0" top="20.0" /></padding>
@@ -61,7 +73,10 @@
                               <fx:define>
                                  <ToggleGroup fx:id="preferenceGroup" />
                               </fx:define>
-                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="preferenceGroup" />
+                                 </toggleGroup></RadioButton>
                               <RadioButton fx:id="btn_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup" />
                               <RadioButton fx:id="btn_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup" />
                            </children>
@@ -122,7 +137,10 @@
                                  <ToggleGroup fx:id="preferenceGroup1" />
                               </fx:define>
                               <RadioButton fx:id="field_emergency_pref_email" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup" />
-                              <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup1" />
+                              <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="preferenceGroup1" />
+                                 </toggleGroup></RadioButton>
                               <RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup1" />
                            </children>
                         </HBox>
