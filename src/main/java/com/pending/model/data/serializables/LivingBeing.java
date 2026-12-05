@@ -184,10 +184,12 @@ public class LivingBeing extends Serializable {
      */
     @Override
     public String toString() {
-
-        String reliefNeedsString = "Relief Needs: " + reliefNeeds.get(0);
-        for(int i = 1; i < reliefNeeds.size(); ++i) {
-            reliefNeedsString += ", " + reliefNeeds.get(i);
+        String reliefNeedsString = "";
+        if (!reliefNeeds.isEmpty()) {
+            reliefNeedsString = "Relief Needs: " + reliefNeeds.get(0);
+            for (int i = 1; i < reliefNeeds.size(); ++i) {
+                reliefNeedsString += ", " + reliefNeeds.get(i);
+            }
         }
 
         return firstName + " " + lastName

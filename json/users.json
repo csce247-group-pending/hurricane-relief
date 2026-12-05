@@ -64,7 +64,19 @@
         "first_name": "Average",
         "user_relief_requests": [
             "2ce1ccde-886a-45f2-9d5a-9d74f399df73",
-            "d03bdc30-aeb7-450b-b8aa-031e14dbe916"
+            "d03bdc30-aeb7-450b-b8aa-031e14dbe916",
+            "c466e51d-d685-4b56-96c5-0bbb4aa9e8d6",
+            "9780da92-8dd2-46a9-919a-831e951e31f7",
+            "5f529dfa-e839-4a4d-9b6a-16143d8d6aeb",
+            "e75786c1-27b9-4c6f-bfaf-1aeb21fd7742",
+            "0edf90ac-5d5f-4159-b69b-58f65287983e",
+            "c2bcc314-dd3f-4c37-88a8-c96059f0b19a",
+            "617747e5-8614-406a-9748-9c30a52b47f3",
+            "a42baca3-22f7-4f98-8ece-109e86c32833",
+            "9d5e3888-05fc-4331-9b87-ac6f42ebd171",
+            "f79e4732-5857-4920-a337-b568e03fc87e",
+            "2cb3eed9-212e-43be-9862-4937ea58ec88",
+            "a19bd729-5805-4f70-bc82-3bb371a1f6b0"
         ],
         "emergency_contact": "c2bb4710-f6bf-4b2a-bb57-75b254a80d50"
     },
@@ -118,5 +130,24 @@
             
         ],
         "emergency_contact": "a7362c61-ba85-4082-b096-acd8617affce"
+    },
+    {
+        "relief_needs": [
+            "TRANSPORTATION",
+            "SHELTER",
+            "MEDICAL_CARE"
+        ],
+        "password": "Buddy1&",
+        "date_of_birth": "1952-11-02",
+        "last_name": "Carter",
+        "location": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
+        "user_contact": "43d5544f-150a-4090-ab36-d3ade80c113a",
+        "id": "ce02c0ce-fba9-4e3f-aba7-c0dc06a60279",
+        "type": "HUMAN",
+        "first_name": "James",
+        "user_relief_requests": [
+            "0488f5a1-2f84-428a-ae4c-32ce288c6b00"
+        ],
+        "emergency_contact": "5fd57f21-fc8b-4621-a9d7-1d41826af3e5"
     }
 ]

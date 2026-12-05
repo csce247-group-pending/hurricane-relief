@@ -393,7 +393,17 @@ public class Database {
      * @return the matching living being, or null if none exists
      */
     public LivingBeing getLivingBeingByUUID(UUID id) {
-        return livingBeings.getObjectByUUID(id);
+        LivingBeing output =  livingBeings.getObjectByUUID(id);
+        if (output == null) {
+            output = users.getObjectByUUID(id);
+        }
+        if (output == null) {
+            output = volunteers.getObjectByUUID(id);
+        }
+        if (output == null) {
+            output = shelterManagers.getObjectByUUID(id);
+        }
+        return output;
     }
 
     /**
@@ -403,7 +413,14 @@ public class Database {
      * @return the matching user, or null if none exists
      */
     public User getUserByUUID(UUID id) {
-        return users.getObjectByUUID(id);
+        User output =  users.getObjectByUUID(id);
+        if (output == null) {
+            output = volunteers.getObjectByUUID(id);
+        }
+        if (output == null) {
+            output = shelterManagers.getObjectByUUID(id);
+        }
+        return output;
     }
 
     /**

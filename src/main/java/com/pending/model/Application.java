@@ -16,6 +16,7 @@ import com.pending.model.data.serializables.User;
 import com.pending.model.data.serializables.Volunteer;
 import com.pending.model.enums.ContactPreference;
 import com.pending.model.enums.LivingBeingType;
+import com.pending.model.enums.ReliefStatus;
 import com.pending.model.enums.ReliefType;
 
 /**
@@ -193,7 +194,7 @@ public class Application {
     public boolean createReliefRequest(String description) {
         return database.createReliefRequest(currentUser, description,
                 currentUser.getLocation(),
-                new ArrayList<LivingBeing>(List.of(currentUser)),
+                new ArrayList<>(List.of(currentUser)),
                 currentUser.getUserContact());
     }
 
@@ -314,6 +315,24 @@ public class Application {
         }
 
         return completed;
+    }
+
+    /**
+     * Cancels a relief request..
+     *
+     * @return true if the request was canceled; otherwise false
+     */
+    public boolean cancelReliefRequest(ReliefRequest reliefRequest) {
+        if (reliefRequest.getAssignedTo() != null) {
+            reliefRequest.getAssignedTo().setTask(null);
+            reliefRequest.setAssignedTo(null);
+            database.write(Volunteer.class);
+        }
+
+        reliefRequest.setStatus(ReliefStatus.CANCELED);
+        database.write(ReliefRequest.class);
+
+        return true;
     }
 
     /**
@@ -688,7 +707,16 @@ public class Application {
                 parsedNeeds
         );
 
-        pendingGroupMembers.add(member);
+        addMemberToReliefGroup(member);
+    }
+
+    /**
+     * Adds a living being to pending relief group.
+     *
+     * @param livingBeing the living being to add
+     */
+    public void addMemberToReliefGroup(LivingBeing livingBeing) {
+        pendingGroupMembers.add(livingBeing);
     }
 
     /**
@@ -705,13 +733,41 @@ public class Application {
         if (pendingGroupMembers.isEmpty()) {
             pendingGroupMembers.add(currentUser);
         }
+        System.out.println(pendingGroupMembers);
 
         boolean success = database.createReliefRequest(
                 currentUser,
                 description,
                 currentUser.getLocation(),
-                new ArrayList<>(pendingGroupMembers),
+                pendingGroupMembers,
                 currentUser.getUserContact()
+        );
+
+        pendingGroupMembers = new ArrayList<>();
+        return success;
+    }
+
+    /**
+     * Submits a relief request using the staged family or group members.
+     *
+     * @param description a description of the needed assistance
+     * @return true if the request was submitted; otherwise false
+     */
+    public boolean submitGroupReliefRequest(String description, Location location, Contact contact) {
+        if (currentUser == null) {
+            return false;
+        }
+
+        if (pendingGroupMembers.isEmpty()) {
+            pendingGroupMembers.add(currentUser);
+        }
+
+        boolean success = database.createReliefRequest(
+                currentUser,
+                description,
+                location,
+                new ArrayList<>(pendingGroupMembers),
+                contact
         );
 
         pendingGroupMembers.clear();

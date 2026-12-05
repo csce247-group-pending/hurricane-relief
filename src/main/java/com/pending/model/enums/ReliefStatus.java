@@ -11,5 +11,7 @@ public enum ReliefStatus {
     ASSIGNED,
 
     /** The requested assistance has been completed. */
-    COMPLETED
+    COMPLETED,
+
+    CANCELED
 }

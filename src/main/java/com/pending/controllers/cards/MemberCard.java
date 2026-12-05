@@ -1,5 +1,6 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.NeedsCheckboxGrid;
 import com.pending.model.data.serializables.LivingBeing;
 import com.pending.model.enums.LivingBeingType;
 import com.pending.model.enums.ReliefType;
@@ -17,31 +18,11 @@ import java.util.ResourceBundle;
 
 public class MemberCard extends Card {
     private int index;
-    private static final ArrayList<String> checkboxNames = new ArrayList<>(Arrays.asList(
-            "Food",
-            "Pet Shelter",
-            "Water",
-            "Evacuation",
-            "Medical Care",
-            "Transportation",
-            "Shelter",
-            "Other"
-    ));
-    private static final ArrayList<ReliefType> checkboxValues = new ArrayList<>(Arrays.asList(
-            ReliefType.FOOD,
-            ReliefType.PET_SHELTER,
-            ReliefType.WATER,
-            ReliefType.EVACUATION,
-            ReliefType.MEDICAL_CARE,
-            ReliefType.TRANSPORTATION,
-            ReliefType.SHELTER,
-            ReliefType.OTHER
-    ));
 
     private TextField firstName;
     private TextField lastName;
 
-    private GridPane checkboxGrid;
+    private NeedsCheckboxGrid checkboxGrid;
 
     private ToggleGroup typeGroup;
     private RadioButton humanRadioButton;
@@ -62,7 +43,6 @@ public class MemberCard extends Card {
         ObservableList<Node> children = getChildren();
 
         Label header = new Label("Member " + index);
-        header.getStyleClass().add()
 
         HBox name = new HBox();
         firstName = new TextField();
@@ -73,12 +53,8 @@ public class MemberCard extends Card {
         lastName.getStyleClass().add("input-container");
         name.getChildren().addAll(firstName, lastName);
 
-        checkboxGrid = new GridPane();
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 4; j++) {
-                checkboxGrid.add(new CheckBox(checkboxNames.get(2 * j + i)), i, j);
-            }
-        }
+        checkboxGrid = new NeedsCheckboxGrid();
+
 
         HBox type = new HBox();
         humanRadioButton = new RadioButton("Human");
@@ -117,13 +93,7 @@ public class MemberCard extends Card {
         LivingBeing livingBeing = new LivingBeing();
         livingBeing.setFirstName(firstName.getText().strip());
         livingBeing.setLastName(lastName.getText().strip());
-        livingBeing.setReliefNeeds(new ArrayList<>());
-        for (int i = 0; i < 8; i++) {
-            CheckBox checkbox = (CheckBox) checkboxGrid.getChildren().get(i);
-            if (checkbox.isSelected()) {
-                livingBeing.getReliefNeeds().add(checkboxValues.get(i));
-            }
-        }
+        livingBeing.setReliefNeeds(checkboxGrid.getNeeds());
 
         RadioButton selectedToggle = (RadioButton) typeGroup.getSelectedToggle();
         if (selectedToggle == humanRadioButton) {

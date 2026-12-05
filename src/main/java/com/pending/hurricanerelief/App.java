@@ -2,6 +2,7 @@ package com.pending.hurricanerelief;
 
 import java.io.IOException;
 
+import com.pending.model.data.serializables.ReliefRequest;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -13,7 +14,9 @@ import javafx.stage.Stage;
  */
 public class App extends Application {
 
-private static Scene scene;
+    private static Scene scene;
+
+    private static ReliefRequest currentViewedReliefRequest;
 
     /**
      * Loads the welcome-screen layout and displays the application window.
@@ -49,5 +52,13 @@ private static Scene scene;
 
     public static Scene getScene() {
         return scene;
+    }
+
+    public static ReliefRequest getCurrentViewedReliefRequest() {
+        return currentViewedReliefRequest;
+    }
+
+    public static void setCurrentViewedReliefRequest(ReliefRequest currentViewedReliefRequest) {
+        App.currentViewedReliefRequest = currentViewedReliefRequest;
     }
 }

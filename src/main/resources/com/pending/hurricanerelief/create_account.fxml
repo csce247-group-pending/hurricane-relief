@@ -10,6 +10,7 @@
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -25,7 +26,7 @@
             </Label>
          </children>
       </AnchorPane>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="879.0" prefWidth="380.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="879.0" prefWidth="380.0" vvalue="1.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
          <content>
             <VBox prefHeight="826.0" prefWidth="364.0" spacing="16.0" styleClass="main-content">
                <padding><Insets bottom="30.0" left="20.0" right="20.0" top="20.0" /></padding>
@@ -60,7 +61,10 @@
                               <fx:define>
                                  <ToggleGroup fx:id="preferenceGroup" />
                               </fx:define>
-                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="btn_pref_email" mnemonicParsing="false" text="Email">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="preferenceGroup" />
+                                 </toggleGroup></RadioButton>
                               <RadioButton fx:id="btn_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup" />
                               <RadioButton fx:id="btn_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup" />
                            </children>
@@ -120,7 +124,10 @@
                               <fx:define>
                                  <ToggleGroup fx:id="preferenceGroup1" />
                               </fx:define>
-                              <RadioButton fx:id="field_emergency_pref_email" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup1" />
+                              <RadioButton fx:id="field_emergency_pref_email" mnemonicParsing="false" text="Email">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="preferenceGroup1" />
+                                 </toggleGroup></RadioButton>
                               <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup1" />
                               <RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup1" />
                            </children>
@@ -128,6 +135,13 @@
                      </children>
                   </VBox>
                   <Button fx:id="btn_create_account" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#createAccount" prefHeight="48.0" styleClass="btn-primary" text="Create Account" />
+                  <HBox>
+                     <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="label_error" alignment="CENTER" contentDisplay="CENTER" minHeight="-Infinity" text="An error occurred. Please complete all required fields." textAlignment="CENTER" textFill="RED" textOverrun="CLIP" wrapText="true" />
+                        <Region HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
          </content>

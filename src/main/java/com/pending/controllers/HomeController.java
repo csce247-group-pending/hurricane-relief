@@ -4,6 +4,7 @@ import com.pending.controllers.cards.RequestCard;
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import com.pending.model.data.serializables.ReliefRequest;
+import com.pending.model.enums.ReliefStatus;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -41,23 +42,33 @@ public class HomeController extends NavController {
     @FXML
     private Button btn_new_request;
 
+    @FXML
+    private Button btn_past_requests;
+
     private ArrayList<VBox> getReliefRequestCards() {
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         ArrayList<VBox> output = new ArrayList<>();
         for (ReliefRequest reliefRequest: reliefRequests) {
-            VBox body = new VBox();
-            output.add(new RequestCard(reliefRequest));
+            if (reliefRequest.getStatus() != ReliefStatus.COMPLETED && reliefRequest.getStatus() != ReliefStatus.CANCELED) {
+                output.add(new RequestCard(reliefRequest));
+            }
         }
         return output;
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        super.initialize(location, resources);
         vbox_requests.getChildren().addAll(getReliefRequestCards());
     }
 
     @FXML
     public void newRequest() {
         App.setRoot("create_request_relief");
+    }
+
+    @FXML
+    public void pastRequests() {
+        App.setRoot("available_relief_requests");
     }
 }

@@ -187,5 +187,12 @@
         "street": "99 Street Rd",
         "id": "45112ff8-6c49-4f72-94e5-0417ae1a5bf4",
         "state": "SC"
+    },
+    {
+        "zip": "29401",
+        "city": "Charleston",
+        "street": "32 Legare St",
+        "id": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
+        "state": "SC"
     }
 ]

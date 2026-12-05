@@ -1,68 +1,260 @@
 [
-  {
-    "id": "d03bdc30-aeb7-450b-b8aa-031e14dbe916",
-    "status": "REQUESTED",
-    "description": "Need water and shelter",
-    "location": "e7a31b40-9f5c-4c6e-82b1-5e8d7120a399",
-    "types": [
-      "WATER",
-      "SHELTER"
-    ],
-    "contact": "f340bd1e-ac2d-465d-9dae-eadff3aea712"
-  },
-  {
-    "id": "a8b27341-945e-4c28-8742-1e9b253b8f1c",
-    "status": "REQUESTED",
-    "description": "Needs medical care and shelter due to flooding.",
-    "location": "1f2a3489-0e42-4917-b715-e24395641755",
-    "types": [
-      "MEDICAL_CARE",
-      "SHELTER"
-    ],
-    "contact": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
-  },
-  {
-    "id": "2ce1ccde-886a-45f2-9d5a-9d74f399df73",
-    "status": "ASSIGNED",
-    "description": "Need food.",
-    "location": "c2b47624-88e1-474d-8482-762f9379a445",
-    "types": [
-      "FOOD"
-    ],
-    "contact": "991ec306-98dc-4dbb-bbdc-225e99b356f3",
-    "assigned_to": "3a2b1c0d-4e5f-4a6b-8c7d-200000000017"
-  },
-  {
-    "id": "528f413a-a1b2-450c-b930-14e9f78322a1",
-    "status": "REQUESTED",
-    "description": "Family needs food and shelter after a tree fell on their home.",
-    "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
-    "types": [
-      "FOOD",
-      "SHELTER"
-    ],
-    "contact": "716e2075-5d56-482f-b109-c3068b50528d"
-  },
-  {
-    "id": "19b4e723-8c4d-491a-a021-998f45b736e4",
-    "status": "ASSIGNED",
-    "description": "Diabetic patient requires immediate medical care and fresh drinking water.",
-    "location": "15bbffba-79e4-40e5-8123-af76a2707c3f",
-    "types": [
-      "MEDICAL_CARE",
-      "WATER"
-    ],
-    "contact": "0108660c-72df-41af-8ada-397bd344ef27",
-    "assigned_to": "3a2b1c0d-4e5f-4a6b-8c7d-200000000011"
-  },
-  {
-    "id": "84c9f16d-31b7-46c5-92a0-410d8a69123c",
-    "status": "REQUESTED",
-    "description": "Local neighborhood is cut off and urgently needs food supplies.",
-    "location": "7d5e9b10-63a2-41f8-9a4c-0d82e174b593",
-    "types": [
-      "FOOD"
-    ],
-    "contact": "c2bb4710-f6bf-4b2a-bb57-75b254a80d50"
-  }
+    {
+        "types": [
+            "WATER",
+            "SHELTER"
+        ],
+        "living_beings": [
+            
+        ],
+        "contact": "f340bd1e-ac2d-465d-9dae-eadff3aea712",
+        "description": "Need water and shelter",
+        "location": "e7a31b40-9f5c-4c6e-82b1-5e8d7120a399",
+        "id": "d03bdc30-aeb7-450b-b8aa-031e14dbe916",
+        "status": "REQUESTED"
+    },
+    {
+        "types": [
+            "MEDICAL_CARE",
+            "SHELTER"
+        ],
+        "living_beings": [
+            
+        ],
+        "contact": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "description": "Needs medical care and shelter due to flooding.",
+        "location": "1f2a3489-0e42-4917-b715-e24395641755",
+        "id": "a8b27341-945e-4c28-8742-1e9b253b8f1c",
+        "status": "REQUESTED"
+    },
+    {
+        "types": [
+            "FOOD"
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "991ec306-98dc-4dbb-bbdc-225e99b356f3",
+        "description": "Need food.",
+        "location": "c2b47624-88e1-474d-8482-762f9379a445",
+        "id": "2ce1ccde-886a-45f2-9d5a-9d74f399df73",
+        "status": "ASSIGNED",
+        "assigned_to": "3a2b1c0d-4e5f-4a6b-8c7d-200000000017"
+    },
+    {
+        "types": [
+            "FOOD",
+            "SHELTER"
+        ],
+        "living_beings": [
+            
+        ],
+        "contact": "716e2075-5d56-482f-b109-c3068b50528d",
+        "description": "Family needs food and shelter after a tree fell on their home.",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "528f413a-a1b2-450c-b930-14e9f78322a1",
+        "status": "REQUESTED"
+    },
+    {
+        "types": [
+            "MEDICAL_CARE",
+            "WATER"
+        ],
+        "living_beings": [
+            
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "Diabetic patient requires immediate medical care and fresh drinking water.",
+        "location": "15bbffba-79e4-40e5-8123-af76a2707c3f",
+        "id": "19b4e723-8c4d-491a-a021-998f45b736e4",
+        "status": "ASSIGNED",
+        "assigned_to": "3a2b1c0d-4e5f-4a6b-8c7d-200000000011"
+    },
+    {
+        "types": [
+            "FOOD"
+        ],
+        "living_beings": [
+            
+        ],
+        "contact": "c2bb4710-f6bf-4b2a-bb57-75b254a80d50",
+        "description": "Local neighborhood is cut off and urgently needs food supplies.",
+        "location": "7d5e9b10-63a2-41f8-9a4c-0d82e174b593",
+        "id": "84c9f16d-31b7-46c5-92a0-410d8a69123c",
+        "status": "REQUESTED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "c466e51d-d685-4b56-96c5-0bbb4aa9e8d6",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "9780da92-8dd2-46a9-919a-831e951e31f7",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "5f529dfa-e839-4a4d-9b6a-16143d8d6aeb",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "e75786c1-27b9-4c6f-bfaf-1aeb21fd7742",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "0edf90ac-5d5f-4159-b69b-58f65287983e",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            "MEDICAL_CARE",
+            "PET_SHELTER",
+            "SHELTER",
+            "TRANSPORTATION"
+        ],
+        "living_beings": [
+            "b3f13c7e-d13c-4ee3-988a-2b36d04ebbad",
+            "356b450a-03a8-4638-9a3d-2209fb374e8a",
+            "de3cb364-9bbe-4ee5-a85c-3c961324ef94"
+        ],
+        "contact": "43d5544f-150a-4090-ab36-d3ade80c113a",
+        "description": "Need a Ford F-350 to give us a ride to the nearest pet-friendly shelter",
+        "location": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
+        "id": "0488f5a1-2f84-428a-ae4c-32ce288c6b00",
+        "status": "REQUESTED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "c2bcc314-dd3f-4c37-88a8-c96059f0b19a",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "617747e5-8614-406a-9748-9c30a52b47f3",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "a42baca3-22f7-4f98-8ece-109e86c32833",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "9d5e3888-05fc-4331-9b87-ac6f42ebd171",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "f79e4732-5857-4920-a337-b568e03fc87e",
+        "status": "CANCELED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "2cb3eed9-212e-43be-9862-4937ea58ec88",
+        "status": "REQUESTED"
+    },
+    {
+        "types": [
+            
+        ],
+        "living_beings": [
+            "9097baea-66ad-43fe-9970-0aa7afe1ac10"
+        ],
+        "contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "description": "",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "id": "a19bd729-5805-4f70-bc82-3bb371a1f6b0",
+        "status": "REQUESTED"
+    }
 ]

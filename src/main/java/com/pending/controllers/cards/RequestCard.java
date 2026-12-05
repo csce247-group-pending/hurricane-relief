@@ -1,5 +1,6 @@
 package com.pending.controllers.cards;
 
+import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.ReliefRequest;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -16,6 +17,7 @@ public class RequestCard extends Card {
     public RequestCard(ReliefRequest reliefRequest) {
         super();
         this.reliefRequest = reliefRequest;
+        initialize(null, null);
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -52,7 +54,7 @@ public class RequestCard extends Card {
         GridPane.setHgrow(assignedLabel, Priority.ALWAYS);
 
 
-        String assignedTo = reliefRequest.getAssignedTo() == null? "Nothis" : reliefRequest.getAssignedTo().getFullName();
+        String assignedTo = reliefRequest.getAssignedTo() == null? "Nobody" : reliefRequest.getAssignedTo().getFullName();
         Label assignedToValueLabel = new Label(assignedTo);
         assignedToValueLabel.getStyleClass().add("request-card-value");
 
@@ -64,7 +66,10 @@ public class RequestCard extends Card {
         details.setPrefHeight(45);
         details.setMaxWidth(Integer.MAX_VALUE);
         details.getStyleClass().add("btn-primary");
-        details.setOnAction(event -> System.out.println(reliefRequest.toStringDetailed()));
+        details.setOnAction(event -> {
+            App.setCurrentViewedReliefRequest(reliefRequest);
+            App.setRoot("relief_request_details_resident");
+        });
         this.getChildren().addAll(header, description, data, details);
     }
 }
