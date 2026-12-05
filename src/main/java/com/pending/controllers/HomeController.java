@@ -1,8 +1,10 @@
 package com.pending.controllers;
 
+import com.pending.controllers.cards.RequestCard;
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import com.pending.model.data.serializables.ReliefRequest;
+import com.pending.model.enums.ReliefStatus;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -13,12 +15,14 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class HomeController extends NavController {
@@ -35,42 +39,36 @@ public class HomeController extends NavController {
     @FXML
     private VBox vbox_requests;
 
-    private Application application;
+    @FXML
+    private Button btn_new_request;
+
+    @FXML
+    private Button btn_past_requests;
 
     private ArrayList<VBox> getReliefRequestCards() {
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         ArrayList<VBox> output = new ArrayList<>();
         for (ReliefRequest reliefRequest: reliefRequests) {
-            VBox body = new VBox();
-            body.getStyleClass().add("request-card");
-//            body.setPadding(new Insets(15));
-//            body.setSpacing(12);
-            body.setFillWidth(true);
-            HBox header = new HBox();
-            header.getChildren().addAll(
-                    new Label("Description"),
-                    new Region(),
-                    new Label(reliefRequest.getStatus().name())
-            );
-            Text description = new Text(reliefRequest.getDescription());
-            GridPane data = new GridPane();
-            data.add(new Label("Assigned to:"), 0, 0);
-            String assignedTo = reliefRequest.getAssignedTo() == null? "Nobody" : reliefRequest.getAssignedTo().getFullName();
-            data.add(new Label(assignedTo), 1, 0);
-            Button details = new Button("View Details");
-            details.setPrefHeight(45);
-            details.setMaxWidth(Integer.MAX_VALUE);
-            details.getStyleClass().add("btn-view-details");
-            details.setOnAction(event -> System.out.println(reliefRequest.toStringDetailed()));
-            body.getChildren().addAll(header, description, data, details);
-            output.add(body);
+            if (reliefRequest.getStatus() != ReliefStatus.COMPLETED && reliefRequest.getStatus() != ReliefStatus.CANCELED) {
+                output.add(new RequestCard(reliefRequest));
+            }
         }
         return output;
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        application = Application.getInstance();
+        super.initialize(location, resources);
         vbox_requests.getChildren().addAll(getReliefRequestCards());
+    }
+
+    @FXML
+    public void newRequest() {
+        App.setRoot("create_request_relief");
+    }
+
+    @FXML
+    public void pastRequests() {
+        App.setRoot("available_relief_requests");
     }
 }

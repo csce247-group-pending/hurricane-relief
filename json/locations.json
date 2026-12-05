@@ -77,11 +77,11 @@
         "state": "SC"
     },
     {
-        "id": "f623cfd7-c8c8-4b53-9f2d-b196ea124133",
-        "state": "SC",
+        "zip": "29401",
         "city": "Charleston",
         "street": "456 Volunteer Way",
-        "zip": "29401"
+        "id": "f623cfd7-c8c8-4b53-9f2d-b196ea124133",
+        "state": "SC"
     },
     {
         "zip": "29401",
@@ -98,73 +98,101 @@
         "state": "SC"
     },
     {
-        "id": "73d5b0bf-141c-4f79-8b3a-d6312764f531",
+        "zip": "29405",
+        "city": "North Charleston",
         "street": "2950 Carner Ave",
-        "city": "North Charleston",
-        "state": "SC",
-        "zip": "29405"
+        "id": "73d5b0bf-141c-4f79-8b3a-d6312764f531",
+        "state": "SC"
     },
     {
-        "id": "25991964-fc58-4ee5-995c-4f68b440cd4f",
+        "zip": "29405",
+        "city": "North Charleston",
         "street": "1000 Rivers Ave",
-        "city": "North Charleston",
-        "state": "SC",
-        "zip": "29405"
+        "id": "25991964-fc58-4ee5-995c-4f68b440cd4f",
+        "state": "SC"
     },
     {
-        "id": "2764efdb-0eb3-4fe4-bf82-c9cdac07e276",
-        "street": "14 Bond Court",
+        "zip": "29401",
         "city": "Charleston",
-        "state": "SC",
-        "zip": "29401"
+        "street": "14 Bond Court",
+        "id": "2764efdb-0eb3-4fe4-bf82-c9cdac07e276",
+        "state": "SC"
     },
     {
-        "id": "1e49896e-b3a2-4095-a733-c515972a7f32",
+        "zip": "29418",
+        "city": "North Charleston",
         "street": "3625 Ashley Phosphate Rd",
-        "city": "North Charleston",
-        "state": "SC",
-        "zip": "29418"
+        "id": "1e49896e-b3a2-4095-a733-c515972a7f32",
+        "state": "SC"
     },
     {
-        "id": "8e7ec761-37c0-4d48-ae34-f17f6bcc35a3",
+        "zip": "29418",
+        "city": "North Charleston",
         "street": "6401 Dorchester Rd",
-        "city": "North Charleston",
-        "state": "SC",
-        "zip": "29418"
+        "id": "8e7ec761-37c0-4d48-ae34-f17f6bcc35a3",
+        "state": "SC"
     },
     {
-        "id": "c4ea0735-01c6-4c4e-93c7-7008d970b749",
+        "zip": "29486",
+        "city": "Summerville",
         "street": "1624 State Rd",
-        "city": "Summerville",
-        "state": "SC",
-        "zip": "29486"
+        "id": "c4ea0735-01c6-4c4e-93c7-7008d970b749",
+        "state": "SC"
     },
     {
-        "id": "7c1b32f2-fea0-403c-aace-479cbe73a23e",
-        "street": "1053 Russellville Rd",
+        "zip": "29479",
         "city": "St Stephen",
-        "state": "SC",
-        "zip": "29479"
+        "street": "1053 Russellville Rd",
+        "id": "7c1b32f2-fea0-403c-aace-479cbe73a23e",
+        "state": "SC"
     },
     {
-        "id": "f7828557-6dd2-4aaf-b7ca-4924064aa23d",
-        "street": "200 Macedonia Middle School Rd",
+        "zip": "29461",
         "city": "Moncks Corner",
-        "state": "SC",
-        "zip": "29461"
+        "street": "200 Macedonia Middle School Rd",
+        "id": "f7828557-6dd2-4aaf-b7ca-4924064aa23d",
+        "state": "SC"
     },
     {
-        "id": "9430b7de-a60f-4c95-82ea-f0724079335b",
-        "street": "101 Westview Blvd",
+        "zip": "29445",
         "city": "Goose Creek",
-        "state": "SC",
-        "zip": "29445"
+        "street": "101 Westview Blvd",
+        "id": "9430b7de-a60f-4c95-82ea-f0724079335b",
+        "state": "SC"
     },
     {
-        "id": "94cd40c6-7ec3-4164-b40c-16d9c9b18402",
-        "street": "1101 Boone Hill Rd",
+        "zip": "29483",
         "city": "Summerville",
-        "state": "SC",
-        "zip": "29483"
+        "street": "1101 Boone Hill Rd",
+        "id": "94cd40c6-7ec3-4164-b40c-16d9c9b18402",
+        "state": "SC"
+    },
+    {
+        "zip": "29201",
+        "city": "Columbia",
+        "street": "99 Street Rd",
+        "id": "abb6d577-83e8-4ba2-8841-2491e0203e9d",
+        "state": "SC"
+    },
+    {
+        "zip": "29201",
+        "city": "Columbia",
+        "street": "99 Street Rd",
+        "id": "9240dc98-5d76-403d-9b99-23214b2dce0e",
+        "state": "SC"
+    },
+    {
+        "zip": "29201",
+        "city": "Columbia",
+        "street": "99 Street Rd",
+        "id": "45112ff8-6c49-4f72-94e5-0417ae1a5bf4",
+        "state": "SC"
+    },
+    {
+        "zip": "29401",
+        "city": "Charleston",
+        "street": "32 Legare St",
+        "id": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
+        "state": "SC"
     }
 ]

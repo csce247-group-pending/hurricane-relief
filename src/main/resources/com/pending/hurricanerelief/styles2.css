@@ -31,10 +31,13 @@
 }
 
 .action-card {
-    -fx-background-color: white;
     -fx-background-radius: 20;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);
-    -fx-text-fill: #0B2D5B;
+    -fx-background-color: #0b2d5b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-cursor: hand;
 }
 
 .request-card {
@@ -43,6 +46,38 @@
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);
     -fx-padding: 15px;
     -fx-spacing: 12px;
+}
+
+.request-card-h1 {
+    -fx-text-fill: #0B2D5B;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+
+}
+
+.request-card-body {
+    -fx-text-fill: black;
+    -fx-font-size: 13px;
+}
+
+.request-card-key {
+    -fx-text-fill: #0B2D5B;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.request-card-value {
+    -fx-text-fill: #0B2D5B;
+    -fx-font-weight: normal;
+    -fx-font-size: 13px;
+    -fx-alignment: center-right;
+    -fx-text-alignment: right;
+    -fx-max-width: infinity;
+}
+
+.request-card-status {
+    -fx-text-fill: #2E7D32;
+    -fx-font-size: 13px;
 }
 
 /* Login Screen */
@@ -74,20 +109,24 @@
 }
 
 /* Buttons */
+/* possibly delete in favor of a standardization of btn primary and btn secondary */
 .btn-view-details {
     -fx-background-color: #0b2d5b;
     -fx-background-radius: 10px;
     -fx-text-fill: white;
     -fx-font-size: 16px;
+    -fx-font-weight: bold;
+
 }
 
 .btn-primary {
-    -fx-background-color: #0b2d4b;
+    -fx-background-color: #0b2d5b;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-font-size: 18px;
     -fx-background-radius: 12px;
     -fx-cursor: hand;
+    /* -fx-max-width: 380px; */
 }
 
 .btn-secondary {

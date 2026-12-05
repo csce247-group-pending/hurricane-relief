@@ -152,7 +152,7 @@ public class SerializeJSONReliefRequest
                     serializable.getAssignedToUUIDReference());
 
             if (user instanceof Volunteer) {
-                serializable.setAssignedTo((Volunteer) user);
+                serializable.setAssignedTo(user);
             }
         }
 

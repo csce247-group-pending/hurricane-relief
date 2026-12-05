@@ -1,57 +1,153 @@
 [
-  {
-    "id": "ace00e95-9f57-4b63-86e6-0530a92c011b",
-    "first_name": "Portia",
-    "last_name": "Plante",
-    "password": "P3ND1NG_1S_TH3_B35T_GR0UP",
-    "location": "3b29c1e4-8f7a-4d29-a16e-57c28f419b02",
-    "user_contact": "42355785-2e10-4df8-a497-16c8af5c5a1c",
-    "emergency_contact": "f340bd1e-ac2d-465d-9dae-eadff3aea712",
-    "user_relief_requests": [],
-    "date_of_birth": "1985-01-01",
-    "type": "HUMAN",
-    "relief_needs": []
-  },
-  {
-    "id": "c389344a-c65b-4f0f-b084-62dd42886b08",
-    "first_name": "Walter",
-    "last_name": "White",
-    "password": "!mTh3Cook",
-    "location": "f84a1d63-2c9e-4a7b-b830-9e63d41f75c8",
-    "user_contact": "6c4f57ba-80e6-4e20-89ab-b99406b6a9cb",
-    "emergency_contact": "991ec306-98dc-4dbb-bbdc-225e99b356f3",
-    "user_relief_requests": [],
-    "date_of_birth": "1958-09-07",
-    "type": "HUMAN",
-    "relief_needs": []
-  },
-  {
-    "id": "d1d8dc85-e69f-42bf-af84-7be5a65878ee",
-    "first_name": "Goody",
-    "last_name": "Twoshoes",
-    "password": "12345QWERty*",
-    "location": "7d5e9b10-63a2-41f8-9a4c-0d82e174b593",
-    "user_contact": "716e2075-5d56-482f-b109-c3068b50528d",
-    "emergency_contact": "1d70cd7d-7b6f-4363-b3d2-6b94eae75815",
-    "user_relief_requests": [],
-    "date_of_birth": "1995-03-12",
-    "type": "HUMAN",
-    "relief_needs": []
-  },
-  {
-    "id": "9097baea-66ad-43fe-9970-0aa7afe1ac10",
-    "first_name": "Average",
-    "last_name": "Joe",
-    "password": "password1",
-    "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
-    "user_contact": "0108660c-72df-41af-8ada-397bd344ef27",
-    "emergency_contact": "c2bb4710-f6bf-4b2a-bb57-75b254a80d50",
-    "user_relief_requests": [
-      "2ce1ccde-886a-45f2-9d5a-9d74f399df73",
-      "d03bdc30-aeb7-450b-b8aa-031e14dbe916"
-    ],
-    "date_of_birth": "1990-07-24",
-    "type": "HUMAN",
-    "relief_needs": []
-  }
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "P3ND1NG_1S_TH3_B35T_GR0UP",
+        "date_of_birth": "1985-01-01",
+        "last_name": "Plante",
+        "location": "3b29c1e4-8f7a-4d29-a16e-57c28f419b02",
+        "user_contact": "42355785-2e10-4df8-a497-16c8af5c5a1c",
+        "id": "ace00e95-9f57-4b63-86e6-0530a92c011b",
+        "type": "HUMAN",
+        "first_name": "Portia",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "f340bd1e-ac2d-465d-9dae-eadff3aea712"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "!mTh3Cook",
+        "date_of_birth": "1958-09-07",
+        "last_name": "White",
+        "location": "f84a1d63-2c9e-4a7b-b830-9e63d41f75c8",
+        "user_contact": "6c4f57ba-80e6-4e20-89ab-b99406b6a9cb",
+        "id": "c389344a-c65b-4f0f-b084-62dd42886b08",
+        "type": "HUMAN",
+        "first_name": "Walter",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "991ec306-98dc-4dbb-bbdc-225e99b356f3"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "12345QWERty*",
+        "date_of_birth": "1995-03-12",
+        "last_name": "Twoshoes",
+        "location": "7d5e9b10-63a2-41f8-9a4c-0d82e174b593",
+        "user_contact": "716e2075-5d56-482f-b109-c3068b50528d",
+        "id": "d1d8dc85-e69f-42bf-af84-7be5a65878ee",
+        "type": "HUMAN",
+        "first_name": "Goody",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "1d70cd7d-7b6f-4363-b3d2-6b94eae75815"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "password1",
+        "date_of_birth": "1990-07-24",
+        "last_name": "Joe",
+        "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
+        "user_contact": "0108660c-72df-41af-8ada-397bd344ef27",
+        "id": "9097baea-66ad-43fe-9970-0aa7afe1ac10",
+        "type": "HUMAN",
+        "first_name": "Average",
+        "user_relief_requests": [
+            "2ce1ccde-886a-45f2-9d5a-9d74f399df73",
+            "d03bdc30-aeb7-450b-b8aa-031e14dbe916",
+            "c466e51d-d685-4b56-96c5-0bbb4aa9e8d6",
+            "9780da92-8dd2-46a9-919a-831e951e31f7",
+            "5f529dfa-e839-4a4d-9b6a-16143d8d6aeb",
+            "e75786c1-27b9-4c6f-bfaf-1aeb21fd7742",
+            "0edf90ac-5d5f-4159-b69b-58f65287983e",
+            "c2bcc314-dd3f-4c37-88a8-c96059f0b19a",
+            "617747e5-8614-406a-9748-9c30a52b47f3",
+            "a42baca3-22f7-4f98-8ece-109e86c32833",
+            "9d5e3888-05fc-4331-9b87-ac6f42ebd171",
+            "f79e4732-5857-4920-a337-b568e03fc87e",
+            "2cb3eed9-212e-43be-9862-4937ea58ec88",
+            "a19bd729-5805-4f70-bc82-3bb371a1f6b0"
+        ],
+        "emergency_contact": "c2bb4710-f6bf-4b2a-bb57-75b254a80d50"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "password1",
+        "date_of_birth": "1999-01-01",
+        "last_name": "Doe",
+        "location": "abb6d577-83e8-4ba2-8841-2491e0203e9d",
+        "user_contact": "dd7b6da4-14f1-4cd8-b1ed-82b6f3740c61",
+        "id": "a145e0fe-92f9-4855-b829-c69957dff6e1",
+        "type": "HUMAN",
+        "first_name": "Bob",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "03d6943a-0a3d-4424-9809-7ef407ea7177"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "password1",
+        "date_of_birth": "1999-01-01",
+        "last_name": "Doe",
+        "location": "9240dc98-5d76-403d-9b99-23214b2dce0e",
+        "user_contact": "b8e5bd8b-5753-49c3-8756-9acc5710827b",
+        "id": "0bcbddff-8c50-49e2-beff-9fd0c14c66d4",
+        "type": "HUMAN",
+        "first_name": "Bob",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "a5d32ff0-8ea4-48f2-b08c-b73122e8686f"
+    },
+    {
+        "relief_needs": [
+            
+        ],
+        "password": "password1",
+        "date_of_birth": "1999-01-01",
+        "last_name": "Doe",
+        "location": "45112ff8-6c49-4f72-94e5-0417ae1a5bf4",
+        "user_contact": "db7516b0-82ec-4509-8d32-e248a38e2907",
+        "id": "c61af19b-7000-473a-97ad-ab11c50401e2",
+        "type": "HUMAN",
+        "first_name": "Bob",
+        "user_relief_requests": [
+            
+        ],
+        "emergency_contact": "a7362c61-ba85-4082-b096-acd8617affce"
+    },
+    {
+        "relief_needs": [
+            "TRANSPORTATION",
+            "SHELTER",
+            "MEDICAL_CARE"
+        ],
+        "password": "Buddy1&",
+        "date_of_birth": "1952-11-02",
+        "last_name": "Carter",
+        "location": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
+        "user_contact": "43d5544f-150a-4090-ab36-d3ade80c113a",
+        "id": "ce02c0ce-fba9-4e3f-aba7-c0dc06a60279",
+        "type": "HUMAN",
+        "first_name": "James",
+        "user_relief_requests": [
+            "0488f5a1-2f84-428a-ae4c-32ce288c6b00"
+        ],
+        "emergency_contact": "5fd57f21-fc8b-4621-a9d7-1d41826af3e5"
+    }
 ]

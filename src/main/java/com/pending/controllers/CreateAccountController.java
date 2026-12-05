@@ -9,23 +9,21 @@
 
 package com.pending.controllers;
 
+import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
+import com.pending.model.data.serializables.Contact;
+import com.pending.model.enums.ContactPreference;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Toggle;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.ResourceBundle;
 
-public class CreateAccountController implements Initializable {
-    private Application application;
-
+public class CreateAccountController extends ApplicationController implements Initializable {
     @FXML
     private Button btn_create_account;
 
@@ -99,74 +97,117 @@ public class CreateAccountController implements Initializable {
     private ToggleGroup preferenceGroup1;
 
     @FXML
+    private Label label_error;
+
+    private final HashMap<RadioButton, ContactPreference> radioButtonToEnum;
+
+    public CreateAccountController() {
+        super();
+        radioButtonToEnum = new HashMap<>();
+    }
+
+    @FXML
     void createAccount(ActionEvent event) {
-        /**
-         * BEGIN AI-GENERATED CODE
-         */
+        try {
+            /**
+             * BEGIN AI-GENERATED CODE
+             */
 
-        // Personal info
-        String firstName = field_first_name.getText().trim();
-        String lastName = field_last_name.getText().trim();
+            // Personal info
+            String firstName = field_first_name.getText().trim();
+            String lastName = field_last_name.getText().trim();
 
-        // Date of birth
-        String month = field_mm.getText().trim();
-        String day = field_dd.getText().trim();
-        String year = field_yyyy.getText().trim();
+            // Date of birth
+            String month = field_mm.getText().trim();
+            String day = field_dd.getText().trim();
+            String year = field_yyyy.getText().trim();
 
-        // Contact info
-        String email = field_email.getText().trim();
-        String phone = field_phone.getText().trim();
+            // Contact info
+            String email = field_email.getText().trim();
+            String phone = field_phone.getText().trim();
 
-        // Address
-        String street = field_street.getText().trim();
-        String city = field_city.getText().trim();
-        String state = field_state.getText().trim();
-        String zipcode = field_zipcode.getText().trim();
+            // Address
+            String street = field_street.getText().trim();
+            String city = field_city.getText().trim();
+            String state = field_state.getText().trim();
+            String zipcode = field_zipcode.getText().trim();
 
-        // Credentials (not trimmed on purpose)
-        String password = field_password.getText();
-        String confirmPassword = field_confirm_password.getText();
+            // Credentials (not trimmed on purpose)
+            String password = field_password.getText();
+            String confirmPassword = field_confirm_password.getText();
 
-        // Emergency contact
-        String emergencyEmail = field_emergency_email.getText().trim();
-        String emergencyPhone = field_emergency_phone.getText().trim();
+            // Emergency contact
+            String emergencyEmail = field_emergency_email.getText().trim();
+            String emergencyPhone = field_emergency_phone.getText().trim();
 
-        // Contact preference (null if nothing is selected)
-        Toggle selectedPref = preferenceGroup.getSelectedToggle();
-        String contactPreference = (selectedPref == null)
-                ? null
-                : ((RadioButton) selectedPref).getText();
+            // Contact preference (null if nothing is selected)
+            Toggle selectedPref = preferenceGroup.getSelectedToggle();
+            String contactPreference = (selectedPref == null)
+                    ? null
+                    : ((RadioButton) selectedPref).getText();
 
-        // Emergency contact preference (null if nothing is selected)
-        Toggle selectedEmergencyPref = preferenceGroup1.getSelectedToggle();
-        String emergencyContactPreference = (selectedEmergencyPref == null)
-                ? null
-                : ((RadioButton) selectedEmergencyPref).getText();
-        /**
-         * END AI-GENERATED CODE
-         */
+            // Emergency contact preference (null if nothing is selected)
+            Toggle selectedEmergencyPref = preferenceGroup1.getSelectedToggle();
+            String emergencyContactPreference = (selectedEmergencyPref == null)
+                    ? null
+                    : ((RadioButton) selectedEmergencyPref).getText();
+            /**
+             * END AI-GENERATED CODE
+             */
 
-        if (!password.equals(confirmPassword)) {
-            return;
+            System.out.println(contactPreference);
+            System.out.println(emergencyContactPreference);
+
+            if (!password.equals(confirmPassword)) {
+                return;
+            }
+
+            if (Application.getInstance().requestCreateAccount(
+                    firstName,
+                    lastName,
+                    LocalDate.of(Integer.parseInt(year), Integer.parseInt(month), Integer.parseInt(day)).toString(),
+                    password,
+                    String.format("%s, %s, %s, %s", street, city, state, zipcode),
+                    email,
+                    phone,
+                    radioButtonToEnum.get(selectedPref).name(),
+                    emergencyEmail,
+                    emergencyPhone,
+                    radioButtonToEnum.get(selectedEmergencyPref).name()
+            ) && application.attemptLogin(email, password) != null) {
+                App.setRoot("home");
+            }
+        } catch (Exception e) {
+            label_error.setVisible(true);
         }
-
-        Application.getInstance().requestCreateAccount(
-                firstName,
-                lastName,
-                String.format("%s-%s-%s", year, month, day),
-                password,
-                String.format("%s, %s, %s, %s", street, city, state, zipcode),
-                email,
-                phone,
-                contactPreference,
-                emergencyEmail,
-                emergencyPhone,
-                emergencyContactPreference
-        );
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        application = Application.getInstance();
+//        field_first_name.setText("Bob");
+//        field_last_name.setText("Doe");
+//        field_street.setText("99 Street Rd");
+//        field_city.setText("Columbia");
+//        field_state.setText("SC");
+//        field_zipcode.setText("29201");
+//        field_email.setText("user0@gmail.com");
+//        field_password.setText("password1");
+//        field_confirm_password.setText("password1");
+//        field_phone.setText("8039999999");
+//        field_emergency_phone.setText("8039999998");
+//        field_mm.setText("1");
+//        field_dd.setText("1");
+//        field_yyyy.setText("1999");
+//        btn_pref_email.setSelected(true);
+//        field_emergency_pref_call.setSelected(true);
+//        field_emergency_email.setText("emergency0@gmail.com");
+
+        label_error.setVisible(false);
+        radioButtonToEnum.put(btn_pref_call, ContactPreference.CALL);
+        radioButtonToEnum.put(btn_pref_email, ContactPreference.EMAIL);
+        radioButtonToEnum.put(btn_pref_text, ContactPreference.TEXT);
+        radioButtonToEnum.put(field_emergency_pref_call, ContactPreference.CALL);
+        radioButtonToEnum.put(field_emergency_pref_email, ContactPreference.EMAIL);
+        radioButtonToEnum.put(field_emergency_pref_text, ContactPreference.TEXT);
     }
 }
