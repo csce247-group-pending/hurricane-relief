@@ -50,6 +50,11 @@ public abstract class NavController extends ApplicationController implements Ini
         App.setRoot("find_shelters");
     }
 
+    @FXML
+    void back(ActionEvent event) {
+        App.back();
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 //        Parent root = App.getScene().getRoot();

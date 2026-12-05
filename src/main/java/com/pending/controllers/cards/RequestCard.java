@@ -68,7 +68,7 @@ public class RequestCard extends Card {
         details.getStyleClass().add("btn-primary");
         details.setOnAction(event -> {
             App.setCurrentViewedReliefRequest(reliefRequest);
-            App.setRoot("relief_request_details_resident");
+            App.navigateTo("relief_request_details_resident");
         });
         this.getChildren().addAll(header, description, data, details);
     }

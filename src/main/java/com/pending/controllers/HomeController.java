@@ -64,11 +64,11 @@ public class HomeController extends NavController {
 
     @FXML
     public void newRequest() {
-        App.setRoot("create_request_relief");
+        App.navigateTo("create_request_relief");
     }
 
     @FXML
     public void pastRequests() {
-        App.setRoot("available_relief_requests");
+        App.navigateTo("available_relief_requests");
     }
 }

@@ -2,6 +2,8 @@ package com.pending.controllers;
 
 import com.pending.model.Application;
 import com.pending.model.data.serializables.User;
+
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 import java.net.URL;

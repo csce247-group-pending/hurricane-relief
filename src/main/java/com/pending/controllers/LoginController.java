@@ -29,7 +29,7 @@ public class LoginController extends ApplicationController implements Initializa
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         btn_sign_in.setOnAction(this::login);
-        btn_create_account.setOnAction(event -> App.setRoot("create_account"));
+        btn_create_account.setOnAction(event -> App.navigateTo("create_account"));
     }
 
     @FXML

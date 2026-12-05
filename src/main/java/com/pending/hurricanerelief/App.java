@@ -18,6 +18,9 @@ public class App extends Application {
 
     private static ReliefRequest currentViewedReliefRequest;
 
+    private static String currentScreen;
+    private static String previousScreen;
+
     /**
      * Loads the welcome-screen layout and displays the application window.
      *
@@ -27,17 +30,32 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         // fix height to 800, fix width to 380 - JoshW's BandAid Solution
+        currentScreen = "login";
         scene = new Scene(loadFXML("login"), 380, 800);
 
-        stage.setTitle("Hello!");
+        stage.setTitle("Running Application");
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
     }
 
+    public static void navigateTo(String fxml) {
+        previousScreen = currentScreen;
+        setRoot(fxml);
+    }
+
+    public static void back() {
+        String target = (previousScreen != null) ? previousScreen : "home";
+        previousScreen = null;
+        setRoot(target);
+    }
+
     public static void setRoot(String fxml) {
         Parent root = loadFXML(fxml);
-        if (root != null) scene.setRoot(root);
+        if (root != null) {
+            currentScreen = fxml;
+            scene.setRoot(root);
+        }
     }
 
     private static Parent loadFXML(String fxml) {
