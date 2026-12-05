@@ -28,6 +28,11 @@
             <VBox spacing="15.0" styleClass="main-content">
                <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
                <children>
+                  <StackPane minHeight="220.0" prefHeight="220.0" maxHeight="220.0" styleClass="request-card">
+                     <children>
+                        <fx:include fx:id="shelterMap" source="map/map_view.fxml" />
+                     </children>
+                  </StackPane>
                   <VBox spacing="10.0" styleClass="request-card">
                      <padding><Insets bottom="12.0" left="15.0" right="15.0" top="12.0" /></padding>
                      <children>

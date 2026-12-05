@@ -29,6 +29,9 @@ public class FindSheltersController extends NavController {
     @FXML
     private VBox vbox_shelters;
 
+    @FXML
+    private MapController shelterMapController;
+
     private ArrayList<Shelter> shelters;
 
     @Override
@@ -43,6 +46,10 @@ public class FindSheltersController extends NavController {
         // Show shelters immediately, then calculate driving times in the background
         refreshShelters();
         loadDrivingTimesAsync();
+
+        if (shelterMapController != null) {
+            shelterMapController.showSheltersOnMapWithCurrLocation();
+        }
     }
 
     private void loadDrivingTimesAsync() {

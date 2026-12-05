@@ -782,4 +782,25 @@ public class Application {
         pendingGroupMembers.clear();
         return success;
     }
+
+    public Location getUserLocation() {
+        if (currentUser == null) {
+            return null;
+        }
+        return location;
+    }
+
+    public ArrayList<Location> getShelterLocations() {
+        ArrayList<Location> locations = new ArrayList<>();
+        for (Shelter shelter: database.getShelters()) {
+            if(shelter.getLocation().getCity().toLowerCase().contains("charleston")) {
+                locations.add(shelter.getLocation());
+            }
+        }
+        return locations;
+    }
+
+    public boolean isVolunteer() {
+        return currentUser != null && currentUser instanceof Volunteer;
+    }
 }

@@ -52,7 +52,7 @@ public class MapApp extends Application {
                         "29418")
         };
 
-        Scene scene = new Scene(root, 900, 650);
+        Scene scene = new Scene(root, 380, 800);
 
         stage.setScene(scene);
         stage.show();
@@ -60,7 +60,10 @@ public class MapApp extends Application {
         // controller.showAddressOnMap(userAddress);
         // controller.showAddressesOnMap(addresses);
 
-        controller.showRouteOnMap(userAddress, addresses[1]);
+        // controller.showRouteOnMap(userAddress, addresses[1]);
+        controller.showSheltersAndUserOnMap(userAddress, false, addresses);
+        // controller.showSheltersOnMap();
+
     }
 
     public static void main(String[] args) {

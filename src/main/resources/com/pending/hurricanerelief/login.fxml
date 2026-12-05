@@ -104,7 +104,7 @@
                   <Font size="18.0" />
                </font>
             </Button>
-            <Hyperlink alignment="CENTER" text="Forgot Password?" textAlignment="CENTER" textFill="#0b2d5b" />
+            <!-- <Hyperlink alignment="CENTER" text="Forgot Password?" textAlignment="CENTER" textFill="#0b2d5b" /> -->
             <HBox alignment="CENTER" minHeight="-Infinity" prefWidth="200.0" spacing="12.0">
                <children>
                   <Separator minWidth="10.0" HBox.hgrow="ALWAYS" />

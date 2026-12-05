@@ -2,6 +2,7 @@ package com.pending.controllers;
 
 import java.util.ArrayList;
 import com.pending.location.*;
+import com.pending.model.Application;
 import com.pending.model.data.serializables.Location;
 
 import javafx.animation.PauseTransition;
@@ -16,10 +17,13 @@ public class MapController {
     @FXML
     private WebView webView;
     private MapLocation[] locationsToShow;
+    private String[] markerTypesToShow;
     private ArrayList<Coordinates> routePointsToShow;
+    private Application application;
 
     @FXML
     private void initialize() {
+        application = Application.getInstance();
         webView.getEngine().getLoadWorker().stateProperty().addListener(
                 (observable, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {
@@ -46,7 +50,7 @@ public class MapController {
     }
 
     /**
-     * Shows an array of addresses on points on a map
+     * Shows an array of addresses as points on a map
      * @param addresses The array of addresses to show
      */
     public void showAddressesOnMap(Location[] addresses) {
@@ -89,6 +93,69 @@ public class MapController {
         backgroundThread.start();
     }
 
+    /**
+     * Shows all shelters on the map (red pins)
+     */
+    public void showSheltersOnMap() {
+        ArrayList<Location> addresses = application.getShelterLocations();
+
+        if (addresses == null || addresses.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "You must provide at least one address."
+            );
+        }
+
+        markerTypesToShow = null;
+        routePointsToShow = null;
+        showAddressesOnMap(addresses.toArray(new Location[0]));
+    }
+
+    /**
+     * Shows all shelters plus the current user's location on the map
+     */
+    public void showSheltersOnMapWithCurrLocation() {
+        ArrayList<Location> addresses = application.getShelterLocations();
+        Location userAddress = application.getUserLocation();
+
+        if (addresses == null || addresses.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "You must provide at least one address."
+            );
+        }
+
+        if (userAddress == null) {
+            showSheltersOnMap();
+            return;
+        }
+
+        // Replace with your Application facade's volunteer check if named differently
+        boolean isVolunteer = application.isVolunteer();
+
+        routePointsToShow = null;
+        showSheltersAndUserOnMap(
+                userAddress,
+                isVolunteer,
+                addresses.toArray(new Location[0])
+        );
+    }
+
+    public void showSheltersAndUserOnMap(Location userAddress, boolean isVolunteer, Location[] shelterAddresses) {
+        int shelterCount = (shelterAddresses == null) ? 0 : shelterAddresses.length;
+        Location[] allAddresses = new Location[shelterCount + 1];
+        String[] types = new String[shelterCount + 1];
+
+        allAddresses[0] = userAddress;
+        types[0] = isVolunteer ? "VOLUNTEER" : "USER";
+
+        for (int i = 0; i < shelterCount; i++) {
+            allAddresses[i + 1] = shelterAddresses[i];
+            types[i + 1] = "SHELTER";
+        }
+
+        markerTypesToShow = types;
+        showAddressesOnMap(allAddresses);
+    }
+
     private void loadMapPage() {
         String mapPage = MapController.class
                 .getResource("/com/pending/hurricanerelief/map/map.html")
@@ -112,6 +179,9 @@ public class MapController {
             double latitude = location.getCoordinates().getLatitude();
             double longitude = location.getCoordinates().getLongitude();
             String address = location.getLocation().toString();
+            String type = (markerTypesToShow != null && i < markerTypesToShow.length)
+                    ? markerTypesToShow[i]
+                    : "SHELTER";
 
             javascript.append("{")
                     .append("latitude: ")
@@ -120,6 +190,8 @@ public class MapController {
                     .append(longitude)
                     .append(", address: ")
                     .append(makeJavaScriptString(address))
+                    .append(", type: ")
+                    .append(makeJavaScriptString(type))
                     .append("}");
 
             if (i < locationsToShow.length - 1) {
