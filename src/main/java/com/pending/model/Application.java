@@ -190,10 +190,6 @@ public class Application {
                 + currentUser.getLastName();
     }
 
-    public User getCurrentUser() {
-        return currentUser;
-    }
-
     /**
      * Creates a relief request for the current user.
      *
