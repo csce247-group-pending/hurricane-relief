@@ -1,5 +1,6 @@
 package com.pending.controllers;
 
+import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.Contact;
 import com.pending.model.data.serializables.User;
 import com.pending.model.enums.ContactPreference;
@@ -11,7 +12,7 @@ import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
-public class AccountSettingsController extends ApplicationController {
+public class AccountSettingsController extends NavController {
 
     @FXML
     private Label nameLabel;
@@ -54,6 +55,9 @@ public class AccountSettingsController extends ApplicationController {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        // Initializes navigation button handlers from NavController
+        super.initialize(location, resources);
+
         User currentUser = application.getCurrentUser();
 
         if (currentUser == null) {

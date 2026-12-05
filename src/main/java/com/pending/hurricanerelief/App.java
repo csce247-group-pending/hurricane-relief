@@ -36,7 +36,8 @@ public class App extends Application {
     }
 
     public static void setRoot(String fxml) {
-        scene.setRoot(loadFXML(fxml));
+        Parent root = loadFXML(fxml);
+        if (root != null) scene.setRoot(root);
     }
 
     private static Parent loadFXML(String fxml) {

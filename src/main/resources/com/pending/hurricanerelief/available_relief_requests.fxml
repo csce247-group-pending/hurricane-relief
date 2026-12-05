@@ -17,21 +17,9 @@
    <children>
       <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label alignment="CENTER" text="Available Relief Requests" textFill="WHITE">
+            <Label fx:id="label_header" alignment="CENTER" text="Available Relief Requests" textFill="WHITE">
                <font><Font name="System Bold" size="22.0" /></font>
             </Label>
-            <Button mnemonicParsing="false" styleClass="btn-borderless" StackPane.alignment="CENTER_LEFT">
-               <StackPane.margin>
-                  <Insets left="15.0" />
-               </StackPane.margin>
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/Back.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
          </children>
       </StackPane>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">

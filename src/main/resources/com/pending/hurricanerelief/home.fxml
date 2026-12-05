@@ -15,18 +15,16 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.HomeController">
    <children>
-      <HBox layoutX="106.0" layoutY="700.0" prefHeight="80.0" prefWidth="200.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <HBox prefHeight="80.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <Button fx:id="nav_home" onAction="#home" prefHeight="200.0" prefWidth="100.0" styleClass="nav-btn">
+            <Button fx:id="nav_home" prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER">
                      <children>
                         <StackPane styleClass="nav-icon-active">
                            <children>
-                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@images/home.png" />
-                                 </image>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                                 <image><Image url="@images/home.png" /></image>
                               </ImageView>
                            </children>
                         </StackPane>
@@ -35,42 +33,36 @@
                   </VBox>
                </graphic>
             </Button>
-            <Button fx:id="nav_shelters" onAction="#shelters" prefWidth="100.0" styleClass="nav-btn">
+            <Button fx:id="nav_shelters" prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER">
                      <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/location.png" />
-                           </image>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image><Image url="@images/location.png" /></image>
                         </ImageView>
                         <Label text="Shelters" textFill="#0b2d5b" />
                      </children>
                   </VBox>
                </graphic>
             </Button>
-            <Button fx:id="nav_requests" onAction="#requests" prefWidth="100.0" styleClass="nav-btn">
+            <Button fx:id="nav_requests" prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER">
                      <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/requests_heart.png" />
-                           </image>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image><Image url="@images/requests_heart.png" /></image>
                         </ImageView>
                         <Label text="Requests" textFill="#0b2d5b" />
                      </children>
                   </VBox>
                </graphic>
             </Button>
-            <Button fx:id="nav_account" onAction="#account" prefWidth="100.0" styleClass="nav-btn">
+            <Button fx:id="nav_account" prefWidth="100.0" styleClass="nav-btn">
                <graphic>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER">
                      <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/user.png" />
-                           </image>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image><Image url="@images/user.png" /></image>
                         </ImageView>
                         <Label text="Account" textFill="#0b2d5b" />
                      </children>

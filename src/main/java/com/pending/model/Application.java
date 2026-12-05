@@ -355,6 +355,10 @@ public class Application {
         return shelterStrings;
     }
 
+    public ArrayList<Shelter> getShelterObjects() {
+        return database.getShelters();
+    }
+
     /**
      * Gets all relief requests as display text.
      *
