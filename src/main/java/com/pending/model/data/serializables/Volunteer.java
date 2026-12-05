@@ -206,9 +206,17 @@ public class Volunteer extends User {
      * @return true after the request becomes the current task
      */
     public boolean openReliefRequest(ReliefRequest reliefRequest) {
-        task = reliefRequest;
-        taskUUIDReference = reliefRequest.getId();
-        return true;
+        if(task == null) {
+            task = reliefRequest;
+            taskUUIDReference = reliefRequest.getId();
+            return true;
+        } else if(task.getStatus() != ReliefStatus.ASSIGNED) {
+            task = reliefRequest;
+            taskUUIDReference = reliefRequest.getId();
+            return true;
+        }
+        
+        return false;
     }
 
     /**

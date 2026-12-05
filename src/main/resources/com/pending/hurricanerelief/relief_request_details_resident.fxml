@@ -45,9 +45,13 @@
                      <children>
                         <HBox alignment="CENTER_LEFT">
                            <children>
-                              <Label text="Status" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                              <Label text="Status" textFill="#0b2d5b">
+                                 <font><Font name="System Bold" size="16.0" /></font>
+                              </Label>
                               <Region HBox.hgrow="ALWAYS" />
-                              <Label text="✓ Assigned" textFill="#2e7d32"><font><Font name="System Bold" size="14.0" /></font></Label>
+                              <Label fx:id="label_status" text="Status">
+                                 <font><Font name="System Bold" size="14.0" /></font>
+                              </Label>
                            </children>
                         </HBox>
                         <HBox><children><Label text="Assigned To:" textFill="#0b2d5b" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="label_assigned_to" text="Lucy Lifesaver" textFill="#0b2d5b"><font><Font name="System Bold" size="13.0" /></font></Label></children></HBox>

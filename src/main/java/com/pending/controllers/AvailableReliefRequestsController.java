@@ -1,5 +1,6 @@
 package com.pending.controllers;
 
+import com.pending.controllers.cards.VolunteerRequestCard;
 import com.pending.controllers.cards.RequestCard;
 import com.pending.controllers.utils.ScreenText;
 import com.pending.model.data.serializables.ReliefRequest;
@@ -22,9 +23,13 @@ public class AvailableReliefRequestsController extends NavController {
     private ArrayList<VBox> getReliefRequestCards() {
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         ArrayList<VBox> output = new ArrayList<>();
-        for (ReliefRequest reliefRequest: reliefRequests) {
-            if (reliefRequest.getStatus() != ReliefStatus.CANCELED) {
-                output.add(new RequestCard(reliefRequest));
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getStatus() == ReliefStatus.REQUESTED) {
+                if (user instanceof Volunteer) {
+                    output.add(new VolunteerRequestCard(reliefRequest));
+                } else {
+                    output.add(new RequestCard(reliefRequest));
+                }
             }
         }
         return output;

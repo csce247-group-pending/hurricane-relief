@@ -1,28 +1,23 @@
 package com.pending.controllers;
 
 import com.pending.controllers.cards.RequestCard;
+import com.pending.controllers.cards.VolunteerRequestCard;
 import com.pending.hurricanerelief.App;
-import com.pending.model.Application;
 import com.pending.model.data.serializables.ReliefRequest;
+import com.pending.model.data.serializables.Volunteer;
 import com.pending.model.enums.ReliefStatus;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class HomeController extends NavController {
@@ -45,11 +40,15 @@ public class HomeController extends NavController {
     @FXML
     private Button btn_past_requests;
 
-    private ArrayList<VBox> getReliefRequestCards() {
-        ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
+    private ArrayList<VBox> getUserReliefRequestCards() {
         ArrayList<VBox> output = new ArrayList<>();
-        for (ReliefRequest reliefRequest: reliefRequests) {
-            if (reliefRequest.getStatus() != ReliefStatus.COMPLETED && reliefRequest.getStatus() != ReliefStatus.CANCELED) {
+        if (user == null || user.getUserReliefRequests() == null) {
+            return output;
+        }
+
+        for (ReliefRequest reliefRequest : user.getUserReliefRequests()) {
+            if (reliefRequest.getStatus() != ReliefStatus.COMPLETED
+                    && reliefRequest.getStatus() != ReliefStatus.CANCELED) {
                 output.add(new RequestCard(reliefRequest));
             }
         }
@@ -59,7 +58,34 @@ public class HomeController extends NavController {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
-        vbox_requests.getChildren().addAll(getReliefRequestCards());
+
+        ArrayList<VBox> ownRequests = getUserReliefRequestCards();
+        if (ownRequests.isEmpty()) {
+            Label noneLabel = new Label("No active relief requests.");
+            noneLabel.setTextFill(Color.web("#555555"));
+            vbox_requests.getChildren().add(noneLabel);
+        } else {
+            vbox_requests.getChildren().addAll(ownRequests);
+        }
+
+        if (user instanceof Volunteer volunteer) {
+            Label acceptedHeader = new Label("Accepted Relief Request");
+            acceptedHeader.setTextFill(Color.web("#0b2d5b"));
+            acceptedHeader.setFont(Font.font("System", FontWeight.BOLD, 18.0));
+            VBox.setMargin(acceptedHeader, new Insets(15.0, 0, 0, 0));
+            vbox_requests.getChildren().add(acceptedHeader);
+
+            ReliefRequest acceptedTask = volunteer.getTask();
+            if (acceptedTask != null
+                    && acceptedTask.getStatus() != ReliefStatus.COMPLETED
+                    && acceptedTask.getStatus() != ReliefStatus.CANCELED) {
+                vbox_requests.getChildren().add(new VolunteerRequestCard(acceptedTask));
+            } else {
+                Label noTaskLabel = new Label("No accepted relief request.");
+                noTaskLabel.setTextFill(Color.web("#555555"));
+                vbox_requests.getChildren().add(noTaskLabel);
+            }
+        }
     }
 
     @FXML

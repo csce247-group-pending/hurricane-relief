@@ -1,5 +1,6 @@
 package com.pending.controllers.cards;
 
+import com.pending.model.Application;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.ReliefRequest;
 import javafx.scene.control.Button;
@@ -45,7 +46,9 @@ public class RequestCard extends Card {
         );
         Label description = new Label(reliefRequest.getDescription());
         description.setWrapText(true);
-        description.getStyleClass().add("request-card-this");
+        description.setMinHeight(Region.USE_PREF_SIZE);
+        description.getStyleClass().add("request-card-body");
+
         GridPane data = new GridPane();
         data.setMaxWidth(Integer.MAX_VALUE);
 
@@ -61,13 +64,15 @@ public class RequestCard extends Card {
         data.add(assignedLabel, 0, 0);
         data.add(assignedToValueLabel, 1, 0);
 
+        Application application = Application.getInstance();
+
         Button details = new Button("View Details");
-        //! make these properties a part of the style
         details.setPrefHeight(45);
         details.setMaxWidth(Integer.MAX_VALUE);
         details.getStyleClass().add("btn-primary");
         details.setOnAction(event -> {
             App.setCurrentViewedReliefRequest(reliefRequest);
+            application.openReliefRequest(reliefRequest);
             App.navigateTo("relief_request_details_resident");
         });
         this.getChildren().addAll(header, description, data, details);

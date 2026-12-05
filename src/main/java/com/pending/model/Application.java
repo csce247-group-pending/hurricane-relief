@@ -209,7 +209,7 @@ public class Application {
      * @param reliefRequest the request to open
      * @return true if the request was opened; otherwise false
      */
-    private boolean openReliefRequest(ReliefRequest reliefRequest) {
+    public boolean openReliefRequest(ReliefRequest reliefRequest) {
         if (currentUser instanceof Volunteer volunteer 
             && volunteer.openReliefRequest(reliefRequest)) {
             

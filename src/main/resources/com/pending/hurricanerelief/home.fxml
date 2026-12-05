@@ -124,7 +124,7 @@
                                  </font>
                               </Label>
                               <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btn_past_requests" mnemonicParsing="false" onAction="#pastRequests" styleClass="btn-borderless" text="Past Requests &gt;" />
+                              <!-- <Button fx:id="btn_past_requests" mnemonicParsing="false" onAction="#pastRequests" styleClass="btn-borderless" text="Past Requests &gt;" /> -->
                            </children>
                         </HBox>
                      </children>

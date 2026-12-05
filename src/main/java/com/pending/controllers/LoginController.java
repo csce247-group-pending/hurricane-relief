@@ -38,12 +38,12 @@ public class LoginController extends ApplicationController implements Initializa
         String password = password_field.getText();
 //        email = "heisenberg@aol.com";
 //        password = "!mTh3Cook";
-//        email = "rosa.delgado@example.com";
-//        password = "RosaStrong2026!";
-//        email = "averagejoe@gmail.com";
-//        password = "password1";
-        email = "jimmycarter@gmail.com";
-        password = "Buddy1&";
+       email = "rosa.delgado@example.com";
+       password = "RosaStrong2026!";
+    //    email = "averagejoe@gmail.com";
+    //    password = "password1";
+        // email = "jimmycarter@gmail.com";
+        // password = "Buddy1&";
         String loginResult = application.attemptLogin(email, password);
         System.out.println(loginResult);
         if (loginResult != null) App.setRoot("home");

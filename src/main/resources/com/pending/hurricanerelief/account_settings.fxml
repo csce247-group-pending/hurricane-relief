@@ -142,9 +142,9 @@
 
                               <Region HBox.hgrow="ALWAYS" />
 
-                              <Button mnemonicParsing="false"
+                              <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
-                                      text="show..." />
+                                      text="show..." /> -->
                            </children>
                         </HBox>
 
@@ -154,9 +154,9 @@
 
                               <Region HBox.hgrow="ALWAYS" />
 
-                              <Button mnemonicParsing="false"
+                              <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
-                                      text="change password..." />
+                                      text="change password..." /> -->
                            </children>
                         </HBox>
                      </children>
@@ -179,9 +179,9 @@
 
                               <Region HBox.hgrow="ALWAYS" />
 
-                              <Button mnemonicParsing="false"
+                              <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
-                                      text="edit.." />
+                                      text="edit.." /> -->
                            </children>
                         </HBox>
 
@@ -208,9 +208,9 @@
 
                               <Region HBox.hgrow="ALWAYS" />
 
-                              <Button mnemonicParsing="false"
+                              <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
-                                      text="edit.." />
+                                      text="edit.." /> -->
                            </children>
                         </HBox>
 

@@ -79,5 +79,6 @@ public class App extends Application {
 
     public static void setCurrentViewedReliefRequest(ReliefRequest currentViewedReliefRequest) {
         App.currentViewedReliefRequest = currentViewedReliefRequest;
+        
     }
 }
