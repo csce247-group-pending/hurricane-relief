@@ -130,6 +130,15 @@ public class Application {
         return getUserString();
     }
 
+        /**
+     * Gets the user currently logged in to the application.
+     *
+     * @return the current user, or null when no user is logged in
+     */
+    public User getCurrentUser() {
+        return currentUser;
+    }
+
     /**
      * Gets the current user's formatted profile information.
      *
@@ -179,10 +188,6 @@ public class Application {
     public String getUserFullName() {
         return currentUser.getFirstName() + " "
                 + currentUser.getLastName();
-    }
-
-    public User getCurrentUser() {
-        return currentUser;
     }
 
     /**
