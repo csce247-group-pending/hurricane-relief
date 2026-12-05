@@ -64,27 +64,58 @@
       </ScrollPane>
       <HBox prefHeight="80.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/home.png" /></image></ImageView><Label text="Home" textFill="#0b2d5b" /></children></VBox></graphic>
-            </BottomNavigationButton>
-            <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/location.png" /></image></ImageView><Label text="Shelters" textFill="#0b2d5b" /></children></VBox></graphic>
-            </BottomNavigationButton>
-            <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
-               <graphic><VBox alignment="CENTER"><children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/Requests%20heart.png" /></image></ImageView><Label text="Requests" textFill="#0b2d5b" /></children></VBox></graphic>
-            </BottomNavigationButton>
-            <BottomNavigationButton prefWidth="100.0" styleClass="nav-btn">
+            <Button fx:id="nav_home" prefWidth="100.0" styleClass="nav-btn">
                <graphic>
                   <VBox alignment="CENTER">
                      <children>
                         <StackPane styleClass="nav-icon-active">
-                           <children><ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true"><image><Image url="@images/user.png" /></image></ImageView></children>
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                                 <image><Image url="@images/home.png" /></image>
+                              </ImageView>
+                           </children>
                         </StackPane>
+                        <Label text="Home" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+            <Button fx:id="nav_shelters" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image><Image url="@images/location.png" /></image>
+                        </ImageView>
+                        <Label text="Shelters" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+            <Button fx:id="nav_requests" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image><Image url="@images/requests_heart.png" /></image>
+                        </ImageView>
+                        <Label text="Requests" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+            <Button fx:id="nav_account" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image><Image url="@images/user.png" /></image>
+                        </ImageView>
                         <Label text="Account" textFill="#0b2d5b" />
                      </children>
                   </VBox>
                </graphic>
-            </BottomNavigationButton>
+            </Button>
          </children>
       </HBox>
    </children>
