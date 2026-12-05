@@ -3,17 +3,17 @@ package com.pending.controllers.cards;
 import com.pending.controllers.utils.NeedsCheckboxGrid;
 import com.pending.model.data.serializables.LivingBeing;
 import com.pending.model.enums.LivingBeingType;
-import com.pending.model.enums.ReliefType;
-import javafx.collections.ObservableList;
-import javafx.scene.Node;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 import java.net.URL;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.ResourceBundle;
 
 public class MemberCard extends Card {
@@ -39,54 +39,81 @@ public class MemberCard extends Card {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
-        // getStyleClass().add("member-card");
-        ObservableList<Node> children = getChildren();
 
+        // Card container formatting
+        setPrefWidth(323.0);
+        setSpacing(10.0);
+        setPadding(new Insets(15.0));
+        getStyleClass().add("request-card");
+
+        Color navy = Color.web("#0b2d5b");
+
+        // Header
         Label header = new Label("Member " + index);
+        header.getStyleClass().add("request-card-h1");
+        header.setTextFill(navy);
+        header.setFont(Font.font("System", FontWeight.BOLD, 16.0));
 
-        HBox name = new HBox();
-        firstName = new TextField();
-        lastName = new TextField();
-        firstName.setPromptText("First Name");
-        lastName.setPromptText("Last Name");
-        firstName.getStyleClass().add("input-container");
-        lastName.getStyleClass().add("input-container");
-        name.getChildren().addAll(firstName, lastName);
+        // Name
+        firstName = createInputField("First Name");
+        lastName = createInputField("Last Name");
+        HBox name = new HBox(10.0, firstName, lastName);
 
+        // Needs
+        Label needsLabel = createSectionLabel("Needs", navy);
         checkboxGrid = new NeedsCheckboxGrid();
 
+        // Type
+        Label typeLabel = new Label("Type:");
+        typeLabel.getStyleClass().add("request-card-key");
+        typeLabel.setTextFill(navy);
 
-        HBox type = new HBox();
         humanRadioButton = new RadioButton("Human");
+        humanRadioButton.setSelected(true);
+        humanRadioButton.getStyleClass().add("request-card-body");
+
         petRadioButton = new RadioButton("Pet");
+        petRadioButton.getStyleClass().add("request-card-body");
+
         typeGroup = new ToggleGroup();
         humanRadioButton.setToggleGroup(typeGroup);
         petRadioButton.setToggleGroup(typeGroup);
-        type.getChildren().addAll(
-                new Label("Type:"),
-                humanRadioButton,
-                petRadioButton
-        );
 
-        HBox DOB = new HBox();
-        mm = new TextField();
-        mm.setPromptText("MM");
-        dd = new TextField();
-        mm.setPromptText("DD");
-        yyyy = new TextField();
-        mm.setPromptText("YYY");
-        DOB.getChildren().addAll(mm, dd, yyyy);
+        HBox type = new HBox(15.0, typeLabel, humanRadioButton, petRadioButton);
+        type.setAlignment(Pos.CENTER_LEFT);
 
+        // Date of Birth
+        Label dobLabel = createSectionLabel("Date of birth", navy);
+        mm = createInputField("MM");
+        dd = createInputField("DD");
+        yyyy = createInputField("YYYY");
+        HBox dob = new HBox(10.0, mm, dd, yyyy);
 
         getChildren().addAll(
                 header,
                 name,
-                new Label("Needs"),
+                needsLabel,
                 checkboxGrid,
                 type,
-                new Label("Date of Birth"),
-                DOB
+                dobLabel,
+                dob
         );
+    }
+
+    private TextField createInputField(String prompt) {
+        TextField field = new TextField();
+        field.setPromptText(prompt);
+        field.getStyleClass().add("input-container");
+        HBox.setHgrow(field, Priority.ALWAYS);
+        return field;
+    }
+
+    private Label createSectionLabel(String text, Color color) {
+        Label label = new Label(text);
+        label.getStyleClass().add("request-card-key");
+        label.setTextFill(color);
+        label.setFont(Font.font("System", FontWeight.BOLD, 13.0));
+        return label;
     }
 
     public LivingBeing getLivingBeing() {

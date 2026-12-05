@@ -6,6 +6,7 @@ import com.pending.controllers.utils.NeedsCheckboxGrid;
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import com.pending.model.data.serializables.Contact;
+import com.pending.model.data.serializables.LivingBeing;
 import com.pending.model.data.serializables.User;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -15,6 +16,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class CreateRequestReliefController extends NavController {
@@ -91,7 +94,6 @@ public class CreateRequestReliefController extends NavController {
         MemberCard memberCard = new MemberCard(vbox_members.getChildren().size() + 1);
         memberCard.initialize(null, null);
         vbox_members.getChildren().add(memberCard);
-        System.out.println(vbox_members.getChildren().get(vbox_members.getChildren().size() - 1) instanceof VBox);
     }
 
     @FXML
@@ -99,11 +101,10 @@ public class CreateRequestReliefController extends NavController {
         try{
             user.setReliefNeeds(needsCheckboxGrid.getNeeds());
             application.startNewReliefGroup();
-            for (Node memberCard: vbox_members.getChildren()) {
-                try {
-                    application.addMemberToReliefGroup(((MemberCard) memberCard).getLivingBeing());
-                } catch (ClassCastException e) {
-                    e.printStackTrace();
+            List<LivingBeing> members = new ArrayList<>();
+            for (Node node : vbox_members.getChildren()) {
+                if (node instanceof MemberCard card) {
+                    members.add(card.getLivingBeing());
                 }
             }
             if (application.submitGroupReliefRequest(field_description.getText())) {
