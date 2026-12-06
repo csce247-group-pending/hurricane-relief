@@ -40,14 +40,18 @@
             <VBox spacing="15.0" styleClass="main-content">
                <padding><Insets bottom="25.0" left="20.0" right="20.0" top="20.0" /></padding>
                <children>
+                  <StackPane fx:id="map_container" minHeight="220.0" prefHeight="220.0" maxHeight="220.0" styleClass="request-card">
+                     <children>
+                        <Label text="Directions" styleClass="request-card-h1"></Label>
+                        <fx:include fx:id="requestMap" source="map/map_view.fxml" />
+                     </children>
+                  </StackPane>
                   <VBox spacing="8.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
                         <HBox alignment="CENTER_LEFT">
                            <children>
-                              <Label text="Status" textFill="#0b2d5b">
-                                 <font><Font name="System Bold" size="16.0" /></font>
-                              </Label>
+                              <Label text="Status" styleClass="request-card-h1"></Label>
                               <Region HBox.hgrow="ALWAYS" />
                               <Label fx:id="label_status" text="Status">
                                  <font><Font name="System Bold" size="14.0" /></font>
@@ -60,34 +64,34 @@
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
-                        <Label text="Description" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Description" styleClass="request-card-h1"><font></Label>
                         <Label fx:id="label_description" text="Me and my family need evacuation." wrapText="true" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
-                        <Label text="Needs" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Needs" styleClass="request-card-h1"></Label>
                         <FlowPane fx:id="flowpane_needs" hgap="8.0" vgap="8.0" />
                      </children>
                   </VBox>
                   <VBox fx:id="vbox_members" spacing="6.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
-                        <Label text="Members" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Members" styleClass="request-card-h1"></Label>
                      </children>
                   </VBox>
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
-                        <Label text="Location" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Location" styleClass="request-card-h1"></Label>
                         <Label fx:id="label_location" text="211 Main St, Charleston, SC 29300" wrapText="true" />
                      </children>
                   </VBox>
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
-                        <Label text="Contact" textFill="#0b2d5b"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <Label text="Contact" styleClass="request-card-h1"></Label>
                         <Label fx:id="label_phone" text="Phone: (888) 888-8888" />
                         <Label fx:id="label_email" text="Email: abc123@gmail.com" />
                         <Label fx:id="label_contact_pref" text="Contact preference: Call" />

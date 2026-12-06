@@ -27,11 +27,11 @@
             <VBox fx:id="vbox_requests" spacing="15.0" styleClass="main-content">
                <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
                <children>
-                  <HBox alignment="CENTER_RIGHT">
+                  <!-- <HBox alignment="CENTER_RIGHT">
                      <children>
                         <Button mnemonicParsing="false" styleClass="btn-secondary" text="Filter Requests" />
                      </children>
-                  </HBox>
+                  </HBox> -->
                </children>
             </VBox>
          </content>

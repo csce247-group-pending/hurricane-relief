@@ -214,12 +214,11 @@ public class MapController {
                 + "'";
     }
 
-    /**
-     * Shows a route line on map from one address to another
-     * @param startingAddress The address the route starts from
-     * @param endingAddress The address the route ends on
-     */
     public void showRouteOnMap(Location startingAddress, Location endingAddress) {
+        showRouteOnMap(startingAddress, endingAddress, "SHELTER");
+    }
+
+    public void showRouteOnMap(Location startingAddress, Location endingAddress, String endMarkerType) {
         Task<DrivingRoute> task = new Task<>() {
             @Override
             protected DrivingRoute call() throws Exception {
@@ -238,7 +237,7 @@ public class MapController {
 
             markerTypesToShow = new String[]{
                     application.isVolunteer() ? "VOLUNTEER" : "USER",
-                    "SHELTER"
+                    endMarkerType
             };
 
             routePointsToShow = route.getRoutePoints();
