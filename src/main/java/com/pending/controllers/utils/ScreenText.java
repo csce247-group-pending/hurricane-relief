@@ -25,10 +25,10 @@ public final class ScreenText {
             "No shelters match your filters.";
     public static final String NO_ACTIVE_RELIEF_REQUESTS =
             "No active relief requests.";
-    public static final String ACCEPTED_RELIEF_REQUEST =
-            "Accepted Relief Request";
-    public static final String NO_ACCEPTED_RELIEF_REQUEST =
-            "No accepted relief request.";
+    public static final String OPEN_RELIEF_REQUEST =
+            "Open Relief Request";
+    public static final String NO_OPEN_RELIEF_REQUEST =
+            "No open relief request.";
 
     public static final String DESCRIPTION = "Description";
     public static final String ASSIGNED_TO = "Assigned to:";
@@ -68,4 +68,9 @@ public final class ScreenText {
     public static final String DAY = "DD";
     public static final String YEAR = "YYYY";
     public static final String MEMBER_BULLET_FORMAT = "\u2022 %s %s";
+    public static final String CAPACITY_FORMAT = "%d / %d";
+    public static final String AVAILABLE = "Available";
+    public static final String NOT_AVAILABLE_TEXT = "Not available";
+    public static final String UNASSIGNED = "Unassigned";
+    public static final String CALCULATING = "Calculating...";
 }

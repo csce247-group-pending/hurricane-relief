@@ -63,7 +63,7 @@
                                             </font>
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_status" styleClass="request-card-value" text="Open">
+                                        <Label fx:id="label_status" text="Open">
                                             <font>
                                                 <Font name="System Bold" size="14.0" />
                                             </font>

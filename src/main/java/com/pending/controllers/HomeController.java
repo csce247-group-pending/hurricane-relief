@@ -76,7 +76,7 @@ public class HomeController extends NavController {
 
         if (user instanceof Volunteer volunteer) {
             Label acceptedHeader = new Label(
-                    ScreenText.ACCEPTED_RELIEF_REQUEST);
+                    ScreenText.OPEN_RELIEF_REQUEST);
             acceptedHeader.setTextFill(Color.web("#0b2d5b"));
             acceptedHeader.setFont(
                     Font.font("System", FontWeight.BOLD, 18.0));
@@ -91,7 +91,7 @@ public class HomeController extends NavController {
                         new VolunteerRequestCard(acceptedTask));
             } else {
                 Label noTaskLabel = new Label(
-                        ScreenText.NO_ACCEPTED_RELIEF_REQUEST);
+                        ScreenText.NO_OPEN_RELIEF_REQUEST);
                 noTaskLabel.setTextFill(Color.web("#555555"));
                 vbox_requests.getChildren().add(noTaskLabel);
             }

@@ -1,5 +1,6 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.location.MapTools;
 import com.pending.model.data.serializables.Contact;
@@ -85,42 +86,53 @@ public class ShelterDetailsController extends NavController {
 
         // Capacity & Amenities
         int availableSpots = Math.max(0, shelter.getCapacity() - shelter.getNumOccupants());
-        label_capacity.setText(availableSpots + " / " + shelter.getCapacity());
+        label_capacity.setText(String.format(
+                ScreenText.CAPACITY_FORMAT,
+                availableSpots,
+                shelter.getCapacity()));
 
-        label_pets.setText(shelter.isPetFriendly() ? "Pets welcome" : "No pets");
-        label_pets.setTextFill(shelter.isPetFriendly() ? Color.web("#2E7D32") : Color.web("#777777"));
+        label_pets.setText(shelter.isPetFriendly()
+                ? ScreenText.PETS_WELCOME
+                : ScreenText.NO_PETS);
+        label_pets.setTextFill(shelter.isPetFriendly()
+                ? Color.web("#2E7D32")
+                : Color.web("#777777"));
 
-        label_medical.setText(shelter.hasMedicalStaff() ? "Available" : "Not available");
+        label_medical.setText(shelter.hasMedicalStaff()
+                ? ScreenText.AVAILABLE
+                : ScreenText.NOT_AVAILABLE_TEXT);
 
         label_manager.setText(shelter.getManager() != null
                 ? shelter.getManager().getFullName()
-                : "Unassigned");
+                : ScreenText.UNASSIGNED);
 
         // Location
         label_location.setText(shelter.getLocation() != null
                 ? shelter.getLocation().toString()
-                : "Location unavailable");
+                : ScreenText.LOCATION_UNAVAILABLE);
 
         // Contact
         Contact contact = shelter.getContactInfo();
         if (contact != null) {
-            label_phone.setText("Phone: " + contact.getPhone());
-            label_email.setText("Email: " + contact.getEmail());
-            label_contact_pref.setText("Contact preference: " + contact.getContactPreference());
+            label_phone.setText(ScreenText.PHONE_PREFIX + contact.getPhone());
+            label_email.setText(ScreenText.EMAIL_PREFIX + contact.getEmail());
+            label_contact_pref.setText(ScreenText.CONTACT_PREFERENCE_PREFIX
+                    + contact.getContactPreference());
         } else {
-            label_phone.setText("Phone: Not provided");
-            label_email.setText("Email: Not provided");
-            label_contact_pref.setText("Contact preference: Not provided");
+            label_phone.setText(ScreenText.PHONE_PREFIX + ScreenText.NOT_PROVIDED);
+            label_email.setText(ScreenText.EMAIL_PREFIX + ScreenText.NOT_PROVIDED);
+            label_contact_pref.setText(ScreenText.CONTACT_PREFERENCE_PREFIX
+                    + ScreenText.NOT_PROVIDED);
         }
     }
 
     private void loadEtaAsync(Shelter shelter, Location userLocation) {
         if (userLocation == null || shelter.getLocation() == null) {
-            label_eta.setText("N/A");
+            label_eta.setText(ScreenText.NOT_AVAILABLE);
             return;
         }
 
-        label_eta.setText("Calculating...");
+        label_eta.setText(ScreenText.CALCULATING);
 
         Task<Double> etaTask = new Task<>() {
             @Override
@@ -140,7 +152,7 @@ public class ShelterDetailsController extends NavController {
 
         etaTask.setOnFailed(event -> {
             System.out.println("Could not calculate ETA for: " + shelter.getName());
-            label_eta.setText("N/A");
+            label_eta.setText(ScreenText.NOT_AVAILABLE);
         });
 
         Thread worker = new Thread(etaTask);
@@ -149,17 +161,16 @@ public class ShelterDetailsController extends NavController {
     }
 
     private String formatEta(double seconds) {
-        return (int) Math.round(seconds / 60.0) + " min";
+        return (int) Math.round(seconds / 60.0) + ScreenText.MINUTES_SUFFIX;
     }
 
     private void updateStatusLabel(ShelterStatus status) {
         if (status == null) {
-            label_status.setText("Unknown");
+            label_status.setText(ScreenText.UNKNOWN);
             label_status.setTextFill(Color.web("#555555"));
             return;
         }
 
-        label_status.getStyleClass().add("request-card-value");
         label_status.setText(status.name().replace("_", " "));
         label_status.setTextFill(status == ShelterStatus.OPEN
                 ? Color.web("#2E7D32")
