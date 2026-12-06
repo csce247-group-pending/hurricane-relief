@@ -37,6 +37,7 @@ public class FindSheltersController extends NavController {
     private MapController shelterMapController;
 
     private ArrayList<Shelter> shelters;
+    private boolean isCalculatingEtas = false;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -49,8 +50,8 @@ public class FindSheltersController extends NavController {
         field_min_availability.textProperty()
                 .addListener((obs, oldVal, newVal) -> refreshShelters());
 
-        refreshShelters();
         loadDrivingTimesAsync();
+        refreshShelters();
 
         if (shelterMapController != null) {
             shelterMapController.showSheltersOnMapWithCurrLocation();
@@ -63,6 +64,7 @@ public class FindSheltersController extends NavController {
             return;
         }
 
+        isCalculatingEtas = true;
         Location userLocation = user.getLocation();
 
         Task<Void> timeTask = new Task<>() {
@@ -92,7 +94,15 @@ public class FindSheltersController extends NavController {
             }
         };
 
-        timeTask.setOnSucceeded(event -> refreshShelters());
+        timeTask.setOnSucceeded(event -> {
+            isCalculatingEtas = false;
+            refreshShelters();
+        });
+
+        timeTask.setOnFailed(event -> {
+            isCalculatingEtas = false;
+            refreshShelters();
+        });
 
         Thread worker = new Thread(timeTask);
         worker.setDaemon(true);
@@ -126,7 +136,7 @@ public class FindSheltersController extends NavController {
         }
 
         for (Shelter shelter : filtered) {
-            vbox_shelters.getChildren().add(new ShelterCard(shelter));
+            vbox_shelters.getChildren().add(new ShelterCard(shelter, isCalculatingEtas));
         }
     }
 

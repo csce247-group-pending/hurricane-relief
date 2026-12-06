@@ -21,6 +21,10 @@ import javafx.scene.text.FontWeight;
 public class ShelterCard extends VBox {
 
     public ShelterCard(Shelter shelter) {
+        this(shelter, false);
+    }
+
+    public ShelterCard(Shelter shelter, boolean isCalculating) {
         getStyleClass().add("request-card");
 
         Label nameLabel = new Label(shelter.getName());
@@ -34,10 +38,16 @@ public class ShelterCard extends VBox {
         etaKeyLabel.getStyleClass().add("request-card-key");
         etaKeyLabel.setMinWidth(Region.USE_PREF_SIZE);
 
-        String etaText = shelter.getTimeTo() >= 0
-                ? (int) Math.round(shelter.getTimeTo() / 60.0)
-                        + ScreenText.MINUTES_SUFFIX
-                : ScreenText.NOT_AVAILABLE;
+        String etaText;
+        if (shelter.getTimeTo() >= 0) {
+            etaText = (int) Math.round(shelter.getTimeTo() / 60.0)
+                    + ScreenText.MINUTES_SUFFIX;
+        } else if (isCalculating) {
+            etaText = ScreenText.CALCULATING;
+        } else {
+            etaText = ScreenText.NOT_AVAILABLE;
+        }
+
         Label etaValueLabel = new Label(etaText);
         etaValueLabel.getStyleClass().add("request-card-value");
         etaValueLabel.setMinWidth(Region.USE_PREF_SIZE);
