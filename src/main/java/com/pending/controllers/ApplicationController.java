@@ -9,6 +9,9 @@ import javafx.fxml.Initializable;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Provides shared access to the application model for screen controllers.
+ */
 public abstract class ApplicationController implements Initializable {
     Application application;
     User user;

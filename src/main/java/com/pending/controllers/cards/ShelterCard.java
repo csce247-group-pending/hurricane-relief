@@ -14,6 +14,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
+/**
+ * Displays a summary card for a shelter and its availability.
+ */
 public class ShelterCard extends VBox {
 
     public ShelterCard(Shelter shelter) {
@@ -52,7 +55,7 @@ public class ShelterCard extends VBox {
         statusLabel.setFont(Font.font("System", FontWeight.BOLD, 13.0));
 
         int availableSpots = Math.max(0, shelter.getCapacity() - shelter.getNumOccupants());
-        Label spotsLabel = new Label("• " + availableSpots + " / " + shelter.getCapacity() + " spots available");
+        Label spotsLabel = new Label("â€¢ " + availableSpots + " / " + shelter.getCapacity() + " spots available");
         spotsLabel.getStyleClass().add("request-card-body");
 
         HBox availabilityRow = new HBox(6.0, statusLabel, spotsLabel);

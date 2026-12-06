@@ -20,6 +20,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+/**
+ * Displays the signed-in user's home screen and active relief requests.
+ */
 public class HomeController extends NavController {
 
     @FXML

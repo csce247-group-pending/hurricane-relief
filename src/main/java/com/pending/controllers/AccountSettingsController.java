@@ -12,6 +12,9 @@ import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
+/**
+ * Controls the account settings screen and displays the current user's profile information.
+ */
 public class AccountSettingsController extends NavController {
 
     @FXML

@@ -12,6 +12,9 @@ import javafx.fxml.FXML;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
+/**
+ * Loads map data and displays locations and routes in the embedded map view.
+ */
 public class MapController {
 
     @FXML

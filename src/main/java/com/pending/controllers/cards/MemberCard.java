@@ -16,6 +16,9 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 
+/**
+ * Collects the details and relief needs of one member in a relief request.
+ */
 public class MemberCard extends Card {
     private int index;
 

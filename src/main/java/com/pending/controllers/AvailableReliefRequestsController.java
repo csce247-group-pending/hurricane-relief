@@ -14,6 +14,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+/**
+ * Displays relief requests that are currently available to the signed-in user.
+ */
 public class AvailableReliefRequestsController extends NavController {
     @FXML
     private Label label_header;
