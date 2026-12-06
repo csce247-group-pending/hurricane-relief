@@ -152,13 +152,14 @@ public class ReliefRequestDetailsController extends NavController {
 
         btn_edit.setVisible(false);
         btn_claim.setVisible(reliefRequest.getAssignedTo() == null
-                && user instanceof Volunteer
+                && user instanceof Volunteer 
                 && !user.getUserReliefRequests().contains(reliefRequest));
         btn_complete.setVisible(user instanceof ShelterManager
                 && reliefRequest.getAssignedTo() != null
                 && reliefRequest.getStatus() == ReliefStatus.ASSIGNED);
-        btn_cancel.setVisible(user.getUserReliefRequests()
-                .contains(reliefRequest));
+        btn_cancel.setVisible(reliefRequest.getStatus() != ReliefStatus.COMPLETED
+                && reliefRequest.getStatus() != ReliefStatus.CANCELED
+                && user.getUserReliefRequests().contains(reliefRequest));
 
         for (Button button : Arrays.asList(
                 btn_edit, btn_claim, btn_complete, btn_cancel)) {
