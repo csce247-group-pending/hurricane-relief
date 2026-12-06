@@ -107,6 +107,11 @@ public class CreateAccountController extends ApplicationController implements In
     }
 
     @FXML
+    void back(ActionEvent event) {
+        App.setRoot("login");
+    }
+
+    @FXML
     void createAccount(ActionEvent event) {
         try {
             /**

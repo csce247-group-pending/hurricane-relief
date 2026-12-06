@@ -12,6 +12,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
@@ -69,6 +71,27 @@ public class AccountSettingsController extends NavController {
 
     @FXML
     private FlowPane reliefTypesFlowPane;
+
+    @FXML
+    private Button editLocationButton;
+
+    @FXML
+    private VBox locationEditBox;
+
+    @FXML
+    private TextField streetField;
+
+    @FXML
+    private TextField cityField;
+
+    @FXML
+    private TextField stateField;
+
+    @FXML
+    private TextField zipField;
+
+    @FXML
+    private Label locationErrorLabel;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -174,6 +197,57 @@ public class AccountSettingsController extends NavController {
                 skillLabel.getStyleClass().add("skill");
                 reliefTypesFlowPane.getChildren().add(skillLabel);
             }
+        }
+    }
+
+    @FXML
+    private void toggleEditLocation() {
+        boolean editing = !locationEditBox.isVisible();
+        setLocationEditMode(editing);
+    }
+
+    @FXML
+    private void saveLocation() {
+        boolean updated = application.updateCurrentUserLocation(
+                streetField.getText(),
+                cityField.getText(),
+                stateField.getText(),
+                zipField.getText()
+        );
+
+        if (!updated) {
+            locationErrorLabel.setVisible(true);
+            locationErrorLabel.setManaged(true);
+            return;
+        }
+
+        locationLabel.setText(application.getUserLocation().toString());
+        setLocationEditMode(false);
+    }
+
+    @FXML
+    private void cancelEditLocation() {
+        setLocationEditMode(false);
+    }
+
+    private void setLocationEditMode(boolean editing) {
+        locationEditBox.setVisible(editing);
+        locationEditBox.setManaged(editing);
+
+        locationLabel.setVisible(!editing);
+        locationLabel.setManaged(!editing);
+
+        editLocationButton.setVisible(!editing);
+        editLocationButton.setManaged(!editing);
+
+        locationErrorLabel.setVisible(false);
+        locationErrorLabel.setManaged(false);
+
+        if (editing) {
+            streetField.clear();
+            cityField.clear();
+            stateField.clear();
+            zipField.clear();
         }
     }
 }

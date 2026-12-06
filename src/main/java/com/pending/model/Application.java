@@ -822,4 +822,30 @@ public class Application {
     public boolean isVolunteer() {
         return currentUser != null && currentUser instanceof Volunteer;
     }
+
+    public boolean updateCurrentUserLocation(String street, String city,
+            String state, String zip) {
+        if (currentUser == null
+                || street == null || street.isBlank()
+                || city == null || city.isBlank()
+                || state == null || state.isBlank()
+                || zip == null || zip.isBlank()) {
+            return false;
+        }
+
+        Location newLocation = new Location(
+                state.strip(),
+                city.strip(),
+                street.strip(),
+                zip.strip()
+        );
+
+        if (!database.updateUserLocation(currentUser, newLocation)) {
+            return false;
+        }
+
+        updateSessionLocation(newLocation);
+        sortedSheltersCache = null;
+        return true;
+    }
 }

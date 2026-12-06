@@ -144,6 +144,7 @@
 .btn-borderless {
     -fx-background-color: transparent;
     -fx-text-fill: #0f5d9e;
+    -fx-cursor: hand;
 }
 
 .skill {
