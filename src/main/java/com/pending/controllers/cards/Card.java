@@ -1,5 +1,7 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.StyleClasses;
+
 import javafx.fxml.Initializable;
 import javafx.scene.layout.VBox;
 
@@ -12,6 +14,6 @@ import java.util.ResourceBundle;
 public abstract class Card extends VBox implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        getStyleClass().add("card");
+        getStyleClass().add(StyleClasses.CARD);
     }
 }

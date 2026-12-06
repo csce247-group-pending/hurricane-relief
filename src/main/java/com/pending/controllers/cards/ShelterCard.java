@@ -1,5 +1,11 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.Shelter;
@@ -25,17 +31,17 @@ public class ShelterCard extends VBox {
     }
 
     public ShelterCard(Shelter shelter, boolean isCalculating) {
-        getStyleClass().add("request-card");
+        getStyleClass().add(StyleClasses.REQUEST_CARD);
 
         Label nameLabel = new Label(shelter.getName());
-        nameLabel.getStyleClass().add("request-card-h1");
+        nameLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_HEADING);
         nameLabel.setWrapText(true);
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         Label etaKeyLabel = new Label(ScreenText.ETA);
-        etaKeyLabel.getStyleClass().add("request-card-key");
+        etaKeyLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
         etaKeyLabel.setMinWidth(Region.USE_PREF_SIZE);
 
         String etaText;
@@ -49,7 +55,7 @@ public class ShelterCard extends VBox {
         }
 
         Label etaValueLabel = new Label(etaText);
-        etaValueLabel.getStyleClass().add("request-card-value");
+        etaValueLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_VALUE);
         etaValueLabel.setMinWidth(Region.USE_PREF_SIZE);
 
         HBox etaBox = new HBox(4.0, etaKeyLabel, etaValueLabel);
@@ -60,9 +66,9 @@ public class ShelterCard extends VBox {
 
         boolean isOpen = shelter.getStatus() == ShelterStatus.OPEN;
         Label statusLabel = new Label(String.valueOf(shelter.getStatus()));
-        statusLabel.getStyleClass().add("request-card-status-no-color");
-        statusLabel.setTextFill(isOpen ? Color.web("#2E7D32") : Color.web("#D62828"));
-        statusLabel.setFont(Font.font("System", FontWeight.BOLD, 13.0));
+        statusLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_STATUS_NO_COLOR);
+        statusLabel.setTextFill(isOpen ? UiStyleValues.SUCCESS_GREEN : UiStyleValues.ERROR_RED);
+        statusLabel.setFont(Font.font(UiStyleValues.FONT_FAMILY, FontWeight.BOLD, 13.0));
 
         int availableSpots = Math.max(
                 0, shelter.getCapacity() - shelter.getNumOccupants());
@@ -70,7 +76,7 @@ public class ShelterCard extends VBox {
                 ScreenText.SPOTS_AVAILABLE_FORMAT,
                 availableSpots,
                 shelter.getCapacity()));
-        spotsLabel.getStyleClass().add("request-card-body");
+        spotsLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
 
         HBox availabilityRow = new HBox(6.0, statusLabel, spotsLabel);
         availabilityRow.setAlignment(Pos.CENTER_LEFT);
@@ -79,24 +85,24 @@ public class ShelterCard extends VBox {
                 ? shelter.getLocation().toString()
                 : ScreenText.LOCATION_UNAVAILABLE;
         Label addressLabel = new Label(address);
-        addressLabel.getStyleClass().add("request-card-body");
+        addressLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
         addressLabel.setWrapText(true);
 
         Label petLabel = new Label(shelter.isPetFriendly()
                 ? ScreenText.PETS_WELCOME
                 : ScreenText.NO_PETS);
         petLabel.setTextFill(shelter.isPetFriendly()
-                ? Color.web("#2E7D32")
-                : Color.web("#777777"));
-        petLabel.setFont(Font.font("System", FontWeight.BOLD, 13.0));
+                ? UiStyleValues.SUCCESS_GREEN
+                : UiStyleValues.NEUTRAL_GRAY);
+        petLabel.setFont(Font.font(UiStyleValues.FONT_FAMILY, FontWeight.BOLD, 13.0));
 
         Button detailsButton = new Button(ScreenText.VIEW_DETAILS);
         detailsButton.setMaxWidth(Double.MAX_VALUE);
-        detailsButton.setPrefHeight(42.0);
-        detailsButton.getStyleClass().add("btn-view-details");
+        detailsButton.setPrefHeight(UiStyleValues.DETAILS_BUTTON_HEIGHT);
+        detailsButton.getStyleClass().add(StyleClasses.BUTTON_VIEW_DETAILS);
         detailsButton.setOnAction(event -> {
             App.setCurrentViewedShelter(shelter);
-            App.navigateTo("shelter_details");
+            App.navigateTo(FxmlFiles.SHELTER_DETAILS);
         });
 
         getChildren().addAll(

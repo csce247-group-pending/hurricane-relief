@@ -1,5 +1,9 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
 import com.pending.controllers.utils.NeedsCheckboxGrid;
 import com.pending.controllers.utils.ScreenText;
 import com.pending.model.data.serializables.LivingBeing;
@@ -47,15 +51,15 @@ public class MemberCard extends Card {
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
 
-        setPrefWidth(323.0);
-        setSpacing(10.0);
-        setPadding(new Insets(15.0));
-        getStyleClass().add("request-card");
+        setPrefWidth(UiStyleValues.MEMBER_CARD_WIDTH);
+        setSpacing(UiStyleValues.CARD_SPACING);
+        setPadding(new Insets(UiStyleValues.CARD_PADDING));
+        getStyleClass().add(StyleClasses.REQUEST_CARD);
 
-        Color navy = Color.web("#0b2d5b");
+        Color navy = UiStyleValues.NAVY;
 
         Label header = new Label(ScreenText.MEMBER_PREFIX + index);
-        header.getStyleClass().add("request-card-h1");
+        header.getStyleClass().add(StyleClasses.REQUEST_CARD_HEADING);
 
         firstName = createInputField(ScreenText.FIRST_NAME);
         lastName = createInputField(ScreenText.LAST_NAME);
@@ -65,14 +69,14 @@ public class MemberCard extends Card {
         checkboxGrid = new NeedsCheckboxGrid();
 
         Label typeLabel = new Label(ScreenText.TYPE);
-        typeLabel.getStyleClass().add("request-card-key");
+        typeLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
 
         humanRadioButton = new RadioButton(ScreenText.HUMAN);
         humanRadioButton.setSelected(true);
-        humanRadioButton.getStyleClass().add("request-card-body");
+        humanRadioButton.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
 
         petRadioButton = new RadioButton(ScreenText.PET);
-        petRadioButton.getStyleClass().add("request-card-body");
+        petRadioButton.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
 
         typeGroup = new ToggleGroup();
         humanRadioButton.setToggleGroup(typeGroup);
@@ -102,16 +106,16 @@ public class MemberCard extends Card {
     private TextField createInputField(String prompt) {
         TextField field = new TextField();
         field.setPromptText(prompt);
-        field.getStyleClass().add("input-container");
+        field.getStyleClass().add(StyleClasses.INPUT_CONTAINER);
         HBox.setHgrow(field, Priority.ALWAYS);
         return field;
     }
 
     private Label createSectionLabel(String text, Color color) {
         Label label = new Label(text);
-        label.getStyleClass().add("request-card-key");
+        label.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
         label.setTextFill(color);
-        label.setFont(Font.font("System", FontWeight.BOLD, 13.0));
+        label.setFont(Font.font(UiStyleValues.FONT_FAMILY, FontWeight.BOLD, 13.0));
         return label;
     }
 

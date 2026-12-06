@@ -1,5 +1,6 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.FxmlFiles;
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import javafx.event.ActionEvent;
@@ -38,7 +39,9 @@ public class LoginController extends ApplicationController implements Initializa
         label_error.setManaged(false);
 
         btn_sign_in.setOnAction(this::login);
-        btn_create_account.setOnAction(event -> App.navigateTo("create_account"));
+        btn_create_account.setOnAction(
+                event -> App.navigateTo(FxmlFiles.CREATE_ACCOUNT)
+        );
     }
 
     @FXML
@@ -57,7 +60,8 @@ public class LoginController extends ApplicationController implements Initializa
         // email = "felix.mendelssohn@sheltermanager.org";
         // password = "S@xUndV10lins";
 
-        if (email == null || email.isBlank() || password == null || password.isBlank()) {
+        if (email == null || email.isBlank()
+                || password == null || password.isBlank()) {
             label_error.setText("Please enter both email and password.");
             label_error.setVisible(true);
             label_error.setManaged(true);
@@ -69,7 +73,7 @@ public class LoginController extends ApplicationController implements Initializa
         if (loginResult != null) {
             label_error.setVisible(false);
             label_error.setManaged(false);
-            App.setRoot("home");
+            App.setRoot(FxmlFiles.HOME);
         } else {
             label_error.setText("Invalid email or password. Please try again.");
             label_error.setVisible(true);

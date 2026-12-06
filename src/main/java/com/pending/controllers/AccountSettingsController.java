@@ -1,5 +1,9 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
 import com.pending.controllers.utils.ScreenText;
 import com.pending.model.data.serializables.Contact;
 import com.pending.model.data.serializables.User;
@@ -192,8 +196,8 @@ public class AccountSettingsController extends NavController {
                 ? ScreenText.AVAILABLE
                 : ScreenText.UNAVAILABLE);
         availabilityLabel.setTextFill(available
-                ? Color.web("#2E7D32")
-                : Color.web("#D62828"));
+                ? UiStyleValues.SUCCESS_GREEN
+                : UiStyleValues.ERROR_RED);
 
         // Relief Types / Skills
         reliefTypesFlowPane.getChildren().clear();
@@ -203,7 +207,7 @@ public class AccountSettingsController extends NavController {
         } else {
             for (ReliefType type : volunteer.getReliefTypes()) {
                 Label skillLabel = new Label(type.toString());
-                skillLabel.getStyleClass().add("skill");
+                skillLabel.getStyleClass().add(StyleClasses.SKILL);
                 reliefTypesFlowPane.getChildren().add(skillLabel);
             }
         }

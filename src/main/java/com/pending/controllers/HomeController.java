@@ -1,5 +1,9 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.controllers.cards.RequestCard;
 import com.pending.controllers.cards.VolunteerRequestCard;
 import com.pending.controllers.utils.ScreenText;
@@ -68,7 +72,7 @@ public class HomeController extends NavController {
         ArrayList<VBox> ownRequests = getUserReliefRequestCards();
         if (ownRequests.isEmpty()) {
             Label noneLabel = new Label(ScreenText.NO_ACTIVE_RELIEF_REQUESTS);
-            noneLabel.setTextFill(Color.web("#555555"));
+            noneLabel.setTextFill(UiStyleValues.MUTED_GRAY);
             vbox_requests.getChildren().add(noneLabel);
         } else {
             vbox_requests.getChildren().addAll(ownRequests);
@@ -77,9 +81,9 @@ public class HomeController extends NavController {
         if (user instanceof Volunteer volunteer) {
             Label acceptedHeader = new Label(
                     ScreenText.OPEN_RELIEF_REQUEST);
-            acceptedHeader.setTextFill(Color.web("#0b2d5b"));
+            acceptedHeader.setTextFill(UiStyleValues.NAVY);
             acceptedHeader.setFont(
-                    Font.font("System", FontWeight.BOLD, 18.0));
+                    Font.font(UiStyleValues.FONT_FAMILY, FontWeight.BOLD, 18.0));
             VBox.setMargin(acceptedHeader, new Insets(15.0, 0, 0, 0));
             vbox_requests.getChildren().add(acceptedHeader);
 
@@ -92,7 +96,7 @@ public class HomeController extends NavController {
             } else {
                 Label noTaskLabel = new Label(
                         ScreenText.NO_OPEN_RELIEF_REQUEST);
-                noTaskLabel.setTextFill(Color.web("#555555"));
+                noTaskLabel.setTextFill(UiStyleValues.MUTED_GRAY);
                 vbox_requests.getChildren().add(noTaskLabel);
             }
         }
@@ -100,11 +104,11 @@ public class HomeController extends NavController {
 
     @FXML
     public void newRequest() {
-        App.navigateTo("create_request_relief");
+        App.navigateTo(FxmlFiles.CREATE_REQUEST_RELIEF);
     }
 
     @FXML
     public void pastRequests() {
-        App.navigateTo("available_relief_requests");
+        App.navigateTo(FxmlFiles.AVAILABLE_RELIEF_REQUESTS);
     }
 }
