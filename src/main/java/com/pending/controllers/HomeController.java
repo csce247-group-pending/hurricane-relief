@@ -2,6 +2,7 @@ package com.pending.controllers;
 
 import com.pending.controllers.cards.RequestCard;
 import com.pending.controllers.cards.VolunteerRequestCard;
+import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.ReliefRequest;
 import com.pending.model.data.serializables.Volunteer;
@@ -42,6 +43,7 @@ public class HomeController extends NavController {
 
     private ArrayList<VBox> getUserReliefRequestCards() {
         ArrayList<VBox> output = new ArrayList<>();
+
         if (user == null || user.getUserReliefRequests() == null) {
             return output;
         }
@@ -52,6 +54,7 @@ public class HomeController extends NavController {
                 output.add(new RequestCard(reliefRequest));
             }
         }
+
         return output;
     }
 
@@ -61,7 +64,7 @@ public class HomeController extends NavController {
 
         ArrayList<VBox> ownRequests = getUserReliefRequestCards();
         if (ownRequests.isEmpty()) {
-            Label noneLabel = new Label("No active relief requests.");
+            Label noneLabel = new Label(ScreenText.NO_ACTIVE_RELIEF_REQUESTS);
             noneLabel.setTextFill(Color.web("#555555"));
             vbox_requests.getChildren().add(noneLabel);
         } else {
@@ -69,9 +72,11 @@ public class HomeController extends NavController {
         }
 
         if (user instanceof Volunteer volunteer) {
-            Label acceptedHeader = new Label("Accepted Relief Request");
+            Label acceptedHeader = new Label(
+                    ScreenText.ACCEPTED_RELIEF_REQUEST);
             acceptedHeader.setTextFill(Color.web("#0b2d5b"));
-            acceptedHeader.setFont(Font.font("System", FontWeight.BOLD, 18.0));
+            acceptedHeader.setFont(
+                    Font.font("System", FontWeight.BOLD, 18.0));
             VBox.setMargin(acceptedHeader, new Insets(15.0, 0, 0, 0));
             vbox_requests.getChildren().add(acceptedHeader);
 
@@ -79,9 +84,11 @@ public class HomeController extends NavController {
             if (acceptedTask != null
                     && acceptedTask.getStatus() != ReliefStatus.COMPLETED
                     && acceptedTask.getStatus() != ReliefStatus.CANCELED) {
-                vbox_requests.getChildren().add(new VolunteerRequestCard(acceptedTask));
+                vbox_requests.getChildren().add(
+                        new VolunteerRequestCard(acceptedTask));
             } else {
-                Label noTaskLabel = new Label("No accepted relief request.");
+                Label noTaskLabel = new Label(
+                        ScreenText.NO_ACCEPTED_RELIEF_REQUEST);
                 noTaskLabel.setTextFill(Color.web("#555555"));
                 vbox_requests.getChildren().add(noTaskLabel);
             }
