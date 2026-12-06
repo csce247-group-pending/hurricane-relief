@@ -30,11 +30,17 @@ public class AvailableReliefRequestsController extends NavController {
     @FXML
     private Button btn_completed_requests;
 
+    /**
+     * Opens completed requests.
+     */
     @FXML
     private void openCompletedRequests() {
         App.navigateTo("completed_requests");
     }
 
+    /**
+     * Returns relief request cards.
+     */
     private ArrayList<VBox> getReliefRequestCards() {
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         ArrayList<VBox> output = new ArrayList<>();
@@ -51,6 +57,9 @@ public class AvailableReliefRequestsController extends NavController {
         return output;
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);

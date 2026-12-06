@@ -97,6 +97,9 @@ public class AccountSettingsController extends NavController {
     @FXML
     private Label locationErrorLabel;
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
@@ -133,6 +136,9 @@ public class AccountSettingsController extends NavController {
         emergencyTextRadio.setDisable(true);
     }
 
+    /**
+     * Displays primary contact.
+     */
     private void displayPrimaryContact(Contact contact) {
         if (contact == null) {
             emailLabel.setText(ScreenText.EMAIL_PREFIX
@@ -149,6 +155,9 @@ public class AccountSettingsController extends NavController {
                 contactEmailRadio, contactCallRadio, contactTextRadio);
     }
 
+    /**
+     * Displays emergency contact.
+     */
     private void displayEmergencyContact(Contact contact) {
         if (contact == null) {
             emergencyEmailLabel.setText(ScreenText.EMAIL_PREFIX
@@ -168,6 +177,9 @@ public class AccountSettingsController extends NavController {
                 emergencyTextRadio);
     }
 
+    /**
+     * Performs the select preference operation for this component.
+     */
     private void selectPreference(ContactPreference preference,
             RadioButton emailRadio, RadioButton callRadio,
             RadioButton textRadio) {
@@ -181,6 +193,9 @@ public class AccountSettingsController extends NavController {
         }
     }
 
+    /**
+     * Displays volunteer details.
+     */
     private void displayVolunteerDetails(User currentUser) {
         if (!(currentUser instanceof Volunteer volunteer)) {
             if (volunteerSection != null
@@ -213,12 +228,18 @@ public class AccountSettingsController extends NavController {
         }
     }
 
+    /**
+     * Toggles edit location.
+     */
     @FXML
     private void toggleEditLocation() {
         boolean editing = !locationEditBox.isVisible();
         setLocationEditMode(editing);
     }
 
+    /**
+     * Saves location.
+     */
     @FXML
     private void saveLocation() {
         boolean updated = application.updateCurrentUserLocation(
@@ -238,11 +259,17 @@ public class AccountSettingsController extends NavController {
         setLocationEditMode(false);
     }
 
+    /**
+     * Cancels edit location.
+     */
     @FXML
     private void cancelEditLocation() {
         setLocationEditMode(false);
     }
 
+    /**
+     * Sets location edit mode.
+     */
     private void setLocationEditMode(boolean editing) {
         locationEditBox.setVisible(editing);
         locationEditBox.setManaged(editing);

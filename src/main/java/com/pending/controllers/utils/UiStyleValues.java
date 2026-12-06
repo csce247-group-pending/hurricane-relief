@@ -6,6 +6,9 @@ import javafx.scene.paint.Color;
  * Stores shared programmatic styling values for JavaFX controls.
  */
 public final class UiStyleValues {
+    /**
+     * Creates a new UiStyleValues instance.
+     */
     private UiStyleValues() {
     }
 

@@ -33,6 +33,9 @@ public class LoginController extends ApplicationController implements Initializa
     @FXML
     private Label label_error;
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         label_error.setVisible(false);
@@ -44,6 +47,9 @@ public class LoginController extends ApplicationController implements Initializa
         );
     }
 
+    /**
+     * Attempts to sign in using the entered account credentials.
+     */
     @FXML
     void login(ActionEvent event) {
         String email = email_field.getText();

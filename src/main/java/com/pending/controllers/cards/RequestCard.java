@@ -29,12 +29,18 @@ import java.util.ResourceBundle;
 public class RequestCard extends Card {
     private final ReliefRequest reliefRequest;
 
+    /**
+     * Creates a new RequestCard instance.
+     */
     public RequestCard(ReliefRequest reliefRequest) {
         super();
         this.reliefRequest = reliefRequest;
         initialize(null, null);
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);

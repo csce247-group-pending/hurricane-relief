@@ -60,6 +60,9 @@ public class ShelterDetailsController extends NavController {
     @FXML
     private Label label_contact_pref;
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
@@ -133,6 +136,9 @@ public class ShelterDetailsController extends NavController {
         }
     }
 
+    /**
+     * Loads eta async.
+     */
     private void loadEtaAsync(Shelter shelter, Location userLocation) {
         if (userLocation == null || shelter.getLocation() == null) {
             label_eta.setText(ScreenText.NOT_AVAILABLE);
@@ -142,6 +148,9 @@ public class ShelterDetailsController extends NavController {
         label_eta.setText(ScreenText.CALCULATING);
 
         Task<Double> etaTask = new Task<>() {
+            /**
+             * Computes the background result for this asynchronous task.
+             */
             @Override
             protected Double call() throws Exception {
                 return MapTools.getInstance().getDrivingTime(
@@ -167,10 +176,16 @@ public class ShelterDetailsController extends NavController {
         worker.start();
     }
 
+    /**
+     * Formats eta.
+     */
     private String formatEta(double seconds) {
         return (int) Math.round(seconds / 60.0) + ScreenText.MINUTES_SUFFIX;
     }
 
+    /**
+     * Updates status label.
+     */
     private void updateStatusLabel(ShelterStatus status) {
         if (status == null) {
             label_status.setText(ScreenText.UNKNOWN);

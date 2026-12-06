@@ -48,6 +48,9 @@ public class HomeController extends NavController {
     @FXML
     private Button btn_past_requests;
 
+    /**
+     * Returns user relief request cards.
+     */
     private ArrayList<VBox> getUserReliefRequestCards() {
         ArrayList<VBox> output = new ArrayList<>();
 
@@ -65,6 +68,9 @@ public class HomeController extends NavController {
         return output;
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
@@ -102,11 +108,17 @@ public class HomeController extends NavController {
         }
     }
 
+    /**
+     * Opens the screen for creating a new relief request.
+     */
     @FXML
     public void newRequest() {
         App.navigateTo(FxmlFiles.CREATE_REQUEST_RELIEF);
     }
 
+    /**
+     * Opens the completed relief requests screen.
+     */
     @FXML
     public void pastRequests() {
         App.navigateTo(FxmlFiles.AVAILABLE_RELIEF_REQUESTS);

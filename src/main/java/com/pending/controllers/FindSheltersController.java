@@ -41,6 +41,9 @@ public class FindSheltersController extends NavController {
     private ArrayList<Shelter> shelters;
     private boolean isCalculatingEtas = false;
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
@@ -60,6 +63,9 @@ public class FindSheltersController extends NavController {
         }
     }
 
+    /**
+     * Loads driving times async.
+     */
     private void loadDrivingTimesAsync() {
         if (shelters == null || shelters.isEmpty()
                 || user == null || user.getLocation() == null) {
@@ -70,6 +76,9 @@ public class FindSheltersController extends NavController {
         Location userLocation = user.getLocation();
 
         Task<Void> timeTask = new Task<>() {
+            /**
+             * Computes the background result for this asynchronous task.
+             */
             @Override
             protected Void call() {
                 MapTools mapTools = MapTools.getInstance();
@@ -111,6 +120,9 @@ public class FindSheltersController extends NavController {
         worker.start();
     }
 
+    /**
+     * Refreshes shelters.
+     */
     private void refreshShelters() {
         vbox_shelters.getChildren().clear();
 
@@ -142,6 +154,9 @@ public class FindSheltersController extends NavController {
         }
     }
 
+    /**
+     * Parses min spots.
+     */
     private int parseMinSpots(String text) {
         if (text == null || text.isBlank()) {
             return 0;
@@ -154,6 +169,9 @@ public class FindSheltersController extends NavController {
         }
     }
 
+    /**
+     * Displays empty message.
+     */
     private void showEmptyMessage(String message) {
         Label emptyLabel = new Label(message);
         emptyLabel.setTextFill(UiStyleValues.MUTED_GRAY);

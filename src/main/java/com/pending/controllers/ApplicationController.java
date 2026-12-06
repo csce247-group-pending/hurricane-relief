@@ -16,6 +16,9 @@ public abstract class ApplicationController implements Initializable {
     Application application;
     User user;
 
+    /**
+     * Creates a new ApplicationController instance.
+     */
     public ApplicationController() {
         application = Application.getInstance();
         user = application.getCurrentUser();

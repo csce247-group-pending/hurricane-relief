@@ -4,6 +4,9 @@ package com.pending.controllers.utils;
  * Stores FXML screen names used for application navigation.
  */
 public final class FxmlFiles {
+    /**
+     * Creates a new FxmlFiles instance.
+     */
     private FxmlFiles() {
     }
 

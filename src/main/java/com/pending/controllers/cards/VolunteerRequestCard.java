@@ -43,12 +43,18 @@ public class VolunteerRequestCard extends Card {
     private final ReliefRequest reliefRequest;
     private Label etaValueLabel;
 
+    /**
+     * Creates a new VolunteerRequestCard instance.
+     */
     public VolunteerRequestCard(ReliefRequest reliefRequest) {
         super();
         this.reliefRequest = reliefRequest;
         initialize(null, null);
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
@@ -136,6 +142,9 @@ public class VolunteerRequestCard extends Card {
         }
     }
 
+    /**
+     * Loads eta async.
+     */
     private void loadEtaAsync(Location userLocation) {
         Location requestLocation = reliefRequest.getLocation();
         if (userLocation == null || requestLocation == null) {
@@ -153,6 +162,9 @@ public class VolunteerRequestCard extends Card {
         etaValueLabel.setText(ScreenText.CALCULATING);
 
         Task<Double> etaTask = new Task<>() {
+            /**
+             * Computes the background result for this asynchronous task.
+             */
             @Override
             protected Double call() throws Exception {
                 return MapTools.getInstance().getDrivingTime(
@@ -179,10 +191,16 @@ public class VolunteerRequestCard extends Card {
         worker.start();
     }
 
+    /**
+     * Formats eta.
+     */
     private String formatEta(double seconds) {
         return (int) Math.round(seconds / 60.0) + ScreenText.MINUTES_SUFFIX;
     }
 
+    /**
+     * Returns requester name.
+     */
     private String getRequesterName() {
         List<LivingBeing> members = reliefRequest.getLivingBeings();
         if (members != null && !members.isEmpty()) {
@@ -193,6 +211,9 @@ public class VolunteerRequestCard extends Card {
         return ScreenText.RESIDENT;
     }
 
+    /**
+     * Formats member summary.
+     */
     private String formatMemberSummary() {
         List<LivingBeing> members = reliefRequest.getLivingBeings();
         if (members == null || members.isEmpty()) {

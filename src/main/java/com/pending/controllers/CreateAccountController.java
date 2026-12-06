@@ -106,16 +106,25 @@ public class CreateAccountController extends ApplicationController implements In
 
     private final HashMap<RadioButton, ContactPreference> radioButtonToEnum;
 
+    /**
+     * Creates a new CreateAccountController instance.
+     */
     public CreateAccountController() {
         super();
         radioButtonToEnum = new HashMap<>();
     }
 
+    /**
+     * Returns to the previous application screen.
+     */
     @FXML
     void back(ActionEvent event) {
         App.setRoot(FxmlFiles.LOGIN);
     }
 
+    /**
+     * Creates account.
+     */
     @FXML
     void createAccount(ActionEvent event) {
         try {
@@ -192,6 +201,9 @@ public class CreateAccountController extends ApplicationController implements In
         }
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 //        field_first_name.setText("Bob");

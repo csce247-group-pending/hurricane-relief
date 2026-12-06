@@ -26,10 +26,16 @@ import javafx.scene.text.FontWeight;
  */
 public class ShelterCard extends VBox {
 
+    /**
+     * Creates a new ShelterCard instance.
+     */
     public ShelterCard(Shelter shelter) {
         this(shelter, false);
     }
 
+    /**
+     * Creates a new ShelterCard instance.
+     */
     public ShelterCard(Shelter shelter, boolean isCalculating) {
         getStyleClass().add(StyleClasses.REQUEST_CARD);
 
