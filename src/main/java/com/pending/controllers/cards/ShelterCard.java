@@ -1,5 +1,6 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.Shelter;
 import com.pending.model.enums.ShelterStatus;
