@@ -20,7 +20,7 @@ import java.util.ResourceBundle;
 /**
  * Displays the details of a selected relief request and its available actions.
  */
-public class ReliefRequestDetailsController extends NavController implements Initializable {
+public class ReliefRequestDetailsController extends NavController {
     @FXML
     private Button btn_back;
 
