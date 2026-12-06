@@ -118,6 +118,15 @@ public class AccountSettingsController extends NavController {
         displayPrimaryContact(currentUser.getUserContact());
         displayEmergencyContact(currentUser.getEmergencyContact());
         displayVolunteerDetails(currentUser);
+
+        // disable radio buttons
+        contactEmailRadio.setDisable(true);
+        contactCallRadio.setDisable(true);
+        contactTextRadio.setDisable(true);
+
+        emergencyEmailRadio.setDisable(true);
+        emergencyCallRadio.setDisable(true);
+        emergencyTextRadio.setDisable(true);
     }
 
     private void displayPrimaryContact(Contact contact) {
