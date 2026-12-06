@@ -2,10 +2,15 @@ package com.pending.controllers.cards;
 
 import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
+import com.pending.location.MapTools;
 import com.pending.model.Application;
 import com.pending.model.data.serializables.LivingBeing;
+import com.pending.model.data.serializables.Location;
 import com.pending.model.data.serializables.ReliefRequest;
 import com.pending.model.enums.LivingBeingType;
+import com.pending.model.enums.ReliefType;
+
+import javafx.concurrent.Task;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,14 +22,19 @@ import javafx.scene.layout.Region;
 
 import java.net.URL;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Displays a request summary for volunteers to review and accept.
  */
 public class VolunteerRequestCard extends Card {
+    private static final Map<String, Double> ETA_CACHE = new ConcurrentHashMap<>();
+
     private final ReliefRequest reliefRequest;
+    private Label etaValueLabel;
 
     public VolunteerRequestCard(ReliefRequest reliefRequest) {
         super();
@@ -51,14 +61,31 @@ public class VolunteerRequestCard extends Card {
         Label nameLabel = new Label(getRequesterName());
         nameLabel.getStyleClass().add("request-card-h1");
 
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-
-        Label etaLabel = new Label(ScreenText.ETA_NOT_AVAILABLE);
-        etaLabel.getStyleClass().add("request-card-key");
-
-        HBox header = new HBox(8.0, userIcon, nameLabel, spacer, etaLabel);
+        HBox header = new HBox(8.0, userIcon, nameLabel);
         header.setAlignment(Pos.CENTER_LEFT);
+
+        boolean needsEta = reliefRequest.getTypes() != null
+                && (reliefRequest.getTypes().contains(ReliefType.EVACUATION)
+                || reliefRequest.getTypes().contains(ReliefType.TRANSPORTATION)
+                || reliefRequest.getTypes().contains(ReliefType.SHELTER));
+
+        if (needsEta) {
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);
+
+            Label etaKeyLabel = new Label(ScreenText.ETA);
+            etaKeyLabel.getStyleClass().add("request-card-key");
+            etaKeyLabel.setMinWidth(Region.USE_PREF_SIZE);
+
+            etaValueLabel = new Label(ScreenText.NOT_AVAILABLE);
+            etaValueLabel.getStyleClass().add("request-card-value");
+            etaValueLabel.setMinWidth(Region.USE_PREF_SIZE);
+
+            HBox etaBox = new HBox(4.0, etaKeyLabel, etaValueLabel);
+            etaBox.setAlignment(Pos.CENTER_RIGHT);
+
+            header.getChildren().addAll(spacer, etaBox);
+        }
 
         Label description = new Label(reliefRequest.getDescription());
         description.setWrapText(true);
@@ -94,6 +121,57 @@ public class VolunteerRequestCard extends Card {
                 membersLabel,
                 details
         );
+
+        if (needsEta) {
+            loadEtaAsync(application.getUserLocation());
+        }
+    }
+
+    private void loadEtaAsync(Location userLocation) {
+        Location requestLocation = reliefRequest.getLocation();
+        if (userLocation == null || requestLocation == null) {
+            etaValueLabel.setText(ScreenText.NOT_AVAILABLE);
+            return;
+        }
+
+        String cacheKey = userLocation + "->" + requestLocation;
+        Double cachedTime = ETA_CACHE.get(cacheKey);
+        if (cachedTime != null) {
+            etaValueLabel.setText(formatEta(cachedTime));
+            return;
+        }
+
+        etaValueLabel.setText(ScreenText.CALCULATING);
+
+        Task<Double> etaTask = new Task<>() {
+            @Override
+            protected Double call() throws Exception {
+                return MapTools.getInstance().getDrivingTime(
+                        userLocation,
+                        requestLocation
+                );
+            }
+        };
+
+        etaTask.setOnSucceeded(event -> {
+            double drivingTime = etaTask.getValue();
+            ETA_CACHE.put(cacheKey, drivingTime);
+            etaValueLabel.setText(formatEta(drivingTime));
+        });
+
+        etaTask.setOnFailed(event -> {
+            System.out.println("Could not calculate ETA for request: "
+                    + getRequesterName());
+            etaValueLabel.setText(ScreenText.NOT_AVAILABLE);
+        });
+
+        Thread worker = new Thread(etaTask);
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    private String formatEta(double seconds) {
+        return (int) Math.round(seconds / 60.0) + ScreenText.MINUTES_SUFFIX;
     }
 
     private String getRequesterName() {
