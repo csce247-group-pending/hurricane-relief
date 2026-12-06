@@ -104,6 +104,11 @@
                   <Font size="18.0" />
                </font>
             </Button>
+            <HBox alignment="CENTER">
+               <children>
+                  <Label fx:id="label_error" alignment="CENTER" contentDisplay="CENTER" minHeight="-Infinity" text="Invalid email or password. Please try again." textAlignment="CENTER" textFill="RED" textOverrun="CLIP" visible="false" managed="false" wrapText="true" />
+               </children>
+            </HBox>
             <!-- <Hyperlink alignment="CENTER" text="Forgot Password?" textAlignment="CENTER" textFill="#0b2d5b" /> -->
             <HBox alignment="CENTER" minHeight="-Infinity" prefWidth="200.0" spacing="12.0">
                <children>
