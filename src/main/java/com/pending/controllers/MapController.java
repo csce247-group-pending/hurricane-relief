@@ -306,7 +306,6 @@ public class MapController {
         }
 
         if (!isFullScreen) {
-            // Move WebView from the card into a full-screen overlay
             mapRoot.getChildren().remove(webView);
 
             fullScreenOverlay = new StackPane();
@@ -333,7 +332,6 @@ public class MapController {
             rootPane.getChildren().add(fullScreenOverlay);
             isFullScreen = true;
         } else {
-            // Move WebView back into its original card container
             if (fullScreenOverlay != null) {
                 fullScreenOverlay.getChildren().remove(webView);
                 rootPane.getChildren().remove(fullScreenOverlay);

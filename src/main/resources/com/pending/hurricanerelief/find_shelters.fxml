@@ -33,12 +33,9 @@
                         <fx:include fx:id="shelterMap" source="map/map_view.fxml" />
                      </children>
                   </StackPane>
-                  <VBox spacing="10.0" styleClass="request-card">
-                     <padding><Insets bottom="12.0" left="15.0" right="15.0" top="12.0" /></padding>
+                  <VBox styleClass="filter-box">
                      <children>
-                        <Label text="Filters" textFill="#0b2d5b" styleClass="request-card-h1">
-                           <font><Font name="System Bold" size="14.0" /></font>
-                        </Label>
+                        <Label text="Filters" styleClass="request-card-h1" />
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                            <children>
                               <CheckBox fx:id="check_pet_friendly" mnemonicParsing="false" styleClass="request-card-body" text="Pets welcome" />
@@ -47,6 +44,11 @@
                         </HBox>
                      </children>
                   </VBox>
+                  <Label text="Available Shelters" styleClass="request-card-h1">
+                     <VBox.margin>
+                        <Insets top="4.0" />
+                     </VBox.margin>
+                  </Label>
                   <VBox fx:id="vbox_shelters" spacing="15.0" />
                </children>
             </VBox>
