@@ -14,210 +14,206 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="380.0" stylesheets="@styles2.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pending.controllers.ShelterDetailsController">
-    <children>
-        <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <children>
-                <Label alignment="CENTER" text="Shelter Details" textFill="WHITE">
-                    <font>
-                        <Font name="System Bold" size="22.0" />
-                    </font>
-                </Label>
-                <Button mnemonicParsing="false" onAction="#back" styleClass="btn-borderless" StackPane.alignment="CENTER_LEFT">
-                    <StackPane.margin>
-                        <Insets left="15.0" />
-                    </StackPane.margin>
-                    <graphic>
-                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@images/Back.png" />
-                            </image>
-                        </ImageView>
-                    </graphic>
-                </Button>
-            </children>
-        </StackPane>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vvalue="0.0" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
-            <content>
-                <VBox spacing="15.0" styleClass="main-content">
-                    <padding>
-                        <Insets bottom="25.0" left="20.0" right="20.0" top="20.0" />
-                    </padding>
-                    <children>
+   <children>
+      <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Label alignment="CENTER" text="Shelter Details" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#back" styleClass="btn-borderless" StackPane.alignment="CENTER_LEFT">
+               <StackPane.margin>
+                  <Insets left="15.0" />
+               </StackPane.margin>
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/Back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </StackPane>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vvalue="0.0" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="80.0">
+         <content>
+            <VBox spacing="15.0" styleClass="main-content">
+               <padding>
+                  <Insets bottom="25.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <VBox spacing="8.0" styleClass="request-card">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="label_name" styleClass="request-card-h1" text="Shelter Name" wrapText="true" />
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="request-card-key" text="Status:" textFill="#0b2d5b">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="label_status" text="Open">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="request-card-key" text="ETA:" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="label_eta" styleClass="request-card-value" text="N/A" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="8.0" styleClass="request-card">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Availability &amp; Amenities" textFill="#0b2d5b">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="request-card-key" text="Spots Available:" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="label_capacity" styleClass="request-card-body" text="0 / 0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="request-card-key" text="Pets:" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="label_pets" text="No pets">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="request-card-key" text="Medical Staff:" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="label_medical" styleClass="request-card-body" text="Not available" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="request-card-key" text="Manager:" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="label_manager" styleClass="request-card-body" text="Unassigned" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0" styleClass="request-card">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="request-card-h1" text="Location">
+                        </Label>
+                        <Label fx:id="label_location" styleClass="request-card-body" text="Location unavailable" wrapText="true" />
                         <StackPane maxHeight="220.0" minHeight="220.0" prefHeight="220.0" styleClass="request-card">
-                            <children>
-                                <fx:include fx:id="shelterMap" source="map/map_view.fxml" />
-                            </children>
+                           <children>
+                              <fx:include fx:id="shelterMap" source="map/map_view.fxml" />
+                           </children>
                         </StackPane>
-
-                        <VBox spacing="8.0" styleClass="request-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <children>
-                                <Label fx:id="label_name" styleClass="request-card-h1" text="Shelter Name" wrapText="true" />
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label styleClass="request-card-key" text="Status:" textFill="#0b2d5b">
-                                            <font>
-                                                <Font name="System Bold" size="14.0" />
-                                            </font>
-                                        </Label>
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_status" text="Open">
-                                            <font>
-                                                <Font name="System Bold" size="14.0" />
-                                            </font>
-                                        </Label>
-                                    </children>
-                                </HBox>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label styleClass="request-card-key" text="ETA:" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_eta" styleClass="request-card-value" text="N/A" />
-                                    </children>
-                                </HBox>
-                            </children>
-                        </VBox>
-                        <VBox spacing="8.0" styleClass="request-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <children>
-                                <Label text="Availability &amp; Amenities" textFill="#0b2d5b">
-                                    <font>
-                                        <Font name="System Bold" size="16.0" />
-                                    </font>
-                                </Label>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label styleClass="request-card-key" text="Spots Available:" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_capacity" styleClass="request-card-body" text="0 / 0" />
-                                    </children>
-                                </HBox>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label styleClass="request-card-key" text="Pets:" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_pets" text="No pets">
-                                            <font>
-                                                <Font name="System Bold" size="13.0" />
-                                            </font>
-                                        </Label>
-                                    </children>
-                                </HBox>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label styleClass="request-card-key" text="Medical Staff:" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_medical" styleClass="request-card-body" text="Not available" />
-                                    </children>
-                                </HBox>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label styleClass="request-card-key" text="Manager:" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label fx:id="label_manager" styleClass="request-card-body" text="Unassigned" />
-                                    </children>
-                                </HBox>
-                            </children>
-                        </VBox>
-                        <VBox spacing="6.0" styleClass="request-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <children>
-                                <Label text="Location" textFill="#0b2d5b">
-                                    <font>
-                                        <Font name="System Bold" size="16.0" />
-                                    </font>
-                                </Label>
-                                <Label fx:id="label_location" styleClass="request-card-body" text="Location unavailable" wrapText="true" />
-                            </children>
-                        </VBox>
-                        <VBox spacing="6.0" styleClass="request-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <children>
-                                <Label text="Contact" textFill="#0b2d5b">
-                                    <font>
-                                        <Font name="System Bold" size="16.0" />
-                                    </font>
-                                </Label>
-                                <Label fx:id="label_phone" styleClass="request-card-body" text="Phone: N/A" />
-                                <Label fx:id="label_email" styleClass="request-card-body" text="Email: N/A" />
-                                <Label fx:id="label_contact_pref" styleClass="request-card-body" text="Contact preference: N/A" />
-                            </children>
-                        </VBox>
-                    </children>
-                </VBox>
-            </content>
-        </ScrollPane>
-        <HBox prefHeight="80.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-            <children>
-                <Button fx:id="nav_home" prefWidth="100.0" styleClass="nav-btn">
-                    <graphic>
-                        <VBox alignment="CENTER">
-                            <children>
-                                <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
-                                    <image>
-                                        <Image url="@images/home.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Home" textFill="#0b2d5b" />
-                            </children>
-                        </VBox>
-                    </graphic>
-                </Button>
-                <Button fx:id="nav_shelters" prefWidth="100.0" styleClass="nav-btn">
-                    <graphic>
-                        <VBox alignment="CENTER">
-                            <children>
-                                <StackPane styleClass="nav-icon-active">
-                                    <children>
-                                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
-                                            <image>
-                                                <Image url="@images/location.png" />
-                                            </image>
-                                        </ImageView>
-                                    </children>
-                                </StackPane>
-                                <Label text="Shelters" textFill="#0b2d5b" />
-                            </children>
-                        </VBox>
-                    </graphic>
-                </Button>
-                <Button fx:id="nav_requests" prefWidth="100.0" styleClass="nav-btn">
-                    <graphic>
-                        <VBox alignment="CENTER">
-                            <children>
-                                <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
-                                    <image>
-                                        <Image url="@images/requests_heart.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Requests" textFill="#0b2d5b" />
-                            </children>
-                        </VBox>
-                    </graphic>
-                </Button>
-                <Button fx:id="nav_account" prefWidth="100.0" styleClass="nav-btn">
-                    <graphic>
-                        <VBox alignment="CENTER">
-                            <children>
-                                <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
-                                    <image>
-                                        <Image url="@images/user.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Account" textFill="#0b2d5b" />
-                            </children>
-                        </VBox>
-                    </graphic>
-                </Button>
-            </children>
-        </HBox>
-    </children>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0" styleClass="request-card">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Contact" textFill="#0b2d5b">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="label_phone" styleClass="request-card-body" text="Phone: N/A" />
+                        <Label fx:id="label_email" styleClass="request-card-body" text="Email: N/A" />
+                        <Label fx:id="label_contact_pref" styleClass="request-card-body" text="Contact preference: N/A" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <HBox prefHeight="80.0" styleClass="nav-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+         <children>
+            <Button fx:id="nav_home" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image>
+                              <Image url="@images/home.png" />
+                           </image>
+                        </ImageView>
+                        <Label text="Home" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+            <Button fx:id="nav_shelters" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <StackPane styleClass="nav-icon-active">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/location.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </StackPane>
+                        <Label text="Shelters" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+            <Button fx:id="nav_requests" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image>
+                              <Image url="@images/requests_heart.png" />
+                           </image>
+                        </ImageView>
+                        <Label text="Requests" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+            <Button fx:id="nav_account" prefWidth="100.0" styleClass="nav-btn">
+               <graphic>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+                           <image>
+                              <Image url="@images/user.png" />
+                           </image>
+                        </ImageView>
+                        <Label text="Account" textFill="#0b2d5b" />
+                     </children>
+                  </VBox>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
 </AnchorPane>

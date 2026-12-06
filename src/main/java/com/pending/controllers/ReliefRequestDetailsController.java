@@ -4,6 +4,8 @@ import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.LivingBeing;
 import com.pending.model.data.serializables.ReliefRequest;
+import com.pending.model.data.serializables.Location;
+import com.pending.model.data.serializables.Volunteer;
 import com.pending.model.enums.ReliefStatus;
 import com.pending.model.enums.ReliefType;
 import javafx.fxml.FXML;
@@ -11,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 
 import java.net.URL;
@@ -61,6 +64,12 @@ public class ReliefRequestDetailsController extends NavController {
     private Label label_status;
 
     @FXML
+    private StackPane map_container;
+
+    @FXML
+    private MapController requestMapController;
+
+    @FXML
     private void claim() {
         application.acceptCurrentReliefRequest();
         App.setRoot("home");
@@ -103,16 +112,38 @@ public class ReliefRequestDetailsController extends NavController {
         }
     }
 
+    private void setupRouteMap(ReliefRequest reliefRequest) {
+        boolean isClaimingVolunteer = user instanceof Volunteer;
+
+        boolean needsRoute = reliefRequest.getTypes() != null
+                && (reliefRequest.getTypes().contains(ReliefType.EVACUATION)
+                || reliefRequest.getTypes().contains(ReliefType.TRANSPORTATION)
+                || reliefRequest.getTypes().contains(ReliefType.SHELTER));
+
+        Location volunteerLocation = application.getUserLocation();
+        Location requestLocation = reliefRequest.getLocation();
+
+        if (isClaimingVolunteer && needsRoute
+                && volunteerLocation != null && requestLocation != null
+                && requestMapController != null) {
+            requestMapController.showRouteOnMap(volunteerLocation, requestLocation, "USER");
+        } else if (map_container != null && map_container.getParent() instanceof VBox parent) {
+            parent.getChildren().remove(map_container);
+        }
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
 
         ReliefRequest reliefRequest = App.getCurrentViewedReliefRequest();
+        setupRouteMap(reliefRequest);
         updateStatusLabel(reliefRequest.getStatus());
 
         btn_edit.setVisible(false);
         btn_claim.setVisible(reliefRequest.getAssignedTo() == null
-                && user instanceof com.pending.model.data.serializables.Volunteer);
+                && user instanceof com.pending.model.data.serializables.Volunteer
+                && !user.getUserReliefRequests().contains(reliefRequest));
         btn_cancel.setVisible(user.getUserReliefRequests()
                 .contains(reliefRequest));
 

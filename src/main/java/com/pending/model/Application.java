@@ -545,7 +545,7 @@ public class Application {
     }
 
     /**
-     * Gets shelters sorted for the current volunteer's assigned request.
+     * Gets shelters sorted for the current volunteer's assigned request
      *
      * @return sorted shelters, or null when unavailable
      */
@@ -793,9 +793,7 @@ public class Application {
     public ArrayList<Location> getShelterLocations() {
         ArrayList<Location> locations = new ArrayList<>();
         for (Shelter shelter: database.getShelters()) {
-            if(shelter.getLocation().getCity().toLowerCase().contains("charleston")) {
-                locations.add(shelter.getLocation());
-            }
+            locations.add(shelter.getLocation());   
         }
         return locations;
     }

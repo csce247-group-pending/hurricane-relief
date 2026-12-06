@@ -101,22 +101,45 @@ public class CreateRequestReliefController extends NavController {
 
     @FXML
     private void submit() {
-        try{
+        try {
+            label_error.setVisible(false);
+
+            // Validate description
+            String description = field_description.getText();
+            if (description == null || description.strip().isEmpty()) {
+                label_error.setText("Please enter a description for your request.");
+                label_error.setVisible(true);
+                return;
+            }
+
+            // Set user needs and start group
             user.setReliefNeeds(needsCheckboxGrid.getNeeds());
             application.startNewReliefGroup();
-            List<LivingBeing> members = new ArrayList<>();
+
+            // Validate and add all members from MemberCards
             for (Node node : vbox_members.getChildren()) {
                 if (node instanceof MemberCard card) {
-                    members.add(card.getLivingBeing());
+                    LivingBeing member = card.getLivingBeing();
+                    if (member == null) {
+                        label_error.setText("Please fill out all required fields for each member.");
+                        label_error.setVisible(true);
+                        return;
+                    }
+                    application.addMemberToReliefGroup(member);
                 }
             }
-            if (application.submitGroupReliefRequest(field_description.getText())) {
+
+            // Submit the request
+            if (application.submitGroupReliefRequest(description)) {
                 System.out.println("Current amount of user relief requests: " + application.getReliefRequests().size());
                 App.setRoot("home");
             } else {
+                label_error.setText("Failed to create relief request. Please verify all fields.");
                 label_error.setVisible(true);
             }
         } catch (Exception e) {
+            e.printStackTrace(); // Logs the exact missing field or parsing error to console
+            label_error.setText("Error creating request: " + e.getMessage());
             label_error.setVisible(true);
         }
     }
