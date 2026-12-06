@@ -485,6 +485,36 @@ public class Database {
     }
 
     /**
+     * Updates a user's location and saves the updated location and user data.
+     *
+     * @param user the user whose location is being updated
+     * @param newLocation the new location to assign
+     * @return true if the location was added and saved; otherwise false
+     */
+    public boolean updateUserLocation(User user, Location newLocation) {
+        if (user == null || newLocation == null) {
+            return false;
+        }
+
+        if (!locations.add(newLocation)) {
+            return false;
+        }
+
+        user.setLocation(newLocation);
+        locations.write();
+
+        if (user instanceof ShelterManager) {
+            shelterManagers.write();
+        } else if (user instanceof Volunteer) {
+            volunteers.write();
+        } else {
+            users.write();
+        }
+
+        return true;
+    }
+
+    /**
      * Gets the DataList associated with a Serializable class.
      *
      * @param cls the Serializable class to look up

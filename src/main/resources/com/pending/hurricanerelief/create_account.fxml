@@ -140,8 +140,8 @@
                               <RadioButton fx:id="field_emergency_pref_call" mnemonicParsing="false" text="Call">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup></RadioButton>
-                              <RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup1" />
+                                 </toggleGroup>
+                                 </RadioButton><RadioButton fx:id="field_emergency_pref_text" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup1" />
                            </children>
                         </HBox>
                      </children>
