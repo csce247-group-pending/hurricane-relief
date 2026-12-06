@@ -79,13 +79,6 @@
     {
         "zip": "29401",
         "city": "Charleston",
-        "street": "456 Volunteer Way",
-        "id": "f623cfd7-c8c8-4b53-9f2d-b196ea124133",
-        "state": "SC"
-    },
-    {
-        "zip": "29401",
-        "city": "Charleston",
         "street": "32 Legare St",
         "id": "15bbffba-79e4-40e5-8123-af76a2707c3f",
         "state": "SC"
@@ -112,10 +105,17 @@
         "state": "SC"
     },
     {
+    "zip": "29401",
+    "city": "Charleston",
+    "street": "160 Broad St",
+    "id": "2764efdb-0eb3-4fe4-bf82-c9cdac07e276",
+    "state": "SC"
+    },
+    {
         "zip": "29401",
         "city": "Charleston",
-        "street": "14 Bond Court",
-        "id": "2764efdb-0eb3-4fe4-bf82-c9cdac07e276",
+        "street": "100 Meeting St",
+        "id": "f623cfd7-c8c8-4b53-9f2d-b196ea124133",
         "state": "SC"
     },
     {

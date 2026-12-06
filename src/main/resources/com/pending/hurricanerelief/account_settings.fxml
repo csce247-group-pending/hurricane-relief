@@ -98,7 +98,7 @@
 
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
-                              <Label text="Preference:" textFill="#0b2d5b" />
+                              <Label text="Preference:" styleClass="request-card-key" />
 
                               <RadioButton fx:id="contactEmailRadio"
                                            mnemonicParsing="false" text="Email">
@@ -240,7 +240,7 @@
 
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
-                              <Label text="Preference:" textFill="#0b2d5b" />
+                              <Label text="Preference:" styleClass="request-card-key" />
 
                               <RadioButton fx:id="emergencyEmailRadio"
                                            mnemonicParsing="false" text="Email">

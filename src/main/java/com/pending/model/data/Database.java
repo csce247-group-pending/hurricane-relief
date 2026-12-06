@@ -259,6 +259,7 @@ public class Database {
 
         HashSet<ReliefType> reliefTypes = new HashSet<>();
 
+        this.livingBeings.add(author);
         for (LivingBeing livingBeing : livingBeings) {
             this.livingBeings.add(livingBeing);
             reliefTypes.addAll(livingBeing.getReliefNeeds());

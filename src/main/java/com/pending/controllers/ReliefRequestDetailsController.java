@@ -73,7 +73,7 @@ public class ReliefRequestDetailsController extends NavController implements Ini
 
     @FXML
     private void cancel() {
-        App.getCurrentViewedReliefRequest().setStatus(ReliefStatus.CANCELED);
+        application.cancelReliefRequest(App.getCurrentViewedReliefRequest());
         App.setRoot("home");
     }
 

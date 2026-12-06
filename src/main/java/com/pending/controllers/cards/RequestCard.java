@@ -3,12 +3,15 @@ package com.pending.controllers.cards;
 import com.pending.model.Application;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.ReliefRequest;
+import com.pending.model.enums.ReliefStatus;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.paint.Color;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -34,10 +37,25 @@ public class RequestCard extends Card {
         Region headerSpacer = new Region();
         HBox.setHgrow(headerSpacer, Priority.ALWAYS);
 
-        String reliefStatusLabelString = reliefRequest.getStatus().name();
-        reliefStatusLabelString = reliefStatusLabelString.substring(0, 1).toUpperCase() + reliefStatusLabelString.substring(1).toLowerCase();
-        Label reliefStatusLabel = new Label(reliefStatusLabelString);
-        reliefStatusLabel.getStyleClass().add("request-card-status");
+        ReliefStatus status = reliefRequest.getStatus();
+        String raw = status.name().replace("_", " ");
+        String formatted = raw.substring(0, 1).toUpperCase() + raw.substring(1).toLowerCase();
+        Label reliefStatusLabel = new Label(formatted);
+
+        switch (status) {
+            case CANCELED -> {
+                reliefStatusLabel.setTextFill(Color.web("#D62828")); // Red
+            }
+            case REQUESTED -> {
+                reliefStatusLabel.setTextFill(Color.web("#D4A017")); // yellow
+            }
+            default -> {
+                // Assigned / Completed
+                reliefStatusLabel.setTextFill(Color.web("#2E7D32")); // Green
+            }
+        }
+
+        reliefStatusLabel.getStyleClass().add("request-card-status-no-color");
 
         header.getChildren().addAll(
                 descriptionLabel,

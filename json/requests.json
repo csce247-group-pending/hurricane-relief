@@ -1,6 +1,26 @@
 [
     {
         "types": [
+            "MEDICAL_CARE",
+            "PET_SHELTER",
+            "SHELTER",
+            "TRANSPORTATION"
+        ],
+        "living_beings": [
+            "ce02c0ce-fba9-4e3f-aba7-c0dc06a60279",
+            "b3f13c7e-d13c-4ee3-988a-2b36d04ebbad",
+            "356b450a-03a8-4638-9a3d-2209fb374e8a",
+            "de3cb364-9bbe-4ee5-a85c-3c961324ef94"
+        ],
+        "contact": "43d5544f-150a-4090-ab36-d3ade80c113a",
+        "description": "Need a Ford F-350 to give us a ride to the nearest pet-friendly shelter",
+        "location": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
+        "id": "0488f5a1-2f84-428a-ae4c-32ce288c6b00",
+        "status": "REQUESTED",
+        "assigned_to": null
+    },
+    {
+        "types": [
             "WATER",
             "SHELTER"
         ],
@@ -147,24 +167,6 @@
         "location": "a904e5f2-1b8d-4e63-8f52-4c317d98a06e",
         "id": "0edf90ac-5d5f-4159-b69b-58f65287983e",
         "status": "CANCELED"
-    },
-    {
-        "types": [
-            "MEDICAL_CARE",
-            "PET_SHELTER",
-            "SHELTER",
-            "TRANSPORTATION"
-        ],
-        "living_beings": [
-            "b3f13c7e-d13c-4ee3-988a-2b36d04ebbad",
-            "356b450a-03a8-4638-9a3d-2209fb374e8a",
-            "de3cb364-9bbe-4ee5-a85c-3c961324ef94"
-        ],
-        "contact": "43d5544f-150a-4090-ab36-d3ade80c113a",
-        "description": "Need a Ford F-350 to give us a ride to the nearest pet-friendly shelter",
-        "location": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
-        "id": "0488f5a1-2f84-428a-ae4c-32ce288c6b00",
-        "status": "REQUESTED"
     },
     {
         "types": [

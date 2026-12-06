@@ -233,6 +233,11 @@ public class MapController {
                     route.getEndingLocation()
             };
 
+            markerTypesToShow = new String[]{
+                    application.isVolunteer() ? "VOLUNTEER" : "USER",
+                    "SHELTER"
+            };
+
             routePointsToShow = route.getRoutePoints();
 
             loadMapPage();
