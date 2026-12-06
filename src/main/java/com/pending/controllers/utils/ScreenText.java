@@ -73,4 +73,6 @@ public final class ScreenText {
     public static final String NOT_AVAILABLE_TEXT = "Not available";
     public static final String UNASSIGNED = "Unassigned";
     public static final String CALCULATING = "Calculating...";
+    public static final String UNAVAILABLE = "Unavailable";
+    public static final String NONE = "None";
 }

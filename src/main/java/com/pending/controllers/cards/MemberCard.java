@@ -56,8 +56,6 @@ public class MemberCard extends Card {
 
         Label header = new Label(ScreenText.MEMBER_PREFIX + index);
         header.getStyleClass().add("request-card-h1");
-        header.setTextFill(navy);
-        header.setFont(Font.font("System", FontWeight.BOLD, 16.0));
 
         firstName = createInputField(ScreenText.FIRST_NAME);
         lastName = createInputField(ScreenText.LAST_NAME);
@@ -68,7 +66,6 @@ public class MemberCard extends Card {
 
         Label typeLabel = new Label(ScreenText.TYPE);
         typeLabel.getStyleClass().add("request-card-key");
-        typeLabel.setTextFill(navy);
 
         humanRadioButton = new RadioButton(ScreenText.HUMAN);
         humanRadioButton.setSelected(true);

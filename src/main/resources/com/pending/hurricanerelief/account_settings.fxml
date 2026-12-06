@@ -14,6 +14,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.FlowPane?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity"
             minHeight="-Infinity" minWidth="-Infinity"
@@ -22,7 +23,6 @@
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.pending.controllers.AccountSettingsController">
-
    <children>
       <StackPane minHeight="75.0" prefHeight="80.0" styleClass="top-bar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -31,7 +31,6 @@
             </Label>
          </children>
       </StackPane>
-
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
                   AnchorPane.bottomAnchor="80.0"
                   AnchorPane.leftAnchor="0.0"
@@ -42,21 +41,18 @@
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
-
                <children>
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding>
                         <Insets bottom="15.0" left="15.0"
                                 right="15.0" top="15.0" />
                      </padding>
-
                      <children>
                         <Label text="Name" textFill="#0b2d5b">
                            <font>
                               <Font name="System Bold" size="16.0" />
                            </font>
                         </Label>
-
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                            <children>
                               <ImageView fitHeight="24.0" fitWidth="24.0"
@@ -66,7 +62,6 @@
                                     <Image url="@images/user.png" />
                                  </image>
                               </ImageView>
-
                               <Label fx:id="nameLabel" text="Walter White">
                                  <font>
                                     <Font size="15.0" />
@@ -76,44 +71,37 @@
                         </HBox>
                      </children>
                   </VBox>
-
                   <VBox spacing="8.0" styleClass="request-card">
                      <padding>
                         <Insets bottom="15.0" left="15.0"
                                 right="15.0" top="15.0" />
                      </padding>
-
                      <children>
                         <Label text="Contact" textFill="#0b2d5b">
                            <font>
                               <Font name="System Bold" size="16.0" />
                            </font>
                         </Label>
-
                         <Label fx:id="emailLabel"
                                text="Email: walterwhite@gmail.com" />
 
                         <Label fx:id="phoneLabel"
                                text="Phone number: (473) 373-5454" />
-
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" styleClass="request-card-key" />
-
                               <RadioButton fx:id="contactEmailRadio"
                                            mnemonicParsing="false" text="Email">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup" />
                                  </toggleGroup>
                               </RadioButton>
-
                               <RadioButton fx:id="contactCallRadio"
                                            mnemonicParsing="false" text="Call">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup" />
                                  </toggleGroup>
                               </RadioButton>
-
                               <RadioButton fx:id="contactTextRadio"
                                            mnemonicParsing="false" text="Text">
                                  <toggleGroup>
@@ -124,13 +112,11 @@
                         </HBox>
                      </children>
                   </VBox>
-
                   <VBox spacing="8.0" styleClass="request-card">
                      <padding>
                         <Insets bottom="15.0" left="15.0"
                                 right="15.0" top="15.0" />
                      </padding>
-
                      <children>
                         <HBox alignment="CENTER_LEFT">
                            <children>
@@ -139,21 +125,16 @@
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-
                               <Region HBox.hgrow="ALWAYS" />
-
                               <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
                                       text="show..." /> -->
                            </children>
                         </HBox>
-
                         <HBox alignment="CENTER_LEFT">
                            <children>
                               <Label text="••••••••" />
-
                               <Region HBox.hgrow="ALWAYS" />
-
                               <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
                                       text="change password..." /> -->
@@ -161,13 +142,11 @@
                         </HBox>
                      </children>
                   </VBox>
-
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding>
                         <Insets bottom="15.0" left="15.0"
                                 right="15.0" top="15.0" />
                      </padding>
-
                      <children>
                         <HBox alignment="CENTER_LEFT">
                            <children>
@@ -176,27 +155,22 @@
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-
                               <Region HBox.hgrow="ALWAYS" />
-
                               <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
                                       text="edit.." /> -->
                            </children>
                         </HBox>
-
                         <Label fx:id="locationLabel"
                                text="308 Negra Arroyo Ln, Albuquerque, NM"
                                wrapText="true" />
                      </children>
                   </VBox>
-
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding>
                         <Insets bottom="15.0" left="15.0"
                                 right="15.0" top="15.0" />
                      </padding>
-
                      <children>
                         <HBox alignment="CENTER_LEFT">
                            <children>
@@ -205,57 +179,46 @@
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-
                               <Region HBox.hgrow="ALWAYS" />
-
                               <!-- <Button mnemonicParsing="false"
                                       styleClass="btn-borderless"
                                       text="edit.." /> -->
                            </children>
                         </HBox>
-
                         <Label fx:id="dateOfBirthLabel"
                                text="April 13, 1950" />
                      </children>
                   </VBox>
-
                   <VBox spacing="8.0" styleClass="request-card">
                      <padding>
                         <Insets bottom="15.0" left="15.0"
                                 right="15.0" top="15.0" />
                      </padding>
-
                      <children>
                         <Label text="Emergency Contact" textFill="#0b2d5b">
                            <font>
                               <Font name="System Bold" size="16.0" />
                            </font>
                         </Label>
-
                         <Label fx:id="emergencyEmailLabel"
                                text="Email: skylerwhite@gmail.com" />
-
                         <Label fx:id="emergencyPhoneLabel"
                                text="Phone number: (473) 355-4423" />
-
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
                               <Label text="Preference:" styleClass="request-card-key" />
-
                               <RadioButton fx:id="emergencyEmailRadio"
                                            mnemonicParsing="false" text="Email">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup1" />
                                  </toggleGroup>
                               </RadioButton>
-
                               <RadioButton fx:id="emergencyCallRadio"
                                            mnemonicParsing="false" text="Call">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="preferenceGroup1" />
                                  </toggleGroup>
                               </RadioButton>
-
                               <RadioButton fx:id="emergencyTextRadio"
                                            mnemonicParsing="false" text="Text">
                                  <toggleGroup>
@@ -266,11 +229,47 @@
                         </HBox>
                      </children>
                   </VBox>
+                  <VBox fx:id="volunteerSection" spacing="15.0">
+                     <children>
+                        <VBox spacing="8.0" styleClass="request-card">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0"
+                                      right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <Label text="Availability" textFill="#0b2d5b">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="availabilityLabel" text="Available">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox spacing="8.0" styleClass="request-card">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0"
+                                      right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <Label text="Relief Types" styleClass="request-card-h1" />
+                              <FlowPane fx:id="reliefTypesFlowPane" hgap="8.0" vgap="8.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
                </children>
             </VBox>
          </content>
       </ScrollPane>
-
       <HBox prefHeight="80.0" styleClass="nav-bar"
             AnchorPane.bottomAnchor="0.0"
             AnchorPane.leftAnchor="0.0"
