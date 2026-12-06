@@ -6,6 +6,7 @@ import com.pending.model.data.serializables.LivingBeing;
 import com.pending.model.data.serializables.ReliefRequest;
 import com.pending.model.data.serializables.Location;
 import com.pending.model.data.serializables.Volunteer;
+import com.pending.model.data.serializables.ShelterManager;
 import com.pending.model.enums.ReliefStatus;
 import com.pending.model.enums.ReliefType;
 import javafx.fxml.FXML;
@@ -35,6 +36,9 @@ public class ReliefRequestDetailsController extends NavController {
 
     @FXML
     private Button btn_edit;
+
+    @FXML
+    private Button btn_complete;
 
     @FXML
     private Label label_assigned_to;
@@ -82,6 +86,12 @@ public class ReliefRequestDetailsController extends NavController {
     @FXML
     private void cancel() {
         application.cancelReliefRequest(App.getCurrentViewedReliefRequest());
+        App.setRoot("home");
+    }
+
+    @FXML
+    private void complete() {
+        application.closeReliefRequest(App.getCurrentViewedReliefRequest());
         App.setRoot("home");
     }
 
@@ -142,13 +152,16 @@ public class ReliefRequestDetailsController extends NavController {
 
         btn_edit.setVisible(false);
         btn_claim.setVisible(reliefRequest.getAssignedTo() == null
-                && user instanceof com.pending.model.data.serializables.Volunteer
+                && user instanceof Volunteer
                 && !user.getUserReliefRequests().contains(reliefRequest));
+        btn_complete.setVisible(user instanceof ShelterManager
+                && reliefRequest.getAssignedTo() != null
+                && reliefRequest.getStatus() == ReliefStatus.ASSIGNED);
         btn_cancel.setVisible(user.getUserReliefRequests()
                 .contains(reliefRequest));
 
         for (Button button : Arrays.asList(
-                btn_edit, btn_claim, btn_cancel)) {
+                btn_edit, btn_claim, btn_complete, btn_cancel)) {
             if (!button.isVisible()) {
                 ((VBox) button.getParent()).getChildren().remove(button);
             }

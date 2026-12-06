@@ -295,6 +295,27 @@ public class Application {
         return false;
     }
 
+    public boolean closeReliefRequest(ReliefRequest reliefRequest) {
+        if (!(currentUser instanceof ShelterManager shelterManager)) {
+            System.out.println("Only Shelter Managers can complete tasks.");
+            return false;
+        }
+
+        if (reliefRequest == null || reliefRequest.getAssignedTo() == null) {
+            System.out.println("No assigned relief request to complete.");
+            return false;
+        }
+
+        boolean completed = shelterManager.closeReliefRequest(reliefRequest);
+
+        if (completed) {
+            database.write(ReliefRequest.class);
+            database.write(Volunteer.class);
+        }
+
+        return completed;
+    }
+
     /**
      * Completes the current shelter manager's assigned request.
      *
