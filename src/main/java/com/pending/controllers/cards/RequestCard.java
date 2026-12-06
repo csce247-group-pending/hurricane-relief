@@ -1,7 +1,8 @@
 package com.pending.controllers.cards;
 
-import com.pending.model.Application;
+import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
+import com.pending.model.Application;
 import com.pending.model.data.serializables.ReliefRequest;
 import com.pending.model.enums.ReliefStatus;
 
@@ -21,20 +22,22 @@ import java.util.ResourceBundle;
  */
 public class RequestCard extends Card {
     private final ReliefRequest reliefRequest;
+
     public RequestCard(ReliefRequest reliefRequest) {
         super();
         this.reliefRequest = reliefRequest;
         initialize(null, null);
     }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
-        this.getStyleClass().add("request-card");
-        this.setFillWidth(true);
+        getStyleClass().add("request-card");
+        setFillWidth(true);
+
         HBox header = new HBox();
 
-        // add styles to the header elements
-        Label descriptionLabel = new Label("Description");
+        Label descriptionLabel = new Label(ScreenText.DESCRIPTION);
         descriptionLabel.getStyleClass().add("request-card-h1");
 
         Region headerSpacer = new Region();
@@ -65,6 +68,7 @@ public class RequestCard extends Card {
                 headerSpacer,
                 reliefStatusLabel
         );
+
         Label description = new Label(reliefRequest.getDescription());
         description.setWrapText(true);
         description.setMinHeight(Region.USE_PREF_SIZE);
@@ -73,12 +77,13 @@ public class RequestCard extends Card {
         GridPane data = new GridPane();
         data.setMaxWidth(Integer.MAX_VALUE);
 
-        Label assignedLabel = new Label("Assigned to:");
+        Label assignedLabel = new Label(ScreenText.ASSIGNED_TO);
         assignedLabel.getStyleClass().add("request-card-key");
         GridPane.setHgrow(assignedLabel, Priority.ALWAYS);
 
-
-        String assignedTo = reliefRequest.getAssignedTo() == null? "Nobody" : reliefRequest.getAssignedTo().getFullName();
+        String assignedTo = reliefRequest.getAssignedTo() == null
+                ? ScreenText.NOBODY
+                : reliefRequest.getAssignedTo().getFullName();
         Label assignedToValueLabel = new Label(assignedTo);
         assignedToValueLabel.getStyleClass().add("request-card-value");
 
@@ -87,7 +92,7 @@ public class RequestCard extends Card {
 
         Application application = Application.getInstance();
 
-        Button details = new Button("View Details");
+        Button details = new Button(ScreenText.VIEW_DETAILS);
         details.setPrefHeight(45);
         details.setMaxWidth(Integer.MAX_VALUE);
         details.getStyleClass().add("btn-primary");
@@ -96,6 +101,7 @@ public class RequestCard extends Card {
             application.openReliefRequest(reliefRequest);
             App.navigateTo("relief_request_details_resident");
         });
-        this.getChildren().addAll(header, description, data, details);
+
+        getChildren().addAll(header, description, data, details);
     }
 }

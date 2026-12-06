@@ -1,6 +1,6 @@
 package com.pending.controllers;
 
-import com.pending.hurricanerelief.App;
+import com.pending.controllers.utils.ScreenText;
 import com.pending.model.data.serializables.Contact;
 import com.pending.model.data.serializables.User;
 import com.pending.model.enums.ContactPreference;
@@ -58,7 +58,6 @@ public class AccountSettingsController extends NavController {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Initializes navigation button handlers from NavController
         super.initialize(location, resources);
 
         User currentUser = application.getCurrentUser();
@@ -85,13 +84,15 @@ public class AccountSettingsController extends NavController {
 
     private void displayPrimaryContact(Contact contact) {
         if (contact == null) {
-            emailLabel.setText("Email: Not provided");
-            phoneLabel.setText("Phone number: Not provided");
+            emailLabel.setText(ScreenText.EMAIL_PREFIX
+                    + ScreenText.NOT_PROVIDED);
+            phoneLabel.setText(ScreenText.PHONE_NUMBER_PREFIX
+                    + ScreenText.NOT_PROVIDED);
             return;
         }
 
-        emailLabel.setText("Email: " + contact.getEmail());
-        phoneLabel.setText("Phone number: " + contact.getPhone());
+        emailLabel.setText(ScreenText.EMAIL_PREFIX + contact.getEmail());
+        phoneLabel.setText(ScreenText.PHONE_NUMBER_PREFIX + contact.getPhone());
 
         selectPreference(contact.getContactPreference(),
                 contactEmailRadio, contactCallRadio, contactTextRadio);
@@ -99,13 +100,17 @@ public class AccountSettingsController extends NavController {
 
     private void displayEmergencyContact(Contact contact) {
         if (contact == null) {
-            emergencyEmailLabel.setText("Email: Not provided");
-            emergencyPhoneLabel.setText("Phone number: Not provided");
+            emergencyEmailLabel.setText(ScreenText.EMAIL_PREFIX
+                    + ScreenText.NOT_PROVIDED);
+            emergencyPhoneLabel.setText(ScreenText.PHONE_NUMBER_PREFIX
+                    + ScreenText.NOT_PROVIDED);
             return;
         }
 
-        emergencyEmailLabel.setText("Email: " + contact.getEmail());
-        emergencyPhoneLabel.setText("Phone number: " + contact.getPhone());
+        emergencyEmailLabel.setText(ScreenText.EMAIL_PREFIX
+                + contact.getEmail());
+        emergencyPhoneLabel.setText(ScreenText.PHONE_NUMBER_PREFIX
+                + contact.getPhone());
 
         selectPreference(contact.getContactPreference(),
                 emergencyEmailRadio, emergencyCallRadio,

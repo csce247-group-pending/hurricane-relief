@@ -1,5 +1,6 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.Shelter;
 import com.pending.model.enums.ShelterStatus;
@@ -22,7 +23,6 @@ public class ShelterCard extends VBox {
     public ShelterCard(Shelter shelter) {
         getStyleClass().add("request-card");
 
-        // Header: Shelter Name + ETA
         Label nameLabel = new Label(shelter.getName());
         nameLabel.getStyleClass().add("request-card-h1");
         nameLabel.setWrapText(true);
@@ -30,13 +30,14 @@ public class ShelterCard extends VBox {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Label etaKeyLabel = new Label("ETA:");
+        Label etaKeyLabel = new Label(ScreenText.ETA);
         etaKeyLabel.getStyleClass().add("request-card-key");
         etaKeyLabel.setMinWidth(Region.USE_PREF_SIZE);
 
         String etaText = shelter.getTimeTo() >= 0
-                ? (int) Math.round(shelter.getTimeTo() / 60.0) + " min"
-                : "N/A";
+                ? (int) Math.round(shelter.getTimeTo() / 60.0)
+                        + ScreenText.MINUTES_SUFFIX
+                : ScreenText.NOT_AVAILABLE;
         Label etaValueLabel = new Label(etaText);
         etaValueLabel.getStyleClass().add("request-card-value");
         etaValueLabel.setMinWidth(Region.USE_PREF_SIZE);
@@ -47,33 +48,39 @@ public class ShelterCard extends VBox {
         HBox header = new HBox(8.0, nameLabel, spacer, etaBox);
         header.setAlignment(Pos.CENTER_LEFT);
 
-        // Status (green if OPEN, red otherwise) + Spots available
         boolean isOpen = shelter.getStatus() == ShelterStatus.OPEN;
         Label statusLabel = new Label(String.valueOf(shelter.getStatus()));
         statusLabel.getStyleClass().add("request-card-status-no-color");
         statusLabel.setTextFill(isOpen ? Color.web("#2E7D32") : Color.web("#D62828"));
         statusLabel.setFont(Font.font("System", FontWeight.BOLD, 13.0));
 
-        int availableSpots = Math.max(0, shelter.getCapacity() - shelter.getNumOccupants());
-        Label spotsLabel = new Label("â€¢ " + availableSpots + " / " + shelter.getCapacity() + " spots available");
+        int availableSpots = Math.max(
+                0, shelter.getCapacity() - shelter.getNumOccupants());
+        Label spotsLabel = new Label(String.format(
+                ScreenText.SPOTS_AVAILABLE_FORMAT,
+                availableSpots,
+                shelter.getCapacity()));
         spotsLabel.getStyleClass().add("request-card-body");
 
         HBox availabilityRow = new HBox(6.0, statusLabel, spotsLabel);
         availabilityRow.setAlignment(Pos.CENTER_LEFT);
 
-        // Address / Location
-        String address = shelter.getLocation() != null ? shelter.getLocation().toString() : "Location unavailable";
+        String address = shelter.getLocation() != null
+                ? shelter.getLocation().toString()
+                : ScreenText.LOCATION_UNAVAILABLE;
         Label addressLabel = new Label(address);
         addressLabel.getStyleClass().add("request-card-body");
         addressLabel.setWrapText(true);
 
-        // Pet-friendly indicator
-        Label petLabel = new Label(shelter.isPetFriendly() ? "Pets welcome" : "No pets");
-        petLabel.setTextFill(shelter.isPetFriendly() ? Color.web("#2E7D32") : Color.web("#777777"));
+        Label petLabel = new Label(shelter.isPetFriendly()
+                ? ScreenText.PETS_WELCOME
+                : ScreenText.NO_PETS);
+        petLabel.setTextFill(shelter.isPetFriendly()
+                ? Color.web("#2E7D32")
+                : Color.web("#777777"));
         petLabel.setFont(Font.font("System", FontWeight.BOLD, 13.0));
 
-        // View Details button
-        Button detailsButton = new Button("View Details");
+        Button detailsButton = new Button(ScreenText.VIEW_DETAILS);
         detailsButton.setMaxWidth(Double.MAX_VALUE);
         detailsButton.setPrefHeight(42.0);
         detailsButton.getStyleClass().add("btn-view-details");

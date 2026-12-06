@@ -1,6 +1,7 @@
 package com.pending.controllers;
 
 import com.pending.controllers.cards.ShelterCard;
+import com.pending.controllers.utils.ScreenText;
 import com.pending.location.MapTools;
 import com.pending.model.data.serializables.Location;
 import com.pending.model.data.serializables.Shelter;
@@ -43,10 +44,11 @@ public class FindSheltersController extends NavController {
 
         shelters = application.getShelterObjects();
 
-        check_pet_friendly.selectedProperty().addListener((obs, oldVal, newVal) -> refreshShelters());
-        field_min_availability.textProperty().addListener((obs, oldVal, newVal) -> refreshShelters());
+        check_pet_friendly.selectedProperty()
+                .addListener((obs, oldVal, newVal) -> refreshShelters());
+        field_min_availability.textProperty()
+                .addListener((obs, oldVal, newVal) -> refreshShelters());
 
-        // Show shelters immediately, then calculate driving times in the background
         refreshShelters();
         loadDrivingTimesAsync();
 
@@ -56,7 +58,8 @@ public class FindSheltersController extends NavController {
     }
 
     private void loadDrivingTimesAsync() {
-        if (shelters == null || shelters.isEmpty() || user == null || user.getLocation() == null) {
+        if (shelters == null || shelters.isEmpty()
+                || user == null || user.getLocation() == null) {
             return;
         }
 
@@ -71,6 +74,7 @@ public class FindSheltersController extends NavController {
                     if (shelter.getLocation() == null) {
                         continue;
                     }
+
                     try {
                         double drivingTime = mapTools.getDrivingTime(
                                 userLocation,
@@ -78,7 +82,9 @@ public class FindSheltersController extends NavController {
                         );
                         shelter.setTimeTo(drivingTime);
                     } catch (Exception e) {
-                        System.out.println("Could not calculate driving time for: " + shelter.getName());
+                        System.out.println(
+                                "Could not calculate driving time for: "
+                                        + shelter.getName());
                         shelter.setTimeTo(-1);
                     }
                 }
@@ -97,7 +103,7 @@ public class FindSheltersController extends NavController {
         vbox_shelters.getChildren().clear();
 
         if (shelters == null || shelters.isEmpty()) {
-            showEmptyMessage("No shelters available.");
+            showEmptyMessage(ScreenText.NO_SHELTERS_AVAILABLE);
             return;
         }
 
@@ -108,12 +114,14 @@ public class FindSheltersController extends NavController {
                 .filter(s -> !requirePets || s.isPetFriendly())
                 .filter(s -> minSpots <= 0 || s.hasCapacity(minSpots))
                 .sorted(Comparator.comparingDouble(
-                        s -> s.getTimeTo() >= 0 ? s.getTimeTo() : Double.MAX_VALUE
+                        s -> s.getTimeTo() >= 0
+                                ? s.getTimeTo()
+                                : Double.MAX_VALUE
                 ))
                 .toList();
 
         if (filtered.isEmpty()) {
-            showEmptyMessage("No shelters match your filters.");
+            showEmptyMessage(ScreenText.NO_SHELTERS_MATCH_FILTERS);
             return;
         }
 
@@ -126,6 +134,7 @@ public class FindSheltersController extends NavController {
         if (text == null || text.isBlank()) {
             return 0;
         }
+
         try {
             return Math.max(0, Integer.parseInt(text.strip()));
         } catch (NumberFormatException e) {
