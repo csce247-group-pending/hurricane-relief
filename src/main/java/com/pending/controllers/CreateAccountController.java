@@ -9,6 +9,8 @@
 
 package com.pending.controllers;
 
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import com.pending.model.data.serializables.Contact;
@@ -108,7 +110,7 @@ public class CreateAccountController extends ApplicationController implements In
 
     @FXML
     void back(ActionEvent event) {
-        App.setRoot("login");
+        App.setRoot(FxmlFiles.LOGIN);
     }
 
     @FXML
@@ -180,7 +182,7 @@ public class CreateAccountController extends ApplicationController implements In
                     emergencyPhone,
                     radioButtonToEnum.get(selectedEmergencyPref).name()
             ) && application.attemptLogin(email, password) != null) {
-                App.setRoot("home");
+                App.setRoot(FxmlFiles.HOME);
             }
         } catch (Exception e) {
             label_error.setVisible(true);

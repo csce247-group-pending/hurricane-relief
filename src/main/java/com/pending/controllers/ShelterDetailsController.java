@@ -1,5 +1,9 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
 import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.location.MapTools;
@@ -74,7 +78,7 @@ public class ShelterDetailsController extends NavController {
 
         // Name & ETA
         label_name.setText(shelter.getName());
-        label_name.getStyleClass().add("request-card-h1");
+        label_name.getStyleClass().add(StyleClasses.REQUEST_CARD_HEADING);
         if (shelter.getTimeTo() >= 0) {
             label_eta.setText(formatEta(shelter.getTimeTo()));
         } else {
@@ -95,8 +99,8 @@ public class ShelterDetailsController extends NavController {
                 ? ScreenText.PETS_WELCOME
                 : ScreenText.NO_PETS);
         label_pets.setTextFill(shelter.isPetFriendly()
-                ? Color.web("#2E7D32")
-                : Color.web("#777777"));
+                ? UiStyleValues.SUCCESS_GREEN
+                : UiStyleValues.NEUTRAL_GRAY);
 
         label_medical.setText(shelter.hasMedicalStaff()
                 ? ScreenText.AVAILABLE
@@ -167,13 +171,13 @@ public class ShelterDetailsController extends NavController {
     private void updateStatusLabel(ShelterStatus status) {
         if (status == null) {
             label_status.setText(ScreenText.UNKNOWN);
-            label_status.setTextFill(Color.web("#555555"));
+            label_status.setTextFill(UiStyleValues.MUTED_GRAY);
             return;
         }
 
         label_status.setText(status.name().replace("_", " "));
         label_status.setTextFill(status == ShelterStatus.OPEN
-                ? Color.web("#2E7D32")
-                : Color.web("#D62828"));
+                ? UiStyleValues.SUCCESS_GREEN
+                : UiStyleValues.ERROR_RED);
     }
 }

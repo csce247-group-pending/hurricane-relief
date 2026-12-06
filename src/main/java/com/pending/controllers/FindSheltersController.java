@@ -1,5 +1,7 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.UiStyleValues;
+
 import com.pending.controllers.cards.ShelterCard;
 import com.pending.controllers.utils.ScreenText;
 import com.pending.location.MapTools;
@@ -154,7 +156,7 @@ public class FindSheltersController extends NavController {
 
     private void showEmptyMessage(String message) {
         Label emptyLabel = new Label(message);
-        emptyLabel.setTextFill(Color.web("#555555"));
+        emptyLabel.setTextFill(UiStyleValues.MUTED_GRAY);
         vbox_shelters.getChildren().add(emptyLabel);
     }
 }

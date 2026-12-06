@@ -1,5 +1,11 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.location.MapTools;
@@ -45,7 +51,7 @@ public class VolunteerRequestCard extends Card {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
-        getStyleClass().add("request-card");
+        getStyleClass().add(StyleClasses.REQUEST_CARD);
         setFillWidth(true);
         setMinHeight(Region.USE_PREF_SIZE);
 
@@ -54,12 +60,12 @@ public class VolunteerRequestCard extends Card {
                         App.class.getResource("images/user.png"))
                         .toExternalForm()
         ));
-        userIcon.setFitHeight(22.0);
-        userIcon.setFitWidth(22.0);
+        userIcon.setFitHeight(UiStyleValues.USER_ICON_SIZE);
+        userIcon.setFitWidth(UiStyleValues.USER_ICON_SIZE);
         userIcon.setPreserveRatio(true);
 
         Label nameLabel = new Label(getRequesterName());
-        nameLabel.getStyleClass().add("request-card-h1");
+        nameLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_HEADING);
 
         HBox header = new HBox(8.0, userIcon, nameLabel);
         header.setAlignment(Pos.CENTER_LEFT);
@@ -74,11 +80,11 @@ public class VolunteerRequestCard extends Card {
             HBox.setHgrow(spacer, Priority.ALWAYS);
 
             Label etaKeyLabel = new Label(ScreenText.ETA);
-            etaKeyLabel.getStyleClass().add("request-card-key");
+            etaKeyLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
             etaKeyLabel.setMinWidth(Region.USE_PREF_SIZE);
 
             etaValueLabel = new Label(ScreenText.NOT_AVAILABLE);
-            etaValueLabel.getStyleClass().add("request-card-value");
+            etaValueLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_VALUE);
             etaValueLabel.setMinWidth(Region.USE_PREF_SIZE);
 
             HBox etaBox = new HBox(4.0, etaKeyLabel, etaValueLabel);
@@ -90,7 +96,7 @@ public class VolunteerRequestCard extends Card {
         Label description = new Label(reliefRequest.getDescription());
         description.setWrapText(true);
         description.setMinHeight(Region.USE_PREF_SIZE);
-        description.getStyleClass().add("request-card-body");
+        description.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
 
         String addressText = reliefRequest.getLocation() != null
                 ? reliefRequest.getLocation().toString()
@@ -98,20 +104,20 @@ public class VolunteerRequestCard extends Card {
         Label locationLabel = new Label(addressText);
         locationLabel.setWrapText(true);
         locationLabel.setMinHeight(Region.USE_PREF_SIZE);
-        locationLabel.getStyleClass().add("request-card-body");
+        locationLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
 
         Label membersLabel = new Label(formatMemberSummary());
-        membersLabel.getStyleClass().add("request-card-key");
+        membersLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
 
         Application application = Application.getInstance();
         Button details = new Button(ScreenText.VIEW_DETAILS);
-        details.setPrefHeight(42.0);
+        details.setPrefHeight(UiStyleValues.DETAILS_BUTTON_HEIGHT);
         details.setMaxWidth(Double.MAX_VALUE);
-        details.getStyleClass().add("btn-view-details");
+        details.getStyleClass().add(StyleClasses.BUTTON_VIEW_DETAILS);
         details.setOnAction(event -> {
             App.setCurrentViewedReliefRequest(reliefRequest);
             application.openReliefRequest(reliefRequest);
-            App.navigateTo("relief_request_details_resident");
+            App.navigateTo(FxmlFiles.RELIEF_REQUEST_DETAILS_RESIDENT);
         });
 
         getChildren().addAll(

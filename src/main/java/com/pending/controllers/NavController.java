@@ -1,5 +1,7 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.hurricanerelief.App;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,25 +34,25 @@ public abstract class NavController extends ApplicationController implements Ini
     @FXML
     void account(ActionEvent event) {
         System.out.println("account");
-        App.setRoot("account_settings");
+        App.setRoot(FxmlFiles.ACCOUNT_SETTINGS);
     }
 
     @FXML
     void home(ActionEvent event) {
         System.out.println("home");
-        App.setRoot("home");
+        App.setRoot(FxmlFiles.HOME);
     }
 
     @FXML
     void requests(ActionEvent event) {
         System.out.println("requests");
-        App.setRoot("available_relief_requests");
+        App.setRoot(FxmlFiles.AVAILABLE_RELIEF_REQUESTS);
     }
 
     @FXML
     void shelters(ActionEvent event) {
         System.out.println("shelters");
-        App.setRoot("find_shelters");
+        App.setRoot(FxmlFiles.FIND_SHELTERS);
     }
 
     @FXML

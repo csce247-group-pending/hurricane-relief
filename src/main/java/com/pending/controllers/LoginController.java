@@ -1,5 +1,7 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
 import javafx.event.ActionEvent;
@@ -32,7 +34,7 @@ public class LoginController extends ApplicationController implements Initializa
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         btn_sign_in.setOnAction(this::login);
-        btn_create_account.setOnAction(event -> App.navigateTo("create_account"));
+        btn_create_account.setOnAction(event -> App.navigateTo(FxmlFiles.CREATE_ACCOUNT));
     }
 
     @FXML
@@ -51,6 +53,6 @@ public class LoginController extends ApplicationController implements Initializa
         // password = "S@xUndV10lins";
         String loginResult = application.attemptLogin(email, password);
         System.out.println(loginResult);
-        if (loginResult != null) App.setRoot("home");
+        if (loginResult != null) App.setRoot(FxmlFiles.HOME);
     }
 }

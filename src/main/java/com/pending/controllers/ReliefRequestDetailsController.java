@@ -1,5 +1,11 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.LivingBeing;
@@ -76,7 +82,7 @@ public class ReliefRequestDetailsController extends NavController {
     @FXML
     private void claim() {
         application.acceptCurrentReliefRequest();
-        App.setRoot("home");
+        App.setRoot(FxmlFiles.HOME);
     }
 
     @FXML
@@ -86,19 +92,19 @@ public class ReliefRequestDetailsController extends NavController {
     @FXML
     private void cancel() {
         application.cancelReliefRequest(App.getCurrentViewedReliefRequest());
-        App.setRoot("home");
+        App.setRoot(FxmlFiles.HOME);
     }
 
     @FXML
     private void complete() {
         application.closeReliefRequest(App.getCurrentViewedReliefRequest());
-        App.setRoot("home");
+        App.setRoot(FxmlFiles.HOME);
     }
 
     private void updateStatusLabel(ReliefStatus status) {
         if (status == null) {
             label_status.setText(ScreenText.UNKNOWN);
-            label_status.setTextFill(Color.web("#555555"));
+            label_status.setTextFill(UiStyleValues.MUTED_GRAY);
             return;
         }
 
@@ -109,15 +115,15 @@ public class ReliefRequestDetailsController extends NavController {
         switch (status) {
             case CANCELED -> {
                 label_status.setText(formatted);
-                label_status.setTextFill(Color.web("#D62828"));
+                label_status.setTextFill(UiStyleValues.ERROR_RED);
             }
             case REQUESTED -> {
                 label_status.setText(formatted);
-                label_status.setTextFill(Color.web("#D4A017"));
+                label_status.setTextFill(UiStyleValues.WARNING_AMBER);
             }
             default -> {
                 label_status.setText(formatted);
-                label_status.setTextFill(Color.web("#2E7D32"));
+                label_status.setTextFill(UiStyleValues.SUCCESS_GREEN);
             }
         }
     }
@@ -174,7 +180,7 @@ public class ReliefRequestDetailsController extends NavController {
 
         for (ReliefType reliefType : reliefRequest.getTypes()) {
             Label needLabel = new Label(reliefType.toString());
-            needLabel.getStyleClass().add("skill");
+            needLabel.getStyleClass().add(StyleClasses.SKILL);
             flowpane_needs.getChildren().add(needLabel);
         }
 

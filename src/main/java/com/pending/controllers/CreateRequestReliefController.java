@@ -1,5 +1,7 @@
 package com.pending.controllers;
 
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.controllers.cards.MemberCard;
 import com.pending.controllers.cards.RequestCard;
 import com.pending.controllers.utils.NeedsCheckboxGrid;
@@ -132,7 +134,7 @@ public class CreateRequestReliefController extends NavController {
             // Submit the request
             if (application.submitGroupReliefRequest(description)) {
                 System.out.println("Current amount of user relief requests: " + application.getReliefRequests().size());
-                App.setRoot("home");
+                App.setRoot(FxmlFiles.HOME);
             } else {
                 label_error.setText("Failed to create relief request. Please verify all fields.");
                 label_error.setVisible(true);

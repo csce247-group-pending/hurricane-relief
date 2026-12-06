@@ -1,5 +1,11 @@
 package com.pending.controllers.cards;
 
+import com.pending.controllers.utils.UiStyleValues;
+
+import com.pending.controllers.utils.StyleClasses;
+
+import com.pending.controllers.utils.FxmlFiles;
+
 import com.pending.controllers.utils.ScreenText;
 import com.pending.hurricanerelief.App;
 import com.pending.model.Application;
@@ -32,13 +38,13 @@ public class RequestCard extends Card {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
-        getStyleClass().add("request-card");
+        getStyleClass().add(StyleClasses.REQUEST_CARD);
         setFillWidth(true);
 
         HBox header = new HBox();
 
         Label descriptionLabel = new Label(ScreenText.DESCRIPTION);
-        descriptionLabel.getStyleClass().add("request-card-h1");
+        descriptionLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_HEADING);
 
         Region headerSpacer = new Region();
         HBox.setHgrow(headerSpacer, Priority.ALWAYS);
@@ -50,18 +56,18 @@ public class RequestCard extends Card {
 
         switch (status) {
             case CANCELED -> {
-                reliefStatusLabel.setTextFill(Color.web("#D62828")); // Red
+                reliefStatusLabel.setTextFill(UiStyleValues.ERROR_RED); // Red
             }
             case REQUESTED -> {
-                reliefStatusLabel.setTextFill(Color.web("#D4A017")); // yellow
+                reliefStatusLabel.setTextFill(UiStyleValues.WARNING_AMBER); // yellow
             }
             default -> {
                 // Assigned / Completed
-                reliefStatusLabel.setTextFill(Color.web("#2E7D32")); // Green
+                reliefStatusLabel.setTextFill(UiStyleValues.SUCCESS_GREEN); // Green
             }
         }
 
-        reliefStatusLabel.getStyleClass().add("request-card-status-no-color");
+        reliefStatusLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_STATUS_NO_COLOR);
 
         header.getChildren().addAll(
                 descriptionLabel,
@@ -72,20 +78,20 @@ public class RequestCard extends Card {
         Label description = new Label(reliefRequest.getDescription());
         description.setWrapText(true);
         description.setMinHeight(Region.USE_PREF_SIZE);
-        description.getStyleClass().add("request-card-body");
+        description.getStyleClass().add(StyleClasses.REQUEST_CARD_BODY);
 
         GridPane data = new GridPane();
         data.setMaxWidth(Integer.MAX_VALUE);
 
         Label assignedLabel = new Label(ScreenText.ASSIGNED_TO);
-        assignedLabel.getStyleClass().add("request-card-key");
+        assignedLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
         GridPane.setHgrow(assignedLabel, Priority.ALWAYS);
 
         String assignedTo = reliefRequest.getAssignedTo() == null
                 ? ScreenText.NOBODY
                 : reliefRequest.getAssignedTo().getFullName();
         Label assignedToValueLabel = new Label(assignedTo);
-        assignedToValueLabel.getStyleClass().add("request-card-value");
+        assignedToValueLabel.getStyleClass().add(StyleClasses.REQUEST_CARD_VALUE);
 
         data.add(assignedLabel, 0, 0);
         data.add(assignedToValueLabel, 1, 0);
@@ -93,13 +99,13 @@ public class RequestCard extends Card {
         Application application = Application.getInstance();
 
         Button details = new Button(ScreenText.VIEW_DETAILS);
-        details.setPrefHeight(45);
+        details.setPrefHeight(UiStyleValues.REQUEST_BUTTON_HEIGHT);
         details.setMaxWidth(Integer.MAX_VALUE);
-        details.getStyleClass().add("btn-primary");
+        details.getStyleClass().add(StyleClasses.BUTTON_PRIMARY);
         details.setOnAction(event -> {
             App.setCurrentViewedReliefRequest(reliefRequest);
             application.openReliefRequest(reliefRequest);
-            App.navigateTo("relief_request_details_resident");
+            App.navigateTo(FxmlFiles.RELIEF_REQUEST_DETAILS_RESIDENT);
         });
 
         getChildren().addAll(header, description, data, details);
