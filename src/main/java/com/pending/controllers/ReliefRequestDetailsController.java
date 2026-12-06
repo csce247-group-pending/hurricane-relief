@@ -161,7 +161,7 @@ public class ReliefRequestDetailsController extends NavController {
 
         for (ReliefType reliefType : reliefRequest.getTypes()) {
             Label needLabel = new Label(reliefType.toString());
-            needLabel.getStyleClass().add("btn-secondary");
+            needLabel.getStyleClass().add("skill");
             flowpane_needs.getChildren().add(needLabel);
         }
 
