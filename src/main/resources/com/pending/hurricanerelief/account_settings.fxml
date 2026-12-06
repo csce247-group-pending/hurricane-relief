@@ -90,25 +90,13 @@
                                text="Phone number: (473) 373-5454" />
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
-                              <Label text="Preference:" styleClass="request-card-key" />
-                              <RadioButton fx:id="contactEmailRadio"
-                                           mnemonicParsing="false" text="Email">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="contactCallRadio"
-                                           mnemonicParsing="false" text="Call">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="contactTextRadio"
-                                           mnemonicParsing="false" text="Text">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
+                              <Label styleClass="request-card-key" text="Preference:" />
+                              <fx:define>
+                                 <ToggleGroup fx:id="preferenceGroup" />
+                              </fx:define>
+                              <RadioButton fx:id="contactEmailRadio" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="contactCallRadio" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup" />
+                              <RadioButton fx:id="contactTextRadio" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup" />
                            </children>
                         </HBox>
                      </children>
@@ -256,25 +244,13 @@
                                text="Phone number: (473) 355-4423" />
                         <HBox alignment="CENTER_LEFT" spacing="20.0">
                            <children>
-                              <Label text="Preference:" styleClass="request-card-key" />
-                              <RadioButton fx:id="emergencyEmailRadio"
-                                           mnemonicParsing="false" text="Email">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="emergencyCallRadio"
-                                           mnemonicParsing="false" text="Call">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="emergencyTextRadio"
-                                           mnemonicParsing="false" text="Text">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="preferenceGroup1" />
-                                 </toggleGroup>
-                              </RadioButton>
+                              <Label styleClass="request-card-key" text="Preference:" />
+                              <fx:define>
+                                 <ToggleGroup fx:id="preferenceGroup1" />
+                              </fx:define>
+                              <RadioButton fx:id="emergencyEmailRadio" mnemonicParsing="false" text="Email" toggleGroup="$preferenceGroup1" />
+                              <RadioButton fx:id="emergencyCallRadio" mnemonicParsing="false" text="Call" toggleGroup="$preferenceGroup1" />
+                              <RadioButton fx:id="emergencyTextRadio" mnemonicParsing="false" text="Text" toggleGroup="$preferenceGroup1" />
                            </children>
                         </HBox>
                      </children>

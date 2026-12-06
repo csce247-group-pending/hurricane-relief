@@ -14,6 +14,7 @@ import com.pending.model.data.serializables.LivingBeing;
 import com.pending.model.data.serializables.Location;
 import com.pending.model.data.serializables.ReliefRequest;
 import com.pending.model.enums.LivingBeingType;
+import com.pending.model.enums.ReliefStatus;
 import com.pending.model.enums.ReliefType;
 
 import javafx.concurrent.Task;
@@ -70,7 +71,9 @@ public class VolunteerRequestCard extends Card {
         HBox header = new HBox(8.0, userIcon, nameLabel);
         header.setAlignment(Pos.CENTER_LEFT);
 
-        boolean needsEta = reliefRequest.getTypes() != null
+        boolean needsEta = reliefRequest.getStatus() != ReliefStatus.COMPLETED
+                && reliefRequest.getStatus() != ReliefStatus.CANCELED
+                && reliefRequest.getTypes() != null
                 && (reliefRequest.getTypes().contains(ReliefType.EVACUATION)
                 || reliefRequest.getTypes().contains(ReliefType.TRANSPORTATION)
                 || reliefRequest.getTypes().contains(ReliefType.SHELTER));

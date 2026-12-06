@@ -64,7 +64,7 @@
                   <VBox spacing="6.0" styleClass="request-card">
                      <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
                      <children>
-                        <Label text="Description" styleClass="request-card-h1"><font></Label>
+                        <Label text="Description" styleClass="request-card-h1"></Label>
                         <Label fx:id="label_description" text="Me and my family need evacuation." wrapText="true" />
                      </children>
                   </VBox>
@@ -99,7 +99,8 @@
                   </VBox>
                   <Button fx:id="btn_claim" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#claim" prefHeight="45.0" styleClass="btn-primary" text="Claim Request" />
                   <Button fx:id="btn_edit" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#edit" prefHeight="45.0" styleClass="btn-primary" text="Edit Details" />
-                  <Button fx:id="btn_cancel" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cancel" prefHeight="45.0" style="-fx-background-color: #D62828; -fx-text-fill: white; -fx-background-radius: 12; -fx-font-weight: bold; -fx-font-size: 16;" text="Cancel Request" />
+                  <Button fx:id="btn_cancel" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cancel" prefHeight="45.0" style="-fx-background-color: #D62828; -fx-text-fill: white; -fx-background-radius: 12; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="Cancel Request" />
+                  <Button fx:id="btn_complete" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#complete" prefHeight="45.0" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 12; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="Complete Request" />
                </children>
             </VBox>
          </content>
