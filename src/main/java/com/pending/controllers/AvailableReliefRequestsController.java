@@ -27,7 +27,8 @@ public class AvailableReliefRequestsController extends NavController {
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         ArrayList<VBox> output = new ArrayList<>();
         for (ReliefRequest reliefRequest : reliefRequests) {
-            if (reliefRequest.getStatus() == ReliefStatus.REQUESTED) {
+            if (reliefRequest.getStatus() != ReliefStatus.CANCELED
+                && reliefRequest.getStatus() != ReliefStatus.COMPLETED) {
                 if (user instanceof Volunteer) {
                     output.add(new VolunteerRequestCard(reliefRequest));
                 } else {
