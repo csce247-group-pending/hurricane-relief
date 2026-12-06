@@ -156,3 +156,13 @@
     -fx-border-radius: 12;
     -fx-border-color: #AFCBFD;
 }
+
+.filter-box {
+    -fx-background-color: #EAF1FF;
+    -fx-background-radius: 12;
+    -fx-border-color: #B8C7E0;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-padding: 12px 15px 12px 15px;
+    -fx-spacing: 10px;
+}
