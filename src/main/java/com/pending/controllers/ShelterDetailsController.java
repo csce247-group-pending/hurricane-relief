@@ -15,6 +15,9 @@ import javafx.scene.paint.Color;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Displays detailed information about the selected shelter and its route map.
+ */
 public class ShelterDetailsController extends NavController {
 
     @FXML
