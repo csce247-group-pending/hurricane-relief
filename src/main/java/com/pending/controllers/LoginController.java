@@ -52,8 +52,8 @@ public class LoginController extends ApplicationController implements Initializa
         password = "RosaStrong2026!";
         // email = "averagejoe@gmail.com";
         // password = "password1";
-        email = "jimmycarter@gmail.com";
-        password = "Buddy1&";
+        // email = "jimmycarter@gmail.com";
+        // password = "Buddy1&";
         // email = "felix.mendelssohn@sheltermanager.org";
         // password = "S@xUndV10lins";
 
