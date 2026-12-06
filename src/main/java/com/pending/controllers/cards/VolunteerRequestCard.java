@@ -22,6 +22,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
+/**
+ * Displays a request summary for volunteers to review and accept.
+ */
 public class VolunteerRequestCard extends Card {
     private final ReliefRequest reliefRequest;
 

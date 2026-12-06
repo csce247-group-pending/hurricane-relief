@@ -13,6 +13,9 @@ import javafx.scene.layout.Region;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Displays a summary card for a resident's relief request.
+ */
 public class RequestCard extends Card {
     private final ReliefRequest reliefRequest;
     public RequestCard(ReliefRequest reliefRequest) {

@@ -13,6 +13,9 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Handles user sign-in and navigation to account creation.
+ */
 public class LoginController extends ApplicationController implements Initializable {
     @FXML
     private Button btn_create_account;

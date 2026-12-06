@@ -20,6 +20,9 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.ResourceBundle;
 
+/**
+ * Displays the details of a selected relief request and its available actions.
+ */
 public class ReliefRequestDetailsController extends NavController implements Initializable {
     @FXML
     private Button btn_back;
@@ -123,7 +126,7 @@ public class ReliefRequestDetailsController extends NavController implements Ini
             flowpane_needs.getChildren().add(needLabel);
         }
         for (LivingBeing livingBeing: reliefRequest.getLivingBeings()) {
-            vbox_members.getChildren().add(new Label(String.format("• %s %s", livingBeing.getFirstName(), livingBeing.getLastName())));
+            vbox_members.getChildren().add(new Label(String.format("â€¢ %s %s", livingBeing.getFirstName(), livingBeing.getLastName())));
             System.out.println(livingBeing);
         }
         label_location.setText(reliefRequest.getLocation().toString());
