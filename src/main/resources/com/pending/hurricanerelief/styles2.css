@@ -80,6 +80,10 @@
     -fx-font-size: 13px;
 }
 
+.request-card-status-no-color {
+    -fx-font-size: 13px;
+}
+
 /* Login Screen */
 .login-sheet {
     -fx-background-color: white;

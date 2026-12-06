@@ -1,6 +1,6 @@
 package com.pending.controllers.cards;
 
-import com.pending.controllers.utils.ScreenText;
+import com.pending.hurricanerelief.App;
 import com.pending.model.data.serializables.Shelter;
 import com.pending.model.enums.ShelterStatus;
 import javafx.geometry.Pos;
@@ -49,9 +49,8 @@ public class ShelterCard extends VBox {
 
         boolean isOpen = shelter.getStatus() == ShelterStatus.OPEN;
         Label statusLabel = new Label(String.valueOf(shelter.getStatus()));
-        statusLabel.getStyleClass().add("request-card-status");
-        statusLabel.setTextFill(
-                isOpen ? Color.web("#2E7D32") : Color.web("#D62828"));
+        statusLabel.getStyleClass().add("request-card-status-no-color");
+        statusLabel.setTextFill(isOpen ? Color.web("#2E7D32") : Color.web("#D62828"));
         statusLabel.setFont(Font.font("System", FontWeight.BOLD, 13.0));
 
         int availableSpots = Math.max(
@@ -85,8 +84,8 @@ public class ShelterCard extends VBox {
         detailsButton.setPrefHeight(42.0);
         detailsButton.getStyleClass().add("btn-view-details");
         detailsButton.setOnAction(event -> {
-            System.out.println(
-                    "View details clicked for shelter: " + shelter.getName());
+            App.setCurrentViewedShelter(shelter);
+            App.navigateTo("shelter_details");
         });
 
         getChildren().addAll(

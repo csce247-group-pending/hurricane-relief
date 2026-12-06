@@ -1,0 +1,168 @@
+package com.pending.controllers;
+
+import com.pending.hurricanerelief.App;
+import com.pending.location.MapTools;
+import com.pending.model.data.serializables.Contact;
+import com.pending.model.data.serializables.Location;
+import com.pending.model.data.serializables.Shelter;
+import com.pending.model.enums.ShelterStatus;
+import javafx.concurrent.Task;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class ShelterDetailsController extends NavController {
+
+    @FXML
+    private MapController shelterMapController;
+
+    @FXML
+    private Label label_name;
+
+    @FXML
+    private Label label_status;
+
+    @FXML
+    private Label label_eta;
+
+    @FXML
+    private Label label_capacity;
+
+    @FXML
+    private Label label_pets;
+
+    @FXML
+    private Label label_medical;
+
+    @FXML
+    private Label label_manager;
+
+    @FXML
+    private Label label_location;
+
+    @FXML
+    private Label label_phone;
+
+    @FXML
+    private Label label_email;
+
+    @FXML
+    private Label label_contact_pref;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        super.initialize(location, resources);
+
+        Shelter shelter = App.getCurrentViewedShelter();
+        if (shelter == null) {
+            return;
+        }
+
+        // Embedded Map
+        Location userLocation = application.getUserLocation();
+        if (shelterMapController != null && shelter.getLocation() != null) {
+            if (userLocation != null) {
+                shelterMapController.showRouteOnMap(userLocation, shelter.getLocation());
+            } else {
+                shelterMapController.showAddressOnMap(shelter.getLocation());
+            }
+        }
+
+        // Name & ETA
+        label_name.setText(shelter.getName());
+        label_name.getStyleClass().add("request-card-h1");
+        if (shelter.getTimeTo() >= 0) {
+            label_eta.setText(formatEta(shelter.getTimeTo()));
+        } else {
+            loadEtaAsync(shelter, userLocation);
+        }
+
+        // Status
+        updateStatusLabel(shelter.getStatus());
+
+        // Capacity & Amenities
+        int availableSpots = Math.max(0, shelter.getCapacity() - shelter.getNumOccupants());
+        label_capacity.setText(availableSpots + " / " + shelter.getCapacity());
+
+        label_pets.setText(shelter.isPetFriendly() ? "Pets welcome" : "No pets");
+        label_pets.setTextFill(shelter.isPetFriendly() ? Color.web("#2E7D32") : Color.web("#777777"));
+
+        label_medical.setText(shelter.hasMedicalStaff() ? "Available" : "Not available");
+
+        label_manager.setText(shelter.getManager() != null
+                ? shelter.getManager().getFullName()
+                : "Unassigned");
+
+        // Location
+        label_location.setText(shelter.getLocation() != null
+                ? shelter.getLocation().toString()
+                : "Location unavailable");
+
+        // Contact
+        Contact contact = shelter.getContactInfo();
+        if (contact != null) {
+            label_phone.setText("Phone: " + contact.getPhone());
+            label_email.setText("Email: " + contact.getEmail());
+            label_contact_pref.setText("Contact preference: " + contact.getContactPreference());
+        } else {
+            label_phone.setText("Phone: Not provided");
+            label_email.setText("Email: Not provided");
+            label_contact_pref.setText("Contact preference: Not provided");
+        }
+    }
+
+    private void loadEtaAsync(Shelter shelter, Location userLocation) {
+        if (userLocation == null || shelter.getLocation() == null) {
+            label_eta.setText("N/A");
+            return;
+        }
+
+        label_eta.setText("Calculating...");
+
+        Task<Double> etaTask = new Task<>() {
+            @Override
+            protected Double call() throws Exception {
+                return MapTools.getInstance().getDrivingTime(
+                        userLocation,
+                        shelter.getLocation()
+                );
+            }
+        };
+
+        etaTask.setOnSucceeded(event -> {
+            double drivingTime = etaTask.getValue();
+            shelter.setTimeTo(drivingTime);
+            label_eta.setText(formatEta(drivingTime));
+        });
+
+        etaTask.setOnFailed(event -> {
+            System.out.println("Could not calculate ETA for: " + shelter.getName());
+            label_eta.setText("N/A");
+        });
+
+        Thread worker = new Thread(etaTask);
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    private String formatEta(double seconds) {
+        return (int) Math.round(seconds / 60.0) + " min";
+    }
+
+    private void updateStatusLabel(ShelterStatus status) {
+        if (status == null) {
+            label_status.setText("Unknown");
+            label_status.setTextFill(Color.web("#555555"));
+            return;
+        }
+
+        label_status.getStyleClass().add("request-card-value");
+        label_status.setText(status.name().replace("_", " "));
+        label_status.setTextFill(status == ShelterStatus.OPEN
+                ? Color.web("#2E7D32")
+                : Color.web("#D62828"));
+    }
+}

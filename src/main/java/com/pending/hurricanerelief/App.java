@@ -2,6 +2,7 @@ package com.pending.hurricanerelief;
 
 import java.io.IOException;
 
+import com.pending.model.data.serializables.Shelter;
 import com.pending.model.data.serializables.ReliefRequest;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +18,7 @@ public class App extends Application {
     private static Scene scene;
 
     private static ReliefRequest currentViewedReliefRequest;
+    private static Shelter currentViewedShelter;
 
     private static String currentScreen;
     private static String previousScreen;
@@ -79,6 +81,13 @@ public class App extends Application {
 
     public static void setCurrentViewedReliefRequest(ReliefRequest currentViewedReliefRequest) {
         App.currentViewedReliefRequest = currentViewedReliefRequest;
-        
+    }
+
+    public static Shelter getCurrentViewedShelter() {
+        return currentViewedShelter;
+    }
+
+    public static void setCurrentViewedShelter(Shelter currentViewedShelter) {
+        App.currentViewedShelter = currentViewedShelter;
     }
 }
