@@ -23,6 +23,9 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.ResourceBundle;
 
+/**
+ * Handles account creation form input and creates a new user account.
+ */
 public class CreateAccountController extends ApplicationController implements Initializable {
     @FXML
     private Button btn_create_account;
