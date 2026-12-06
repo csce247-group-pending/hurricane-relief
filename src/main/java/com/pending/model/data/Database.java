@@ -435,6 +435,16 @@ public class Database {
     }
 
     /**
+     * Finds a shelter manager by its UUID.
+     *
+     * @param id the UUID to search for
+     * @return the matching shelter manager, or null if none exists
+     */
+    public ShelterManager getShelterManagerByUUID(UUID id) {
+        return shelterManagers.getObjectByUUID(id);
+    }
+
+    /**
      * Finds a relief request by its UUID.
      *
      * @param id the UUID to search for

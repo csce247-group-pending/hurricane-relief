@@ -190,7 +190,7 @@ public class SerializeJSONShelter extends SerializeJSON<Shelter> {
         }
 
         if (serializable.getManagerUUIDReference() != null) {
-            User user = database.getUserByUUID(
+            User user = database.getShelterManagerByUUID(
                     serializable.getManagerUUIDReference());
 
             if (user instanceof ShelterManager shelterManager) {

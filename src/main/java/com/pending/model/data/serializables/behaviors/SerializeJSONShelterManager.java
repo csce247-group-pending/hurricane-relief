@@ -70,9 +70,13 @@ public class SerializeJSONShelterManager<T extends ShelterManager>
         super.resolveReferences();
 
         Database database = Database.getInstance();
+        Shelter shelter = database.getShelterByUUID(
+                serializable.getShelterUUIDReference());
 
-        serializable.setShelter(
-                database.getShelterByUUID(
-                        serializable.getShelterUUIDReference()));
+        serializable.setShelter(shelter);
+
+        if (shelter != null && shelter.getManager() == null) {
+            shelter.setManager(serializable);
+        }
     }
 }
