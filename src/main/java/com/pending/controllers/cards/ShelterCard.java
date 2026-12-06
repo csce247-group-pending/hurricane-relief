@@ -14,6 +14,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
+/**
+ * Displays a summary card for a shelter and its availability.
+ */
 public class ShelterCard extends VBox {
 
     public ShelterCard(Shelter shelter) {

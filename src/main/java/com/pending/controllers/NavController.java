@@ -13,6 +13,9 @@ import javafx.scene.layout.HBox;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Provides shared navigation actions for screens with the application navigation bar.
+ */
 public abstract class NavController extends ApplicationController implements Initializable {
     @FXML
     private Button nav_account;

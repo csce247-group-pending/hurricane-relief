@@ -1,5 +1,8 @@
 package com.pending.controllers.utils;
 
+/**
+ * Stores shared user-visible text used by application screens.
+ */
 public final class ScreenText {
     private ScreenText() {
     }

@@ -19,6 +19,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.ResourceBundle;
 
+/**
+ * Displays, filters, and sorts shelters available to the current user.
+ */
 public class FindSheltersController extends NavController {
 
     @FXML

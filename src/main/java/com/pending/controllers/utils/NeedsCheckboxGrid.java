@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.ResourceBundle;
 
+/**
+ * Provides a grid of check boxes for selecting relief needs.
+ */
 public class NeedsCheckboxGrid extends GridPane implements Initializable {
     private static final ArrayList<String> checkboxNames = new ArrayList<>(Arrays.asList(
             "Food",
