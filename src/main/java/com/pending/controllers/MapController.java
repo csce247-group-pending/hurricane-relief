@@ -12,6 +12,12 @@ import javafx.fxml.FXML;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
+
 /**
  * Loads map data and displays locations and routes in the embedded map view.
  */
@@ -19,10 +25,20 @@ public class MapController {
 
     @FXML
     private WebView webView;
+
+    @FXML
+    private StackPane mapRoot;
+
+    @FXML
+    private Button btnExpand;
+
+    private StackPane fullScreenOverlay;
+
     private MapLocation[] locationsToShow;
     private String[] markerTypesToShow;
     private ArrayList<Coordinates> routePointsToShow;
     private Application application;
+    private boolean isFullScreen = false;
 
     @FXML
     private void initialize() {
@@ -280,5 +296,62 @@ public class MapController {
         javascript.append("]);");
 
         webView.getEngine().executeScript(javascript.toString());
+    }
+
+    @FXML
+    private void toggleFullScreen() {
+        if (webView.getScene() == null
+                || !(webView.getScene().getRoot() instanceof AnchorPane rootPane)) {
+            return;
+        }
+
+        if (!isFullScreen) {
+            // Move WebView from the card into a full-screen overlay
+            mapRoot.getChildren().remove(webView);
+
+            fullScreenOverlay = new StackPane();
+            fullScreenOverlay.setStyle("-fx-background-color: white;");
+
+            Button closeBtn = new Button("✕");
+            closeBtn.setStyle(
+                    "-fx-background-color: #0B2D5B; -fx-text-fill: white; "
+                    + "-fx-font-weight: bold; -fx-font-size: 14px; "
+                    + "-fx-background-radius: 8; -fx-cursor: hand; "
+                    + "-fx-padding: 6 10 6 10;"
+            );
+            closeBtn.setOnAction(e -> toggleFullScreen());
+            StackPane.setAlignment(closeBtn, Pos.TOP_RIGHT);
+            StackPane.setMargin(closeBtn, new Insets(15.0, 15.0, 0, 0));
+
+            fullScreenOverlay.getChildren().addAll(webView, closeBtn);
+
+            AnchorPane.setTopAnchor(fullScreenOverlay, 0.0);
+            AnchorPane.setBottomAnchor(fullScreenOverlay, 0.0);
+            AnchorPane.setLeftAnchor(fullScreenOverlay, 0.0);
+            AnchorPane.setRightAnchor(fullScreenOverlay, 0.0);
+
+            rootPane.getChildren().add(fullScreenOverlay);
+            isFullScreen = true;
+        } else {
+            // Move WebView back into its original card container
+            if (fullScreenOverlay != null) {
+                fullScreenOverlay.getChildren().remove(webView);
+                rootPane.getChildren().remove(fullScreenOverlay);
+                fullScreenOverlay = null;
+            }
+
+            mapRoot.getChildren().add(0, webView);
+            isFullScreen = false;
+        }
+
+        notifyMapResized();
+    }
+
+    private void notifyMapResized() {
+        PauseTransition pause = new PauseTransition(Duration.millis(100));
+        pause.setOnFinished(event -> webView.getEngine().executeScript(
+                "window.dispatchEvent(new Event('resize'));"
+        ));
+        pause.play();
     }
 }
