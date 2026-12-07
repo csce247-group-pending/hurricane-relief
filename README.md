@@ -24,7 +24,7 @@ Our hurricane relief project is a software system designed to **connect hurrican
 ## Presentations
 - [Official Console Presentation](https://youtu.be/SbweRlDeMPQ)
 - [Working Scenarios](https://youtu.be/_VXzBDO7Ktg)
-- [GUI Presentation]((https://youtu.be/eaU-Fec1t30))
+- [GUI Presentation](https://youtu.be/eaU-Fec1t30)
 
 ## Our Team
 
