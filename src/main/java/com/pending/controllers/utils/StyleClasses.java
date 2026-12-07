@@ -4,6 +4,9 @@ package com.pending.controllers.utils;
  * Stores CSS style-class names used by programmatically created controls.
  */
 public final class StyleClasses {
+    /**
+     * Creates a new StyleClasses instance.
+     */
     private StyleClasses() {
     }
 

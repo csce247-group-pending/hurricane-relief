@@ -94,6 +94,9 @@ public class CreateRequestReliefController extends NavController {
 
     private NeedsCheckboxGrid needsCheckboxGrid;
 
+    /**
+     * Adds member.
+     */
     @FXML
     private void addMember() {
         MemberCard memberCard = new MemberCard(vbox_members.getChildren().size() + 1);
@@ -101,6 +104,9 @@ public class CreateRequestReliefController extends NavController {
         vbox_members.getChildren().add(memberCard);
     }
 
+    /**
+     * Performs the submit operation for this component.
+     */
     @FXML
     private void submit() {
         try {
@@ -146,6 +152,9 @@ public class CreateRequestReliefController extends NavController {
         }
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);

@@ -43,10 +43,16 @@ public class MemberCard extends Card {
     private TextField dd;
     private TextField yyyy;
 
+    /**
+     * Creates a new MemberCard instance.
+     */
     public MemberCard(int index) {
         this.index = index;
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);
@@ -103,6 +109,9 @@ public class MemberCard extends Card {
         );
     }
 
+    /**
+     * Creates input field.
+     */
     private TextField createInputField(String prompt) {
         TextField field = new TextField();
         field.setPromptText(prompt);
@@ -111,6 +120,9 @@ public class MemberCard extends Card {
         return field;
     }
 
+    /**
+     * Creates section label.
+     */
     private Label createSectionLabel(String text, Color color) {
         Label label = new Label(text);
         label.getStyleClass().add(StyleClasses.REQUEST_CARD_KEY);
@@ -119,6 +131,9 @@ public class MemberCard extends Card {
         return label;
     }
 
+    /**
+     * Returns living being.
+     */
     public LivingBeing getLivingBeing() {
         LivingBeing livingBeing = new LivingBeing();
         livingBeing.setFirstName(firstName.getText().strip());

@@ -40,11 +40,17 @@ public class NeedsCheckboxGrid extends GridPane implements Initializable {
     private static final int GRID_WIDTH = 2;
     private static final int GRID_HEIGHT = 4;
 
+    /**
+     * Creates a new NeedsCheckboxGrid instance.
+     */
     public NeedsCheckboxGrid() {
         super();
         initialize(null, null);
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setHgap(10);
@@ -63,6 +69,9 @@ public class NeedsCheckboxGrid extends GridPane implements Initializable {
         }
     }
 
+    /**
+     * Returns needs.
+     */
     public ArrayList<ReliefType> getNeeds() {
         ArrayList<ReliefType> output = new ArrayList<>();
         for (int i = 0; i < GRID_WIDTH * GRID_HEIGHT; i++) {

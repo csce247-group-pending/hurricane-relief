@@ -25,6 +25,9 @@ public class CompletedRequestsController extends NavController {
     @FXML
     private Label label_header;
 
+    /**
+     * Returns past request cards.
+     */
     private ArrayList<VBox> getPastRequestCards() {
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         ArrayList<VBox> output = new ArrayList<>();
@@ -50,6 +53,9 @@ public class CompletedRequestsController extends NavController {
         return output;
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);

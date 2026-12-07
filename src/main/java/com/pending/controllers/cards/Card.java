@@ -12,6 +12,9 @@ import java.util.ResourceBundle;
  * Defines the base type for reusable JavaFX card components.
  */
 public abstract class Card extends VBox implements Initializable {
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         getStyleClass().add(StyleClasses.CARD);

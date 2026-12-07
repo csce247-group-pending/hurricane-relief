@@ -40,6 +40,9 @@ public class MapController {
     private Application application;
     private boolean isFullScreen = false;
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @FXML
     private void initialize() {
         application = Application.getInstance();
@@ -80,6 +83,9 @@ public class MapController {
         }
 
         Task<MapLocation[]> task = new Task<>() {
+            /**
+             * Computes the background result for this asynchronous task.
+             */
             @Override
             protected MapLocation[] call() throws Exception {
                 MapLocation[] locations = new MapLocation[addresses.length];
@@ -158,6 +164,9 @@ public class MapController {
         );
     }
 
+    /**
+     * Displays shelters and user on map.
+     */
     public void showSheltersAndUserOnMap(Location userAddress, boolean isVolunteer, Location[] shelterAddresses) {
         int shelterCount = (shelterAddresses == null) ? 0 : shelterAddresses.length;
         Location[] allAddresses = new Location[shelterCount + 1];
@@ -175,6 +184,9 @@ public class MapController {
         showAddressesOnMap(allAddresses);
     }
 
+    /**
+     * Loads map page.
+     */
     private void loadMapPage() {
         String mapPage = MapController.class
                 .getResource("/com/pending/hurricanerelief/map/map.html")
@@ -183,6 +195,9 @@ public class MapController {
         webView.getEngine().load(mapPage);
     }
 
+    /**
+     * Displays locations on map.
+     */
     private void showLocationsOnMap() {
         if (locationsToShow == null) {
             return;
@@ -223,6 +238,9 @@ public class MapController {
         webView.getEngine().executeScript(javascript.toString());
     }
 
+    /**
+     * Performs the make java script string operation for this component.
+     */
     private String makeJavaScriptString(String text) {
         return "'" + text
                 .replace("\\", "\\\\")
@@ -230,12 +248,21 @@ public class MapController {
                 + "'";
     }
 
+    /**
+     * Displays route on map.
+     */
     public void showRouteOnMap(Location startingAddress, Location endingAddress) {
         showRouteOnMap(startingAddress, endingAddress, "SHELTER");
     }
 
+    /**
+     * Displays route on map.
+     */
     public void showRouteOnMap(Location startingAddress, Location endingAddress, String endMarkerType) {
         Task<DrivingRoute> task = new Task<>() {
+            /**
+             * Computes the background result for this asynchronous task.
+             */
             @Override
             protected DrivingRoute call() throws Exception {
                 return MapTools.getInstance()
@@ -270,6 +297,9 @@ public class MapController {
         backgroundThread.start();
     }
 
+    /**
+     * Performs the draw route on map operation for this component.
+     */
     private void drawRouteOnMap() {
         if (routePointsToShow == null) {
             return;
@@ -298,6 +328,9 @@ public class MapController {
         webView.getEngine().executeScript(javascript.toString());
     }
 
+    /**
+     * Toggles full screen.
+     */
     @FXML
     private void toggleFullScreen() {
         if (webView.getScene() == null
@@ -345,6 +378,9 @@ public class MapController {
         notifyMapResized();
     }
 
+    /**
+     * Performs the notify map resized operation for this component.
+     */
     private void notifyMapResized() {
         PauseTransition pause = new PauseTransition(Duration.millis(100));
         pause.setOnFinished(event -> webView.getEngine().executeScript(

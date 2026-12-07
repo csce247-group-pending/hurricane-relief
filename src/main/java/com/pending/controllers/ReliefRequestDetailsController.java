@@ -79,28 +79,43 @@ public class ReliefRequestDetailsController extends NavController {
     @FXML
     private MapController requestMapController;
 
+    /**
+     * Performs the claim operation for this component.
+     */
     @FXML
     private void claim() {
         application.acceptCurrentReliefRequest();
         App.setRoot(FxmlFiles.HOME);
     }
 
+    /**
+     * Performs the edit operation for this component.
+     */
     @FXML
     private void edit() {
     }
 
+    /**
+     * Performs the cancel operation for this component.
+     */
     @FXML
     private void cancel() {
         application.cancelReliefRequest(App.getCurrentViewedReliefRequest());
         App.setRoot(FxmlFiles.HOME);
     }
 
+    /**
+     * Performs the complete operation for this component.
+     */
     @FXML
     private void complete() {
         application.closeReliefRequest(App.getCurrentViewedReliefRequest());
         App.setRoot(FxmlFiles.HOME);
     }
 
+    /**
+     * Updates status label.
+     */
     private void updateStatusLabel(ReliefStatus status) {
         if (status == null) {
             label_status.setText(ScreenText.UNKNOWN);
@@ -128,6 +143,9 @@ public class ReliefRequestDetailsController extends NavController {
         }
     }
 
+    /**
+     * Sets up route map.
+     */
     private void setupRouteMap(ReliefRequest reliefRequest) {
         boolean isClaimingVolunteer = user instanceof Volunteer;
 
@@ -148,6 +166,9 @@ public class ReliefRequestDetailsController extends NavController {
         }
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         super.initialize(location, resources);

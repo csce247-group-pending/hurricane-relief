@@ -31,35 +31,53 @@ public abstract class NavController extends ApplicationController implements Ini
     @FXML
     private Button nav_shelters;
 
+    /**
+     * Navigates to the account screen.
+     */
     @FXML
     void account(ActionEvent event) {
         System.out.println("account");
         App.setRoot(FxmlFiles.ACCOUNT_SETTINGS);
     }
 
+    /**
+     * Navigates to the home screen.
+     */
     @FXML
     void home(ActionEvent event) {
         System.out.println("home");
         App.setRoot(FxmlFiles.HOME);
     }
 
+    /**
+     * Navigates to the requests screen.
+     */
     @FXML
     void requests(ActionEvent event) {
         System.out.println("requests");
         App.setRoot(FxmlFiles.AVAILABLE_RELIEF_REQUESTS);
     }
 
+    /**
+     * Navigates to the shelters screen.
+     */
     @FXML
     void shelters(ActionEvent event) {
         System.out.println("shelters");
         App.setRoot(FxmlFiles.FIND_SHELTERS);
     }
 
+    /**
+     * Returns to the previous application screen.
+     */
     @FXML
     void back(ActionEvent event) {
         App.back();
     }
 
+    /**
+     * Initializes this component after its FXML fields have been injected.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 //        Parent root = App.getScene().getRoot();
