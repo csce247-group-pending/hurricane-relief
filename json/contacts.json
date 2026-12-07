@@ -424,17 +424,5 @@
         "phone": "8039999998",
         "id": "a7362c61-ba85-4082-b096-acd8617affce",
         "email": "emergency0@gmail.com"
-    },
-    {
-        "contact_preference": "CALL",
-        "phone": "8439847569",
-        "id": "43d5544f-150a-4090-ab36-d3ade80c113a",
-        "email": "jimmycarter@gmail.com"
-    },
-    {
-        "contact_preference": "TEXT",
-        "phone": "8433458910",
-        "id": "5fd57f21-fc8b-4621-a9d7-1d41826af3e5",
-        "email": "doriscarter@gmail.com"
     }
 ]

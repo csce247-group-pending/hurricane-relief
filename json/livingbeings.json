@@ -1196,39 +1196,5 @@
         "id": "1d3d971f-21f3-496c-9baf-a80dc8dc75ee",
         "type": "HUMAN",
         "first_name": "Miguel"
-    },
-    {
-        "relief_needs": [
-            "TRANSPORTATION",
-            "SHELTER"
-        ],
-        "date_of_birth": "1954-05-23",
-        "last_name": "Carter",
-        "id": "b3f13c7e-d13c-4ee3-988a-2b36d04ebbad",
-        "type": "HUMAN",
-        "first_name": "Doris"
-    },
-    {
-        "relief_needs": [
-            "TRANSPORTATION",
-            "SHELTER",
-            "MEDICAL_CARE"
-        ],
-        "date_of_birth": "2014-08-20",
-        "last_name": "Carter",
-        "id": "356b450a-03a8-4638-9a3d-2209fb374e8a",
-        "type": "HUMAN",
-        "first_name": "Sophie"
-    },
-    {
-        "relief_needs": [
-            "TRANSPORTATION",
-            "PET_SHELTER"
-        ],
-        "date_of_birth": "2021-01-15",
-        "last_name": "Carter",
-        "id": "de3cb364-9bbe-4ee5-a85c-3c961324ef94",
-        "type": "PET",
-        "first_name": "Buddy"
     }
 ]

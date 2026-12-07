@@ -130,24 +130,5 @@
             
         ],
         "emergency_contact": "a7362c61-ba85-4082-b096-acd8617affce"
-    },
-    {
-        "relief_needs": [
-            "TRANSPORTATION",
-            "SHELTER",
-            "MEDICAL_CARE"
-        ],
-        "password": "Buddy1&",
-        "date_of_birth": "1952-11-02",
-        "last_name": "Carter",
-        "location": "415775e9-0f1b-459c-8ea9-8f8373b5c625",
-        "user_contact": "43d5544f-150a-4090-ab36-d3ade80c113a",
-        "id": "ce02c0ce-fba9-4e3f-aba7-c0dc06a60279",
-        "type": "HUMAN",
-        "first_name": "James",
-        "user_relief_requests": [
-            "0488f5a1-2f84-428a-ae4c-32ce288c6b00"
-        ],
-        "emergency_contact": "5fd57f21-fc8b-4621-a9d7-1d41826af3e5"
     }
 ]

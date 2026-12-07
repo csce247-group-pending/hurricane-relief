@@ -55,17 +55,6 @@ public class LoginController extends ApplicationController implements Initializa
         String email = email_field.getText();
         String password = password_field.getText();
 
-        // email = "heisenberg@aol.com";
-        // password = "!mTh3Cook";
-        email = "rosa.delgado@example.com";
-        password = "RosaStrong2026!";
-        // email = "averagejoe@gmail.com";
-        // password = "password1";
-        // email = "jimmycarter@gmail.com";
-        // password = "Buddy1&";
-        // email = "felix.mendelssohn@sheltermanager.org";
-        // password = "S@xUndV10lins";
-
         if (email == null || email.isBlank()
                 || password == null || password.isBlank()) {
             label_error.setText("Please enter both email and password.");
