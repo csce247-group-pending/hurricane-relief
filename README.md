@@ -21,14 +21,15 @@ Our hurricane relief project is a software system designed to **connect hurrican
 ## Prototype
 - [Mobile App Prototype](https://github.com/csce247-group-pending/hurricane-relief/blob/main/docs/prototype-mobile-2.0.pdf)
 
-## Presentation
-- [Official Presentation](https://youtu.be/SbweRlDeMPQ)
+## Presentations
+- [Official Console Presentation](https://youtu.be/SbweRlDeMPQ)
 - [Working Scenarios](https://youtu.be/_VXzBDO7Ktg)
+- [GUI Presentation]((https://youtu.be/eaU-Fec1t30))
 
 ## Our Team
 
 | Name | Role |
 | ----------- | ----------- |
 | Joshua Williams | SCRUM Master |
-| Landon Sprouse | Documentation Expert |
+| Landon Sprouse | Full Stack Developer |
 | José Felten | Lead Developer |
